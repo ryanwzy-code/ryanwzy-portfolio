@@ -1,0 +1,75 @@
+/* ============================================================================
+ * LAYER 1: RAW VALUES
+ * Never reference --raw-* directly inside UI components.
+ * Always map them through Layer 2 (semantic.css) or Layer 3 (components.css).
+ * ============================================================================ */
+
+:root {
+  /* Curated Neutral Scale (12 steps — no 47 random greys) */
+  --raw-neutral-0: #ffffff;
+  --raw-neutral-50: #f8f8f7;
+  --raw-neutral-100: #f0f0ee;
+  --raw-neutral-200: #e2e2de;
+  --raw-neutral-300: #c9c9c3;
+  --raw-neutral-400: #9d9d96;
+  --raw-neutral-500: #72726c;
+  --raw-neutral-600: #52524d;
+  --raw-neutral-700: #383834;
+  --raw-neutral-800: #232320;
+  --raw-neutral-900: #151513;
+  --raw-neutral-950: #0c0c0b;
+
+  /* Brand Accent Scale — Kinetic Lime (swappable per project reskin) */
+  --raw-lime-100: #f1ffd1;
+  --raw-lime-300: #d9ff80;
+  --raw-lime-400: #c8ff4d;
+  --raw-lime-500: #9ee01a;
+  --raw-lime-700: #4c8200;
+  --raw-lime-800: #376100;
+
+  /* Secondary Signal Colors */
+  --raw-cyan-400: #4de8ff;
+  --raw-amber-400: #ffbf4d;
+  --raw-rose-400: #ff5c7c;
+
+  /* Typography */
+  --raw-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  --raw-font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+
+  --raw-text-xs: 0.75rem;      /* 12px */
+  --raw-text-sm: 0.875rem;     /* 14px */
+  --raw-text-base: 1rem;       /* 16px */
+  --raw-text-lg: 1.125rem;     /* 18px */
+  --raw-text-xl: 1.375rem;     /* 22px */
+  --raw-text-2xl: 1.875rem;    /* 30px */
+  --raw-text-3xl: 2.75rem;     /* 44px */
+
+  /* Spacing Scale (4px base grid) */
+  --raw-space-1: 0.25rem;      /* 4px */
+  --raw-space-2: 0.5rem;       /* 8px */
+  --raw-space-3: 0.75rem;      /* 12px */
+  --raw-space-4: 1rem;         /* 16px */
+  --raw-space-5: 1.5rem;       /* 24px */
+  --raw-space-6: 2rem;         /* 32px */
+  --raw-space-8: 3rem;         /* 48px */
+  --raw-space-10: 4.5rem;      /* 72px */
+
+  /* Radii */
+  --raw-radius-sm: 6px;
+  --raw-radius-md: 12px;
+  --raw-radius-lg: 18px;
+  --raw-radius-pill: 999px;
+
+  /* Raw Motion Curves (Bezier) */
+  --raw-ease-snappy: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --raw-ease-breath: cubic-bezier(0.16, 1, 0.3, 1);
+  --raw-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --raw-ease-linear: linear;
+
+  /* Raw Motion Durations (scaled by --motion-speed-scale for Debug Slow-Mo) */
+  --motion-speed-scale: 1;
+  --raw-duration-instant: calc(120ms * var(--motion-speed-scale));
+  --raw-duration-fast: calc(200ms * var(--motion-speed-scale));
+  --raw-duration-base: calc(340ms * var(--motion-speed-scale));
+  --raw-duration-slow: calc(560ms * var(--motion-speed-scale));
+}

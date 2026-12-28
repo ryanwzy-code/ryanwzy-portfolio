@@ -1,0 +1,72 @@
+/* ============================================================================
+ * LAYER 2: SEMANTIC PURPOSE
+ * Named strictly by PURPOSE (what it's for), never by raw number.
+ * Changing theme or reskinning a brand only swaps these pointers.
+ * ============================================================================ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --surface-page: var(--raw-neutral-950);
+  --surface-raised: var(--raw-neutral-900);
+  --surface-subtle: var(--raw-neutral-800);
+  --surface-hover: var(--raw-neutral-700);
+  --surface-inverse: var(--raw-neutral-50);
+
+  /* Text */
+  --text-primary: var(--raw-neutral-50);
+  --text-secondary: var(--raw-neutral-300);
+  --text-muted: var(--raw-neutral-400);
+  --text-inverse: var(--raw-neutral-950);
+
+  /* Borders & Edges */
+  --border-subtle: var(--raw-neutral-800);
+  --border-strong: var(--raw-neutral-700);
+
+  /* Interactive Actions */
+  --action-primary: var(--raw-lime-400);
+  --action-primary-hover: var(--raw-lime-300);
+  --action-primary-text: var(--raw-neutral-950);
+  --action-accent-text: var(--raw-lime-400);
+  --focus-ring-color: var(--raw-lime-400);
+
+  /* Semantic Status */
+  --status-info: var(--raw-cyan-400);
+  --status-warn: var(--raw-amber-400);
+  --status-danger: var(--raw-rose-400);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --surface-page: var(--raw-neutral-50);
+  --surface-raised: var(--raw-neutral-0);
+  --surface-subtle: var(--raw-neutral-100);
+  --surface-hover: var(--raw-neutral-200);
+  --surface-inverse: var(--raw-neutral-950);
+
+  /* Text */
+  --text-primary: var(--raw-neutral-950);
+  --text-secondary: var(--raw-neutral-700);
+  --text-muted: var(--raw-neutral-500);
+  --text-inverse: var(--raw-neutral-50);
+
+  /* Borders & Edges */
+  --border-subtle: var(--raw-neutral-200);
+  --border-strong: var(--raw-neutral-300);
+
+  /* Interactive Actions */
+  --action-primary: var(--raw-lime-700);
+  --action-primary-hover: var(--raw-lime-800);
+  --action-primary-text: var(--raw-neutral-0);
+  --action-accent-text: var(--raw-lime-700);
+  --focus-ring-color: var(--raw-lime-700);
+
+  /* Semantic Status */
+  --status-info: var(--raw-cyan-400);
+  --status-warn: var(--raw-amber-400);
+  --status-danger: var(--raw-rose-400);
+}

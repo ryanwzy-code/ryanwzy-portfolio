@@ -1,0 +1,65 @@
+/* ============================================================================
+ * LAYER 3: COMPONENT SHARED RULES
+ * Shared structural recipes across component families.
+ * ============================================================================ */
+
+:root {
+  /* One-Edge Rule: a card gets ONE clean edge (border), never stacked shadows */
+  --card-bg: var(--surface-raised);
+  --card-edge: 1px solid var(--border-subtle);
+  --card-edge-hover: 1px solid var(--border-strong);
+  --card-radius: var(--raw-radius-md);
+  --card-padding: var(--raw-space-5);
+
+  /* Controls & Hit-Area Rule */
+  --control-radius: var(--raw-radius-sm);
+  --control-hit-min: 44px;
+  --focus-ring: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring-color);
+
+  /* Motion Semantic Aliases */
+  --motion-enter-curve: var(--raw-ease-breath);
+  --motion-exit-curve: var(--raw-ease-exit);
+  --motion-tactile-curve: var(--raw-ease-snappy);
+  --motion-enter-duration: var(--raw-duration-base);
+  --motion-exit-duration: var(--raw-duration-fast);
+  --motion-hover-duration: var(--raw-duration-instant);
+}
+
+/* Global Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--raw-font-sans);
+  font-size: var(--raw-text-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--raw-font-mono);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-speed-scale: 0.01;
+  }
+}

@@ -1,0 +1,27 @@
+/* ============================================================================
+ * DESIGN ENGINEER DEBUG MODE (Cmd+Shift+D / Ctrl+Shift+D)
+ * Uses `outline` (never `border`) so turning it on shifts ZERO pixels.
+ * ============================================================================ */
+
+[data-debug='true'] section,
+[data-debug='true'] header,
+[data-debug='true'] main,
+[data-debug='true'] footer {
+  outline: 1px dashed rgba(77, 232, 255, 0.55) !important;
+  outline-offset: -1px;
+}
+
+[data-debug='true'] button {
+  outline: 1px solid rgba(255, 92, 124, 0.85) !important;
+  outline-offset: 1px;
+}
+
+[data-debug='true'] a {
+  outline: 1px solid rgba(77, 166, 255, 0.85) !important;
+  outline-offset: 1px;
+}
+
+[data-debug='true'] [data-slot='card'] {
+  outline: 1px dashed rgba(255, 191, 77, 0.7) !important;
+  outline-offset: -1px;
+}
