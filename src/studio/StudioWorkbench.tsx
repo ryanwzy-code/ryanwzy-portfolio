@@ -32,6 +32,15 @@ import {
   ShowcaseGallery,
 } from '../design-system/containers/CaseCarriers';
 import { ComponentIndexBar } from './ComponentIndexBar';
+import {
+  PORTFOLIO_ADRS,
+  PORTFOLIO_PATTERNS,
+  STUDIO_DOC_NAV,
+  type StudioDocChapter,
+} from './studioDocs';
+import { BEZIER_TOKENS } from '../design-system/motion/tokens';
+import { NOTION_CMS } from '../content/cases';
+import { TOKEN_LAYERS } from '../content/profile';
 import './StudioWorkbench.css';
 
 const EDGE_STYLES: CardEdgeStyle[] = ['crisp', 'hairline', 'accent'];
@@ -329,6 +338,8 @@ export function StudioWorkbench() {
   const { mode, setMode, theme, setTheme, overrides, setOverride, resetOverrides } =
     useDesignSystem();
 
+  const [activeChapter, setActiveChapter] = useState<StudioDocChapter>('overview');
+  const [showTokenLab, setShowTokenLab] = useState(true);
   const [editorTab, setEditorTab] = useState<EditorLayerTab>('layer2');
   const [layer1, setLayer1] = useState<Layer1State>(readLiveLayer1);
   const [layer3, setLayer3] = useState<Layer3State>(readLiveLayer3);
@@ -337,12 +348,20 @@ export function StudioWorkbench() {
   const [saveResult, setSaveResult] = useState<{ ok: boolean; output: string } | null>(null);
   const canvasScrollRef = useRef<HTMLElement | null>(null);
 
+  const selectChapter = (chapter: StudioDocChapter) => {
+    setActiveChapter(chapter);
+    canvasScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const scrollToStudioSection = (sectionId: string) => {
-    const container = canvasScrollRef.current;
-    const target = container?.querySelector<HTMLElement>(`#${sectionId}`);
-    if (container && target) {
-      container.scrollTo({ top: target.offsetTop - 12, behavior: 'smooth' });
-    }
+    setActiveChapter('components');
+    window.requestAnimationFrame(() => {
+      const container = canvasScrollRef.current;
+      const target = container?.querySelector<HTMLElement>(`#${sectionId}`);
+      if (container && target) {
+        container.scrollTo({ top: target.offsetTop - 12, behavior: 'smooth' });
+      }
+    });
   };
 
   const baseElements = useMemo(() => resolveThemeElements(theme, mode), [theme, mode]);
@@ -587,8 +606,35 @@ export function StudioWorkbench() {
   };
 
   return (
-    <div className="studio-workbench">
+    <div className="studio-docs-shell" data-lab-open={String(showTokenLab)}>
+      {/* TOP DOCS BAR (Atom63-style Chapter Nav + Token Lab Toggle) */}
+      <div className="studio-docs-topbar">
+        <nav className="studio-docs-nav" aria-label="Design system documentation chapters">
+          {STUDIO_DOC_NAV.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="studio-docs-tab"
+              data-active={activeChapter === item.id || undefined}
+              onClick={() => selectChapter(item.id)}
+            >
+              <span className="studio-docs-tab-idx">{item.index}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+
+        <Button
+          variant={showTokenLab ? 'primary' : 'subtle'}
+          onClick={() => setShowTokenLab((v) => !v)}
+        >
+          {showTokenLab ? 'Hide Token Lab' : 'Open Token Lab'}
+        </Button>
+      </div>
+
+      <div className="studio-workbench" data-lab-open={String(showTokenLab)}>
       {/* LEFT: Independently scrollable 3-Layer Inspector (L1 Raw / L2 Theme / L3 Comp) */}
+      {showTokenLab && (
       <aside className="studio-sidebar" aria-label="3-Layer Token Inspector">
         <div className="studio-sidebar-top">
           <div className="studio-panel-head">
@@ -1116,18 +1162,119 @@ export function StudioWorkbench() {
           </Button>
         </div>
       </aside>
+      )}
 
-      {/* RIGHT: Always-visible full component catalog organized into clear sections */}
+      {/* RIGHT: Atom63-structured Docs & Live Component Canvas */}
       <section
         ref={canvasScrollRef}
         className="studio-canvas-scroll"
-        aria-label="Live component showcase"
+        aria-label="Design system documentation and live showcase"
       >
         <div className="studio-canvas-inner">
-          <ComponentIndexBar onScrollToSection={scrollToStudioSection} />
+          {/* CHAPTER 01: OVERVIEW & ARCHITECTURE DECISION RECORDS */}
+          {activeChapter === 'overview' && (
+            <>
+              <section className="studio-panel-section">
+                <div className="studio-panel-section-head">
+                  <Badge>01 · System Architecture</Badge>
+                  <h2>ryanwzy Design System</h2>
+                  <p className="ds-muted">
+                    An opinionated 3-layer design system built for a motion designer &amp; design
+                    engineer portfolio — combining Atom63&apos;s strict token contracts with
+                    adaptive video carriers, Bezier motion physics, and a Notion CMS asset pipeline.
+                  </p>
+                </div>
 
-          {/* Section 1: Color Restraint & Hierarchy */}
-          <section className="studio-panel-section">
+                <div className="studio-docs-grid-3">
+                  {TOKEN_LAYERS.map((tl) => (
+                    <Card key={tl.layer}>
+                      <div className="studio-card-stack">
+                        <Badge>{tl.layer}</Badge>
+                        <code>{tl.file}</code>
+                        <p className="ds-muted">{tl.description}</p>
+                        <div className="studio-row-wrap">
+                          {tl.examples.map((ex) => (
+                            <Tag key={ex} tone="subtle">
+                              {ex}
+                            </Tag>
+                          ))}
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </section>
+
+              <section className="studio-panel-section">
+                <div className="studio-panel-section-head">
+                  <Badge>Guardrail Pipeline</Badge>
+                  <h2>Automated Verification Commands</h2>
+                  <p className="ds-muted">
+                    Every UI change is gated by zero-tolerance scripts before build.
+                  </p>
+                </div>
+                <Card>
+                  <div className="studio-cli-list">
+                    <div className="studio-cli-row">
+                      <code>npm run sync:themes</code>
+                      <span className="ds-muted">
+                        Generates semantic.css 1:1 from themes/registry.ts (4 themes × 2 modes)
+                      </span>
+                    </div>
+                    <div className="studio-cli-row">
+                      <code>npm run sync:notion</code>
+                      <span className="ds-muted">
+                        Syncs &amp; validates {NOTION_CMS.items.length} case assets from Notion CMS
+                      </span>
+                    </div>
+                    <div className="studio-cli-row">
+                      <code>npm run scan:usage</code>
+                      <span className="ds-muted">
+                        AST-scans production references for all 18 components
+                      </span>
+                    </div>
+                    <div className="studio-cli-row">
+                      <code>npm run check:ds</code>
+                      <span className="ds-muted">
+                        Enforces 0 raw colors, 0 --raw-* leaks, and 48 WCAG 2.1 AA contrast pairs
+                      </span>
+                    </div>
+                  </div>
+                </Card>
+              </section>
+
+              <section className="studio-panel-section">
+                <div className="studio-panel-section-head">
+                  <Badge>Decision Records</Badge>
+                  <h2>Architecture Decision Records (ADRs)</h2>
+                  <p className="ds-muted">
+                    Why every constraint in this system exists and which script enforces it.
+                  </p>
+                </div>
+                <div className="studio-docs-grid-2">
+                  {PORTFOLIO_ADRS.map((adr) => (
+                    <Card key={adr.id}>
+                      <div className="studio-card-stack">
+                        <div className="studio-panel-head">
+                          <Badge emphasis="accent">{adr.id}</Badge>
+                          <code className="ds-type-mono">{adr.enforcedBy}</code>
+                        </div>
+                        <h3 className="ds-type-title">{adr.title}</h3>
+                        <p className="ds-muted">{adr.decision}</p>
+                        <p className="ds-type-caption">{adr.why}</p>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* CHAPTER 02: FOUNDATIONS (Color Restraint, Typography, Motion Physics) */}
+          {activeChapter === 'foundations' && (
+            <>
+              {/* Section 1: Color Restraint & Hierarchy */}
+              <section className="studio-panel-section">
             <div className="studio-panel-section-head">
               <Badge>01 · Color Restraint</Badge>
               <h2>Hierarchy First, Single Accent Highlight</h2>
@@ -1220,8 +1367,41 @@ export function StudioWorkbench() {
             </Card>
           </section>
 
-          {/* Section 3: Core Primitives (UI Forms Only) */}
-          <section id="studio-sec-primitives" className="studio-panel-section">
+          {/* Section 3: Motion & Bezier Physics (Portfolio Signature) */}
+          <section className="studio-panel-section">
+            <div className="studio-panel-section-head">
+              <Badge>03 · Motion Physics</Badge>
+              <h2>Paired Bezier Curves &amp; Global Speed Scale</h2>
+              <p className="ds-muted">
+                All UI transitions inherit named cubic-bezier curves from motion/tokens.ts and scale
+                live with the AppearanceBar speed multiplier.
+              </p>
+            </div>
+            <div className="studio-docs-grid-3">
+              {Object.values(BEZIER_TOKENS).map((token) => (
+                <Card key={token.id}>
+                  <div className="studio-card-stack">
+                    <Badge>{token.label}</Badge>
+                    <code>cubic-bezier({token.curve.join(', ')})</code>
+                    <span className="ds-type-mono">
+                      {token.id} · {token.durationSec}s
+                    </span>
+                    <p className="ds-muted">{token.purpose}</p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </section>
+            </>
+          )}
+
+          {/* CHAPTER 04: COMPONENTS & LIVE USAGE INSPECTOR */}
+          {activeChapter === 'components' && (
+            <>
+              <ComponentIndexBar onScrollToSection={scrollToStudioSection} />
+
+              {/* Section 3: Core Primitives (UI Forms Only) */}
+              <section id="studio-sec-primitives" className="studio-panel-section">
             <div className="studio-panel-section-head">
               <Badge>03 · Primitives</Badge>
               <h2>Buttons, Badges &amp; Tags (UI Variants Only)</h2>
@@ -1448,33 +1628,108 @@ export function StudioWorkbench() {
               ]}
             />
           </section>
+            </>
+          )}
 
-          {/* Section 7: Local Section Scoping */}
-          <section className="studio-panel-section">
-            <div className="studio-panel-section-head">
-              <Badge>07 · Theme Scoping</Badge>
-              <h2>All Themes Side-by-Side (Per-Project Reskin)</h2>
-            </div>
-            <div className="studio-scope-grid">
-              {THEME_IDS.map((id) => (
-                <section key={id} data-theme={id} className="studio-scoped-tile">
-                  <Card>
-                    <div className="studio-card-stack">
-                      <Badge>{THEME_REGISTRY[id].name}</Badge>
-                      <code>{`<section data-theme="${id}">`}</code>
-                      <div className="studio-row-wrap">
-                        <Tag tone="emphasis">Emphasis</Tag>
-                        <Tag tone="subtle">Subtle</Tag>
+          {/* CHAPTER 03: THEMES & SURFACES */}
+          {activeChapter === 'themes' && (
+            <section className="studio-panel-section">
+              <div className="studio-panel-section-head">
+                <Badge>03 · Themes &amp; Surfaces</Badge>
+                <h2>Orthogonal Mode × Theme Scoping (Per-Project Reskin)</h2>
+                <p className="ds-muted">
+                  Each case study mounts its own semantic theme locally via{' '}
+                  <code>data-theme</code> while inheriting global dark/light <code>data-mode</code>.
+                  Use the live 3-Layer Token Lab to edit and save directly to{' '}
+                  <code>themes/registry.ts</code>.
+                </p>
+              </div>
+              <div className="studio-scope-grid">
+                {THEME_IDS.map((id) => (
+                  <section key={id} data-theme={id} className="studio-scoped-tile">
+                    <Card>
+                      <div className="studio-card-stack">
+                        <Badge>{THEME_REGISTRY[id].name}</Badge>
+                        <code>{`<section data-theme="${id}">`}</code>
+                        <div className="studio-row-wrap">
+                          <Tag tone="emphasis">Emphasis</Tag>
+                          <Tag tone="subtle">Subtle</Tag>
+                        </div>
+                        <Button variant="primary">Primary</Button>
                       </div>
-                      <Button variant="primary">Primary</Button>
+                    </Card>
+                  </section>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* CHAPTER 05: PATTERNS & GOVERNANCE */}
+          {activeChapter === 'patterns' && (
+            <>
+              <section className="studio-panel-section">
+                <div className="studio-panel-section-head">
+                  <Badge>05 · Portfolio Patterns</Badge>
+                  <h2>Recurring Media, Layout &amp; Content Contracts</h2>
+                  <p className="ds-muted">
+                    Domain-specific patterns that distinguish a motion portfolio system from a
+                    generic SaaS component library.
+                  </p>
+                </div>
+                <div className="studio-docs-grid-2">
+                  {PORTFOLIO_PATTERNS.map((pat) => (
+                    <Card key={pat.id}>
+                      <div className="studio-card-stack">
+                        <div className="studio-panel-head">
+                          <Badge emphasis="accent">{pat.id}</Badge>
+                          <code className="ds-type-mono">{pat.carrier}</code>
+                        </div>
+                        <h3 className="ds-type-title">{pat.name}</h3>
+                        <p className="ds-muted">{pat.rule}</p>
+                        <span className="ds-type-mono">Used in: {pat.usedIn}</span>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
+              </section>
+
+              <section className="studio-panel-section">
+                <div className="studio-panel-section-head">
+                  <Badge>Content Governance</Badge>
+                  <h2>Notion CMS Single Source of Truth</h2>
+                  <p className="ds-muted">
+                    {NOTION_CMS.items.length} active case media rows synced from Notion (last sync:{' '}
+                    {NOTION_CMS.source.syncedAt.slice(0, 10)}).
+                  </p>
+                </div>
+                <Card>
+                  <div className="studio-card-stack">
+                    <div className="studio-row-wrap">
+                      <Tag tone="emphasis">{NOTION_CMS.items.length} Active Assets</Tag>
+                      <Tag tone="subtle">11 Motion Cases</Tag>
+                      <Tag tone="subtle">Zero Hardcoded Media Paths</Tag>
                     </div>
-                  </Card>
-                </section>
-              ))}
-            </div>
-          </section>
+                    <p className="ds-muted">
+                      Edit asset order, titles, or visibility in Notion, then run{' '}
+                      <code>npm run sync:notion</code> to update <code>src/content/notion-cms.json</code>{' '}
+                      and verify every local file path.
+                    </p>
+                    <a
+                      href={NOTION_CMS.source.databaseUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="ds-tile-link"
+                    >
+                      Open Site Case Assets CMS in Notion ↗
+                    </a>
+                  </div>
+                </Card>
+              </section>
+            </>
+          )}
         </div>
       </section>
+      </div>
     </div>
   );
 }
