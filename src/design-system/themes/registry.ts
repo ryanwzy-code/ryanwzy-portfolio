@@ -1,5 +1,13 @@
 export type ThemeMode = 'dark' | 'light';
-export type ThemeId = 'kinetic' | 'paper' | 'firefly' | 'tiktok';
+export type ThemeId =
+  | 'lime'
+  | 'emerald'
+  | 'cyan'
+  | 'cobalt'
+  | 'violet'
+  | 'magenta'
+  | 'vermilion'
+  | 'amber';
 export type CardEdgeStyle = 'crisp' | 'hairline' | 'accent';
 
 export interface ThemeLevers {
@@ -109,10 +117,10 @@ export const DEFAULT_COMPONENT_ELEMENTS = {
  * highlights primary action, active selection, and focus ring.
  */
 export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
-  kinetic: {
-    id: 'kinetic',
-    name: 'Kinetic Lime',
-    tagline: 'Signature motion-first darkroom & crisp editorial contrast',
+  lime: {
+    id: 'lime',
+    name: 'Lime',
+    tagline: 'Electric lime accent · WCAG 2.1 AA verified',
     modes: {
       dark: {
         accent: '#c8ff4d',
@@ -120,11 +128,11 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
         accentText: '#0c0c0b',
         surfaceTint: '#0c0c0b',
         cardRadius: '12px',
-        cardEdgeStyle: 'crisp',
+        cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#dc3004',
-        accentHover: '#bd2600',
+        accent: '#3d6b00',
+        accentHover: '#2e5200',
         accentText: '#ffffff',
         surfaceTint: '#f8f8f7',
         cardRadius: '12px',
@@ -132,72 +140,164 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
       },
     },
   },
-  paper: {
-    id: 'paper',
-    name: 'Editorial Paper',
-    tagline: 'Print-inspired vermilion accent with tighter architectural corners',
+  emerald: {
+    id: 'emerald',
+    name: 'Emerald',
+    tagline: 'Signal emerald accent · WCAG 2.1 AA verified',
     modes: {
       dark: {
-        accent: '#ff7043',
-        accentHover: '#ff8a65',
+        accent: '#34e89e',
+        accentHover: '#66f0b6',
         accentText: '#0c0c0b',
-        surfaceTint: '#11100f',
-        cardRadius: '6px',
-        cardEdgeStyle: 'hairline',
-      },
-      light: {
-        accent: '#b83214',
-        accentHover: '#96270e',
-        accentText: '#ffffff',
-        surfaceTint: '#f7f4ee',
-        cardRadius: '6px',
-        cardEdgeStyle: 'hairline',
-      },
-    },
-  },
-  firefly: {
-    id: 'firefly',
-    name: 'Firefly Showcase',
-    tagline: 'Automotive warm signal with soft sculptural card edges',
-    modes: {
-      dark: {
-        accent: '#c8ff4d',
-        accentHover: '#d9ff80',
-        accentText: '#0c0c0b',
-        surfaceTint: '#0e0f0d',
-        cardRadius: '16px',
+        surfaceTint: '#0c0c0b',
+        cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#2c816c',
-        accentHover: '#537f74',
+        accent: '#0d6e52',
+        accentHover: '#09553f',
         accentText: '#ffffff',
-        surfaceTint: '#faf8f2',
-        cardRadius: '16px',
-        cardEdgeStyle: 'accent',
+        surfaceTint: '#f8f8f7',
+        cardRadius: '12px',
+        cardEdgeStyle: 'crisp',
       },
     },
   },
-  tiktok: {
-    id: 'tiktok',
-    name: 'TikTok Kinetic',
-    tagline: 'High-energy commercial signal for live motion pieces',
+  cyan: {
+    id: 'cyan',
+    name: 'Cyan',
+    tagline: 'Kinetic cyan accent · WCAG 2.1 AA verified',
     modes: {
       dark: {
         accent: '#4de8ff',
         accentHover: '#80efff',
         accentText: '#0c0c0b',
-        surfaceTint: '#0b0d10',
-        cardRadius: '18px',
+        surfaceTint: '#0c0c0b',
+        cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
         accent: '#00687a',
         accentHover: '#005160',
         accentText: '#ffffff',
-        surfaceTint: '#f5f9fa',
-        cardRadius: '18px',
+        surfaceTint: '#f8f8f7',
+        cardRadius: '12px',
+        cardEdgeStyle: 'crisp',
+      },
+    },
+  },
+  cobalt: {
+    id: 'cobalt',
+    name: 'Cobalt',
+    tagline: 'Precision cobalt accent · WCAG 2.1 AA verified',
+    modes: {
+      dark: {
+        accent: '#7aa8ff',
+        accentHover: '#9ec0ff',
+        accentText: '#0c0c0b',
+        surfaceTint: '#0c0c0b',
+        cardRadius: '12px',
         cardEdgeStyle: 'accent',
+      },
+      light: {
+        accent: '#1d4ed8',
+        accentHover: '#1e40af',
+        accentText: '#ffffff',
+        surfaceTint: '#f8f8f7',
+        cardRadius: '12px',
+        cardEdgeStyle: 'crisp',
+      },
+    },
+  },
+  violet: {
+    id: 'violet',
+    name: 'Violet',
+    tagline: 'Studio violet accent · WCAG 2.1 AA verified',
+    modes: {
+      dark: {
+        accent: '#b794ff',
+        accentHover: '#ccb3ff',
+        accentText: '#0c0c0b',
+        surfaceTint: '#0c0c0b',
+        cardRadius: '12px',
+        cardEdgeStyle: 'accent',
+      },
+      light: {
+        accent: '#6d28d9',
+        accentHover: '#5b21b6',
+        accentText: '#ffffff',
+        surfaceTint: '#f8f8f7',
+        cardRadius: '12px',
+        cardEdgeStyle: 'crisp',
+      },
+    },
+  },
+  magenta: {
+    id: 'magenta',
+    name: 'Magenta',
+    tagline: 'Vivid magenta accent · WCAG 2.1 AA verified',
+    modes: {
+      dark: {
+        accent: '#ff7ad9',
+        accentHover: '#ff9ee3',
+        accentText: '#0c0c0b',
+        surfaceTint: '#0c0c0b',
+        cardRadius: '12px',
+        cardEdgeStyle: 'accent',
+      },
+      light: {
+        accent: '#be185d',
+        accentHover: '#9d174d',
+        accentText: '#ffffff',
+        surfaceTint: '#f8f8f7',
+        cardRadius: '12px',
+        cardEdgeStyle: 'crisp',
+      },
+    },
+  },
+  vermilion: {
+    id: 'vermilion',
+    name: 'Vermilion',
+    tagline: 'Editorial vermilion accent · WCAG 2.1 AA verified',
+    modes: {
+      dark: {
+        accent: '#ff7043',
+        accentHover: '#ff8f6b',
+        accentText: '#0c0c0b',
+        surfaceTint: '#0c0c0b',
+        cardRadius: '12px',
+        cardEdgeStyle: 'accent',
+      },
+      light: {
+        accent: '#c22f0a',
+        accentHover: '#9e2508',
+        accentText: '#ffffff',
+        surfaceTint: '#f8f8f7',
+        cardRadius: '12px',
+        cardEdgeStyle: 'crisp',
+      },
+    },
+  },
+  amber: {
+    id: 'amber',
+    name: 'Amber',
+    tagline: 'Warm amber accent · WCAG 2.1 AA verified',
+    modes: {
+      dark: {
+        accent: '#ffc43d',
+        accentHover: '#ffd36b',
+        accentText: '#0c0c0b',
+        surfaceTint: '#0c0c0b',
+        cardRadius: '12px',
+        cardEdgeStyle: 'accent',
+      },
+      light: {
+        accent: '#9a5800',
+        accentHover: '#7c4700',
+        accentText: '#ffffff',
+        surfaceTint: '#f8f8f7',
+        cardRadius: '12px',
+        cardEdgeStyle: 'crisp',
       },
     },
   },

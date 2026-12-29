@@ -15,6 +15,7 @@
   --surface-subtle: var(--raw-neutral-800);
   --surface-hover: var(--raw-neutral-700);
   --surface-inverse: var(--raw-neutral-50);
+  --surface-overlay: color-mix(in srgb, var(--surface-page) 82%, transparent);
 
   /* Text */
   --text-primary: var(--raw-neutral-50);
@@ -56,6 +57,7 @@
   --surface-subtle: var(--raw-neutral-100);
   --surface-hover: var(--raw-neutral-200);
   --surface-inverse: var(--raw-neutral-950);
+  --surface-overlay: color-mix(in srgb, var(--surface-page) 84%, transparent);
 
   /* Text */
   --text-primary: var(--raw-neutral-950);
@@ -84,8 +86,8 @@
  * ORTHOGONAL BRAND THEMES ([data-theme])
  * ============================================================================ */
 /* AUTO-GENERATED THEME BLOCKS:START */
-/* 1. Kinetic Lime */
-[data-theme='kinetic'] {
+/* 1. Lime */
+[data-theme='lime'] {
   --surface-page: #0c0c0b;
   --action-primary: #c8ff4d;
   --action-primary-hover: #d9ff80;
@@ -93,90 +95,186 @@
   --action-accent-text: #c8ff4d;
   --focus-ring-color: #c8ff4d;
   --card-radius: 12px;
-  --card-edge: 1px solid var(--border-subtle);
+  --card-edge: 1px solid var(--border-accent-subtle);
 }
 
-[data-mode='light'][data-theme='kinetic'],
-[data-mode='light'] [data-theme='kinetic'] {
+[data-mode='light'][data-theme='lime'],
+[data-mode='light'] [data-theme='lime'] {
   --surface-page: #f8f8f7;
-  --action-primary: #dc3004;
-  --action-primary-hover: #bd2600;
+  --action-primary: #3d6b00;
+  --action-primary-hover: #2e5200;
   --action-primary-text: #ffffff;
-  --action-accent-text: #dc3004;
-  --focus-ring-color: #dc3004;
+  --action-accent-text: #3d6b00;
+  --focus-ring-color: #3d6b00;
   --card-radius: 12px;
   --card-edge: 1px solid var(--border-subtle);
 }
 
-/* 2. Editorial Paper */
-[data-theme='paper'] {
-  --surface-page: #11100f;
-  --action-primary: #ff7043;
-  --action-primary-hover: #ff8a65;
+/* 2. Emerald */
+[data-theme='emerald'] {
+  --surface-page: #0c0c0b;
+  --action-primary: #34e89e;
+  --action-primary-hover: #66f0b6;
   --action-primary-text: #0c0c0b;
-  --action-accent-text: #ff7043;
-  --focus-ring-color: #ff7043;
-  --card-radius: 6px;
-  --card-edge: 1px solid var(--border-strong);
-}
-
-[data-mode='light'][data-theme='paper'],
-[data-mode='light'] [data-theme='paper'] {
-  --surface-page: #f7f4ee;
-  --action-primary: #b83214;
-  --action-primary-hover: #96270e;
-  --action-primary-text: #ffffff;
-  --action-accent-text: #b83214;
-  --focus-ring-color: #b83214;
-  --card-radius: 6px;
-  --card-edge: 1px solid var(--border-strong);
-}
-
-/* 3. Firefly Showcase */
-[data-theme='firefly'] {
-  --surface-page: #0e0f0d;
-  --action-primary: #c8ff4d;
-  --action-primary-hover: #d9ff80;
-  --action-primary-text: #0c0c0b;
-  --action-accent-text: #c8ff4d;
-  --focus-ring-color: #c8ff4d;
-  --card-radius: 16px;
+  --action-accent-text: #34e89e;
+  --focus-ring-color: #34e89e;
+  --card-radius: 12px;
   --card-edge: 1px solid var(--border-accent-subtle);
 }
 
-[data-mode='light'][data-theme='firefly'],
-[data-mode='light'] [data-theme='firefly'] {
-  --surface-page: #faf8f2;
-  --action-primary: #2c816c;
-  --action-primary-hover: #537f74;
+[data-mode='light'][data-theme='emerald'],
+[data-mode='light'] [data-theme='emerald'] {
+  --surface-page: #f8f8f7;
+  --action-primary: #0d6e52;
+  --action-primary-hover: #09553f;
   --action-primary-text: #ffffff;
-  --action-accent-text: #2c816c;
-  --focus-ring-color: #2c816c;
-  --card-radius: 16px;
-  --card-edge: 1px solid var(--border-accent-subtle);
+  --action-accent-text: #0d6e52;
+  --focus-ring-color: #0d6e52;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
 }
 
-/* 4. TikTok Kinetic */
-[data-theme='tiktok'] {
-  --surface-page: #0b0d10;
+/* 3. Cyan */
+[data-theme='cyan'] {
+  --surface-page: #0c0c0b;
   --action-primary: #4de8ff;
   --action-primary-hover: #80efff;
   --action-primary-text: #0c0c0b;
   --action-accent-text: #4de8ff;
   --focus-ring-color: #4de8ff;
-  --card-radius: 18px;
+  --card-radius: 12px;
   --card-edge: 1px solid var(--border-accent-subtle);
 }
 
-[data-mode='light'][data-theme='tiktok'],
-[data-mode='light'] [data-theme='tiktok'] {
-  --surface-page: #f5f9fa;
+[data-mode='light'][data-theme='cyan'],
+[data-mode='light'] [data-theme='cyan'] {
+  --surface-page: #f8f8f7;
   --action-primary: #00687a;
   --action-primary-hover: #005160;
   --action-primary-text: #ffffff;
   --action-accent-text: #00687a;
   --focus-ring-color: #00687a;
-  --card-radius: 18px;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
+}
+
+/* 4. Cobalt */
+[data-theme='cobalt'] {
+  --surface-page: #0c0c0b;
+  --action-primary: #7aa8ff;
+  --action-primary-hover: #9ec0ff;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #7aa8ff;
+  --focus-ring-color: #7aa8ff;
+  --card-radius: 12px;
   --card-edge: 1px solid var(--border-accent-subtle);
+}
+
+[data-mode='light'][data-theme='cobalt'],
+[data-mode='light'] [data-theme='cobalt'] {
+  --surface-page: #f8f8f7;
+  --action-primary: #1d4ed8;
+  --action-primary-hover: #1e40af;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #1d4ed8;
+  --focus-ring-color: #1d4ed8;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
+}
+
+/* 5. Violet */
+[data-theme='violet'] {
+  --surface-page: #0c0c0b;
+  --action-primary: #b794ff;
+  --action-primary-hover: #ccb3ff;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #b794ff;
+  --focus-ring-color: #b794ff;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-accent-subtle);
+}
+
+[data-mode='light'][data-theme='violet'],
+[data-mode='light'] [data-theme='violet'] {
+  --surface-page: #f8f8f7;
+  --action-primary: #6d28d9;
+  --action-primary-hover: #5b21b6;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #6d28d9;
+  --focus-ring-color: #6d28d9;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
+}
+
+/* 6. Magenta */
+[data-theme='magenta'] {
+  --surface-page: #0c0c0b;
+  --action-primary: #ff7ad9;
+  --action-primary-hover: #ff9ee3;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #ff7ad9;
+  --focus-ring-color: #ff7ad9;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-accent-subtle);
+}
+
+[data-mode='light'][data-theme='magenta'],
+[data-mode='light'] [data-theme='magenta'] {
+  --surface-page: #f8f8f7;
+  --action-primary: #be185d;
+  --action-primary-hover: #9d174d;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #be185d;
+  --focus-ring-color: #be185d;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
+}
+
+/* 7. Vermilion */
+[data-theme='vermilion'] {
+  --surface-page: #0c0c0b;
+  --action-primary: #ff7043;
+  --action-primary-hover: #ff8f6b;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #ff7043;
+  --focus-ring-color: #ff7043;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-accent-subtle);
+}
+
+[data-mode='light'][data-theme='vermilion'],
+[data-mode='light'] [data-theme='vermilion'] {
+  --surface-page: #f8f8f7;
+  --action-primary: #c22f0a;
+  --action-primary-hover: #9e2508;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #c22f0a;
+  --focus-ring-color: #c22f0a;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
+}
+
+/* 8. Amber */
+[data-theme='amber'] {
+  --surface-page: #0c0c0b;
+  --action-primary: #ffc43d;
+  --action-primary-hover: #ffd36b;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #ffc43d;
+  --focus-ring-color: #ffc43d;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-accent-subtle);
+}
+
+[data-mode='light'][data-theme='amber'],
+[data-mode='light'] [data-theme='amber'] {
+  --surface-page: #f8f8f7;
+  --action-primary: #9a5800;
+  --action-primary-hover: #7c4700;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #9a5800;
+  --focus-ring-color: #9a5800;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
 }
 /* AUTO-GENERATED THEME BLOCKS:END */

@@ -253,7 +253,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
   const map: Record<string, CaseStudyData> = {
     tiktok: {
       id: 'tiktok',
-      theme: 'tiktok',
+      theme: 'cyan',
       year: '2023–2024',
       eyebrow: zh ? '动态系统 · 海外运营' : 'Motion System · Operations',
       title: zh ? 'TikTok 海外运营动效体系' : 'TikTok Overseas Operations',
@@ -292,7 +292,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
 
     'ant-fortune': {
       id: 'ant-fortune',
-      theme: 'kinetic',
+      theme: 'lime',
       year: '2023',
       eyebrow: zh ? '产品引导动效' : 'Product · Onboarding',
       title: zh ? '蚂蚁财富' : 'Ant Fortune',
@@ -312,7 +312,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
 
     'dora-ai': {
       id: 'dora-ai',
-      theme: 'kinetic',
+      theme: 'lime',
       year: '2023',
       eyebrow: zh ? 'AI 产品发布片' : 'Product Launch Film',
       title: 'Dora AI Beta',
@@ -331,7 +331,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
 
     gtn9: {
       id: 'gtn9',
-      theme: 'paper',
+      theme: 'vermilion',
       year: '2022',
       eyebrow: zh ? '品牌发布片 · 2D & 3D' : 'Brand Identity Film · 2D & 3D',
       title: zh ? 'GTN9 品牌升级' : 'GTN9 Rebrand',
@@ -358,7 +358,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
 
     masoomake: {
       id: 'masoomake',
-      theme: 'paper',
+      theme: 'vermilion',
       year: '2022',
       eyebrow: zh ? '品牌发布短片 · 2D & 3D' : 'Brand Launch Film · 2D & 3D',
       title: zh ? 'MASOOMAKE 品牌发布' : 'MASOOMAKE Launch',
@@ -385,7 +385,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
 
     bestar: {
       id: 'bestar',
-      theme: 'paper',
+      theme: 'vermilion',
       year: '2022–2023',
       eyebrow: zh ? '标志与逐帧动效' : 'Logo & Cel Motion',
       title: zh ? 'BeStar 咖啡' : 'BeStar',
@@ -405,7 +405,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
 
     flipos: {
       id: 'flipos',
-      theme: 'kinetic',
+      theme: 'lime',
       year: '2022',
       eyebrow: zh ? '品牌动态规范' : 'Brand Identity System',
       title: 'Flipos',
@@ -427,7 +427,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
 
     jollying: {
       id: 'jollying',
-      theme: 'paper',
+      theme: 'vermilion',
       year: '2021',
       eyebrow: zh ? '产品特性系列动效' : 'Product Feature Series',
       title: zh ? 'Jollying 箱包' : 'Jollying',
@@ -458,7 +458,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
 
     ca22: {
       id: 'ca22',
-      theme: 'kinetic',
+      theme: 'lime',
       year: '2022',
       eyebrow: zh ? '预告片与社媒宣发' : 'Trailer & Campaign',
       title: zh ? 'CA22 宣发预告' : 'Cthulhu Armageddon 2022',
@@ -489,7 +489,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
 
     'playground-3d': {
       id: 'playground-3d',
-      theme: 'kinetic',
+      theme: 'lime',
       year: zh ? '持续更新' : 'Ongoing',
       eyebrow: zh ? '三维视觉实验' : '3D Visual Lab',
       title: zh ? '3D 实验场' : 'Playground 3D',
@@ -508,16 +508,18 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
         { eyebrow: zh ? '状态' : 'Status', value: 'Live', meta: zh ? '持续更新' : 'Ongoing' },
       ],
       gallery: buildGallery('playground-3d', lang, {
-        descriptionEn: '14 lighting, shader, and geometric form studies.',
-        descriptionZh: '14 张独立光影与材质静帧实验。',
+        descriptionEn: '25 lighting, shader, dynamics, and procedural form experiments — click any piece to inspect.',
+        descriptionZh: '25 组完整 3D 动态与光影材质实验瀑布流（含 11 支动态模拟与 14 张静帧）——点击任意作品可放大预览详情。',
         columns: 3,
         aspect: 'auto',
+        layout: 'masonry',
+        showCaptions: false,
       }),
     },
 
     'repo-proposals': {
       id: 'repo-proposals',
-      theme: 'paper',
+      theme: 'vermilion',
       year: '2021–2024',
       eyebrow: zh ? '动态海报与未上线提案' : 'Experiments & Proposals',
       title: zh ? '自由实验与提案库' : 'Creative Repo',

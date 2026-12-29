@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useDesignSystem } from '../motion/MotionContext';
 import { BEZIER_TOKENS, scaledBezier } from '../motion/tokens';
@@ -10,6 +10,7 @@ export interface CarrierAsset {
   src?: string;
   type: 'video' | 'image';
   label: string;
+  caption?: string;
 }
 
 export interface ChapterItem {
@@ -76,6 +77,7 @@ export function ComparisonSplit({
 /**
  * 2. ShowcaseGallery
  * Responsive multi-asset gallery for GIF feature loops, 3D stills, and motion posters.
+ * Supports organic masonry layout and smooth shared-element Lightbox zoom with blurred backdrop.
  */
 export function ShowcaseGallery({
   title,
@@ -84,6 +86,7 @@ export function ShowcaseGallery({
   aspect = '4/3',
   layout = 'grid',
   showCaptions = true,
+  enableLightbox = true,
   items,
 }: {
   title: string;
@@ -92,8 +95,46 @@ export function ShowcaseGallery({
   aspect?: MediaAspect;
   layout?: 'grid' | 'masonry';
   showCaptions?: boolean;
+  enableLightbox?: boolean;
   items: CarrierAsset[];
 }) {
+  const { speed } = useDesignSystem();
+  const galleryId = useId();
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+
+  const activeItem = activeIdx !== null ? items[activeIdx] ?? null : null;
+
+  useEffect(() => {
+    if (activeIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveIdx(null);
+      } else if (e.key === 'ArrowRight') {
+        setActiveIdx((i) => (i === null ? null : (i + 1) % items.length));
+      } else if (e.key === 'ArrowLeft') {
+        setActiveIdx((i) => (i === null ? null : (i - 1 + items.length) % items.length));
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeIdx, items.length]);
+
+  const openLightbox = (idx: number) => {
+    if (!enableLightbox || !items[idx]?.src) return;
+    setActiveIdx(idx);
+  };
+
+  const stepLightbox = (delta: number) => {
+    setActiveIdx((i) => (i === null ? null : (i + delta + items.length) % items.length));
+  };
+
   return (
     <section data-slot="showcase-gallery" className="ds-gallery-block">
       <div className="ds-gallery-head">
@@ -102,54 +143,163 @@ export function ShowcaseGallery({
       </div>
       {layout === 'masonry' ? (
         <div className="ds-gallery-masonry" data-columns={columns}>
-          {items.map((item) => (
-            <figure
-              key={`${item.label}-${item.src ?? 'placeholder'}`}
-              className="ds-gallery-masonry-item"
-              title={item.label}
-            >
-              {item.src ? (
-                item.type === 'video' ? (
-                  <video
-                    src={item.src}
-                    className="ds-gallery-masonry-media"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                  />
+          {items.map((item, idx) => {
+            const layoutKey = `${galleryId}-item-${idx}`;
+            return (
+              <motion.figure
+                key={`${item.label}-${item.src ?? idx}`}
+                layoutId={enableLightbox && item.src ? layoutKey : undefined}
+                transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
+                className={`ds-gallery-masonry-item${enableLightbox && item.src ? ' ds-gallery-clickable' : ''}`}
+                title={item.label}
+                role={enableLightbox && item.src ? 'button' : undefined}
+                tabIndex={enableLightbox && item.src ? 0 : undefined}
+                onClick={() => openLightbox(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLightbox(idx);
+                  }
+                }}
+              >
+                {item.src ? (
+                  item.type === 'video' ? (
+                    <video
+                      src={item.src}
+                      className="ds-gallery-masonry-media"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
+                    <img
+                      src={item.src}
+                      alt={item.label}
+                      className="ds-gallery-masonry-media"
+                      loading="lazy"
+                    />
+                  )
                 ) : (
-                  <img
-                    src={item.src}
-                    alt={item.label}
-                    className="ds-gallery-masonry-media"
-                    loading="lazy"
-                  />
-                )
-              ) : (
-                <MediaFrame aspect="4/3" alt={item.label} placeholderLabel={item.label} />
-              )}
-              {showCaptions && <figcaption className="ds-gallery-caption">{item.label}</figcaption>}
-            </figure>
-          ))}
+                  <MediaFrame aspect="4/3" alt={item.label} placeholderLabel={item.label} />
+                )}
+                {showCaptions && <figcaption className="ds-gallery-caption">{item.label}</figcaption>}
+              </motion.figure>
+            );
+          })}
         </div>
       ) : (
         <div className="ds-gallery-grid" data-columns={columns}>
-          {items.map((item) => (
-            <figure key={`${item.label}-${item.src ?? 'placeholder'}`} className="ds-gallery-item">
-              <MediaFrame
-                src={item.src}
-                alt={item.label}
-                type={item.type}
-                aspect={aspect}
-                placeholderLabel={item.label}
-              />
-              {showCaptions && <figcaption className="ds-gallery-caption">{item.label}</figcaption>}
-            </figure>
-          ))}
+          {items.map((item, idx) => {
+            const layoutKey = `${galleryId}-item-${idx}`;
+            return (
+              <motion.figure
+                key={`${item.label}-${item.src ?? idx}`}
+                layoutId={enableLightbox && item.src ? layoutKey : undefined}
+                transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
+                className={`ds-gallery-item${enableLightbox && item.src ? ' ds-gallery-clickable' : ''}`}
+                role={enableLightbox && item.src ? 'button' : undefined}
+                tabIndex={enableLightbox && item.src ? 0 : undefined}
+                onClick={() => openLightbox(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLightbox(idx);
+                  }
+                }}
+              >
+                <MediaFrame
+                  src={item.src}
+                  alt={item.label}
+                  type={item.type}
+                  aspect={aspect}
+                  placeholderLabel={item.label}
+                />
+                {showCaptions && <figcaption className="ds-gallery-caption">{item.label}</figcaption>}
+              </motion.figure>
+            );
+          })}
         </div>
       )}
+
+      <AnimatePresence>
+        {activeItem && activeIdx !== null && (
+          <motion.div
+            key="ds-gallery-lightbox-backdrop"
+            className="ds-lightbox-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={scaledBezier(BEZIER_TOKENS.snappy, speed)}
+            onClick={() => setActiveIdx(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.label}
+          >
+            <div className="ds-lightbox-shell" onClick={(e) => e.stopPropagation()}>
+              <motion.div
+                layoutId={`${galleryId}-item-${activeIdx}`}
+                transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
+                className="ds-lightbox-stage"
+              >
+                {activeItem.type === 'video' ? (
+                  <video
+                    key={activeItem.src}
+                    src={activeItem.src}
+                    className="ds-lightbox-media"
+                    controls
+                    autoPlay
+                    loop
+                    playsInline
+                  />
+                ) : (
+                  <img
+                    src={activeItem.src}
+                    alt={activeItem.label}
+                    className="ds-lightbox-media"
+                  />
+                )}
+              </motion.div>
+
+              <motion.div
+                className="ds-lightbox-footer"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
+              >
+                <div className="ds-lightbox-meta">
+                  <strong className="ds-lightbox-title">{activeItem.label}</strong>
+                  {activeItem.caption && (
+                    <span className="ds-lightbox-caption">{activeItem.caption}</span>
+                  )}
+                </div>
+
+                <div className="ds-lightbox-controls">
+                  <Tag tone="subtle">{activeItem.type === 'video' ? 'VIDEO' : 'STILL'}</Tag>
+                  <Tag tone="subtle">
+                    {activeIdx + 1} / {items.length}
+                  </Tag>
+                  {items.length > 1 && (
+                    <>
+                      <Button variant="subtle" onClick={() => stepLightbox(-1)} aria-label="Previous item">
+                        ←
+                      </Button>
+                      <Button variant="subtle" onClick={() => stepLightbox(1)} aria-label="Next item">
+                        →
+                      </Button>
+                    </>
+                  )}
+                  <Button variant="subtle" onClick={() => setActiveIdx(null)} aria-label="Close preview">
+                    ✕
+                  </Button>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

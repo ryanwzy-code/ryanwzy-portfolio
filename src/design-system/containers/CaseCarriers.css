@@ -177,10 +177,96 @@
   border-color: var(--border-strong);
 }
 
+.ds-gallery-clickable {
+  cursor: zoom-in;
+}
+
 .ds-gallery-masonry-media {
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* Shared-Element Lightbox Overlay */
+.ds-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-section);
+  background: var(--surface-overlay);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.ds-lightbox-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-inline);
+  max-width: min(1160px, 92vw);
+  max-height: 90vh;
+}
+
+.ds-lightbox-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: calc(90vh - 88px);
+  border-radius: var(--frame-radius);
+  overflow: hidden;
+  border: var(--card-edge);
+  background: var(--surface-raised);
+}
+
+.ds-lightbox-media {
+  display: block;
+  max-width: min(1120px, 90vw);
+  max-height: calc(90vh - 96px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.ds-lightbox-footer {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-inline);
+  padding: var(--space-tight) var(--space-inline);
+  border-radius: var(--card-radius);
+  background: var(--surface-raised);
+  border: var(--card-edge);
+}
+
+.ds-lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ds-lightbox-title {
+  font-size: var(--type-body-size);
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.ds-lightbox-caption {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  color: var(--text-muted);
+}
+
+.ds-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-tight);
 }
 
 /* 3. ChapterReel */

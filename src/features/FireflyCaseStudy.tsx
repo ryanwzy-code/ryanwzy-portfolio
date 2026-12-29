@@ -174,7 +174,7 @@ export function FireflyCaseStudy({ onClose }: { onClose?: () => void }) {
   return (
     <CaseShell
       id="firefly"
-      theme="firefly"
+      theme="lime"
       logoSrc={FIREFLY_CASE_META.logoSrc}
       title={FIREFLY_CASE_META.title}
       summary={FIREFLY_CASE_META.summary}

@@ -106,7 +106,7 @@ const DIRECT_VAR_MAP: Array<[keyof LiveTokenOverrides, string]> = [
 
 export function DesignSystemProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<ThemeMode>('dark');
-  const [theme, setTheme] = useState<ThemeId>('kinetic');
+  const [theme, setTheme] = useState<ThemeId>('lime');
   const [speed, setSpeed] = useState<MotionSpeed>(1);
   const [debug, setDebug] = useState<boolean>(getInitialDebug);
   const [view, setViewState] = useState<AppView>(getInitialView);

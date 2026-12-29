@@ -360,7 +360,7 @@ export function PortfolioCatalog() {
                                 <Badge>{sub.title}</Badge>
                                 <span className="ds-muted">{sub.subtitle}</span>
                               </div>
-                              <MediaGrid columns={2}>
+                              <MediaGrid columns={3}>
                                 {subItems.map((item) => (
                                   <CatalogCard
                                     key={item.id}

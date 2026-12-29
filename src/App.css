@@ -328,62 +328,36 @@
   z-index: 50;
 }
 
-.ds-dropup {
-  position: relative;
-}
-
-.ds-dropup-menu {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + var(--space-tight));
-  min-width: 176px;
-  padding: var(--space-2xs);
-  background: var(--surface-raised);
-  border: var(--card-edge);
-  border-radius: var(--card-radius);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  z-index: 60;
-}
-
-.ds-dropup-item {
-  width: 100%;
-  min-height: 36px;
-  padding: var(--space-tight) var(--space-inline);
-  border: none;
-  border-radius: var(--control-radius);
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: var(--type-caption-size);
-  text-align: left;
-  display: flex;
+/* Circular Accent Color Spectrum Dots */
+.ds-spectrum-dots {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-tight);
+  gap: 7px;
+  padding: 0 var(--space-2xs);
+}
+
+.ds-spectrum-dot {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: var(--pill-radius);
+  border: 1.5px solid var(--border-subtle);
   cursor: pointer;
   transition:
-    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
-    color var(--motion-hover-duration) var(--motion-tactile-curve);
+    transform var(--motion-hover-duration) var(--motion-tactile-curve),
+    box-shadow var(--motion-hover-duration) var(--motion-tactile-curve),
+    border-color var(--motion-hover-duration) var(--motion-tactile-curve);
 }
 
-.ds-dropup-item:hover {
-  background: var(--surface-subtle);
-  color: var(--text-primary);
+.ds-spectrum-dot:hover {
+  transform: scale(1.22);
+  border-color: var(--text-primary);
 }
 
-.ds-dropup-item[data-active='true'] {
-  background: var(--surface-subtle);
-  color: var(--action-accent-text);
-  font-weight: 600;
-}
-
-.ds-dropup-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: var(--pill-radius);
-  background: var(--action-primary);
+.ds-spectrum-dot[data-active='true'] {
+  transform: scale(1.24);
+  border-color: var(--surface-raised);
+  box-shadow: 0 0 0 2px var(--text-primary);
 }
 
 .ds-debug-group {

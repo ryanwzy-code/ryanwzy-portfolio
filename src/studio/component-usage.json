@@ -21,7 +21,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 82,
+        "line": 105,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -39,13 +39,13 @@
       "className",
       "children"
     ],
-    "totalCount": 28,
+    "totalCount": 31,
     "locations": [
       {
         "label": "Appearance Bar",
         "file": "src/features/AppearanceBar.tsx",
-        "line": 31,
-        "count": 3,
+        "line": 10,
+        "count": 2,
         "view": "portfolio",
         "caseId": null
       },
@@ -60,7 +60,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 235,
+        "line": 291,
         "count": 2,
         "view": "portfolio",
         "caseId": null
@@ -76,8 +76,8 @@
       {
         "label": "Composed in CaseCarriers.tsx",
         "file": "src/design-system/containers/CaseCarriers.tsx",
-        "line": 176,
-        "count": 1,
+        "line": 286,
+        "count": 4,
         "view": "portfolio",
         "caseId": "tiktok"
       },
@@ -85,7 +85,7 @@
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
         "line": 194,
-        "count": 4,
+        "count": 5,
         "view": "portfolio",
         "caseId": "tiktok"
       }
@@ -105,7 +105,7 @@
       {
         "label": "App Shell / Hero",
         "file": "src/App.tsx",
-        "line": 209,
+        "line": 215,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -121,7 +121,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 304,
+        "line": 360,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -149,12 +149,12 @@
       "onClick",
       "className"
     ],
-    "totalCount": 7,
+    "totalCount": 9,
     "locations": [
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 108,
+        "line": 157,
         "count": 4,
         "view": "portfolio",
         "caseId": null
@@ -162,8 +162,8 @@
       {
         "label": "Composed in CaseCarriers.tsx",
         "file": "src/design-system/containers/CaseCarriers.tsx",
-        "line": 192,
-        "count": 2,
+        "line": 280,
+        "count": 4,
         "view": "portfolio",
         "caseId": "tiktok"
       },
@@ -193,7 +193,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 232,
+        "line": 288,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -221,7 +221,7 @@
       {
         "label": "Composed in CaseCarriers.tsx",
         "file": "src/design-system/containers/CaseCarriers.tsx",
-        "line": 41,
+        "line": 42,
         "count": 4,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -399,7 +399,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 307,
+        "line": 363,
         "count": 2,
         "view": "portfolio",
         "caseId": null
@@ -560,6 +560,7 @@
       "aspect",
       "layout",
       "showCaptions",
+      "enableLightbox",
       "items"
     ],
     "totalCount": 1,
