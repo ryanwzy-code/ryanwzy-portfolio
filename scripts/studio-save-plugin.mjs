@@ -3,7 +3,16 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { syncThemes } from './sync-themes.mjs';
 
-const VALID_THEMES = new Set(['kinetic', 'paper', 'firefly', 'tiktok']);
+const VALID_THEMES = new Set([
+  'lime',
+  'emerald',
+  'cyan',
+  'cobalt',
+  'violet',
+  'magenta',
+  'vermilion',
+  'amber',
+]);
 const VALID_MODES = new Set(['dark', 'light']);
 const VALID_EDGES = new Set(['crisp', 'hairline', 'accent']);
 
