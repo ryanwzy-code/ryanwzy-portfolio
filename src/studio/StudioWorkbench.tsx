@@ -1279,7 +1279,9 @@ export function StudioWorkbench() {
                 title="ProjectTile · Motion Case"
                 year="2025"
                 category="Product Motion"
-                summary="Combines MediaFrame cover, metadata header, and neutral-hierarchy Tag primitives."
+                summary="Hover for subtle zoom-in and seamless static-to-highlight video preview."
+                mediaSrc="/assets/previews/tiktok.jpg"
+                previewVideoSrc="/assets/previews/tiktok.mp4"
                 tags={[
                   { label: 'Product', tone: 'emphasis' },
                   { label: '2D' },

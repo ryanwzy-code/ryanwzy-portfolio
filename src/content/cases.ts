@@ -92,6 +92,16 @@ export const CASE_STUDY_IDS = [
   'repo-proposals',
 ] as const;
 
+export const CASE_PREVIEWS: Record<string, { poster: string; video: string }> = Object.fromEntries(
+  CASE_STUDY_IDS.map((id) => [
+    id,
+    {
+      poster: `/assets/previews/${id}.jpg`,
+      video: `/assets/previews/${id}.mp4`,
+    },
+  ])
+);
+
 export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
   const zh = lang === 'zh';
 

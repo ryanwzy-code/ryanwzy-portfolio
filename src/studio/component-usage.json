@@ -16,7 +16,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 61,
+        "line": 78,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -48,7 +48,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 176,
+        "line": 193,
         "count": 2,
         "view": "portfolio",
         "caseId": null
@@ -104,7 +104,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 245,
+        "line": 262,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -128,7 +128,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 87,
+        "line": 104,
         "count": 4,
         "view": "portfolio",
         "caseId": null
@@ -144,7 +144,7 @@
       {
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
-        "line": 285,
+        "line": 339,
         "count": 1,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -160,7 +160,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 173,
+        "line": 190,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -184,7 +184,7 @@
       {
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
-        "line": 265,
+        "line": 302,
         "count": 1,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -235,8 +235,17 @@
     "name": "ProjectTile",
     "group": "Containers",
     "studioSection": "studio-sec-containers",
-    "totalCount": 0,
-    "locations": []
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "Work Index",
+        "file": "src/features/PortfolioCatalog.tsx",
+        "line": 63,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": null
+      }
+    ]
   },
   {
     "name": "DeviceStage",
@@ -295,7 +304,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 248,
+        "line": 265,
         "count": 2,
         "view": "portfolio",
         "caseId": null

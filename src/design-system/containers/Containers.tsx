@@ -221,6 +221,7 @@ interface ProjectTileProps {
   summary: string;
   tags: ProjectTileTag[];
   mediaSrc?: string;
+  previewVideoSrc?: string;
   mediaType?: 'image' | 'gif' | 'video';
   actionLabel?: string;
   href?: string;
@@ -235,6 +236,7 @@ export function ProjectTile({
   summary,
   tags,
   mediaSrc,
+  previewVideoSrc,
   mediaType = 'image',
   actionLabel,
   href,
@@ -242,12 +244,37 @@ export function ProjectTile({
   onOpen,
 }: ProjectTileProps) {
   const interactive = Boolean(onOpen);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+
+  const handleEnter = () => {
+    setHovered(true);
+    const v = videoRef.current;
+    if (v && previewVideoSrc) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    }
+  };
+
+  const handleLeave = () => {
+    setHovered(false);
+    const v = videoRef.current;
+    if (v) {
+      v.pause();
+    }
+  };
 
   return (
     <article
       data-slot="project-tile"
+      data-hovered={hovered || undefined}
       className={`ds-project-tile ${interactive ? 'is-clickable' : ''}`}
       onClick={onOpen}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      onFocus={handleEnter}
+      onBlur={handleLeave}
       role={interactive ? 'button' : undefined}
       tabIndex={interactive ? 0 : undefined}
       onKeyDown={
@@ -261,15 +288,42 @@ export function ProjectTile({
           : undefined
       }
     >
-      {mediaSrc && (
-        <MediaFrame
-          src={mediaSrc}
-          type={mediaType}
-          alt={title}
-          aspect="16/9"
-          hoverPlay={mediaType === 'video'}
-          className="ds-tile-media"
-        />
+      {(mediaSrc || previewVideoSrc) && (
+        <div className="ds-tile-cover-wrap">
+          <div className="ds-tile-cover-zoom">
+            {mediaSrc ? (
+              <img
+                src={mediaSrc}
+                alt={title}
+                className="ds-tile-cover-poster"
+                loading="lazy"
+              />
+            ) : (
+              <MediaFrame
+                src={mediaSrc}
+                type={mediaType}
+                alt={title}
+                aspect="16/9"
+                className="ds-tile-media"
+              />
+            )}
+            {previewVideoSrc && (
+              <video
+                ref={videoRef}
+                src={hovered || videoReady ? previewVideoSrc : undefined}
+                poster={mediaSrc}
+                className="ds-tile-preview-video"
+                data-visible={hovered && videoReady ? 'true' : 'false'}
+                onCanPlay={() => setVideoReady(true)}
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+              />
+            )}
+          </div>
+        </div>
       )}
 
       <div className="ds-tile-body">

@@ -11,9 +11,9 @@ import {
   type MotionFilterTag,
   type PillarId,
 } from '../content/catalog';
-import { CASE_STUDY_IDS } from '../content/cases';
+import { CASE_PREVIEWS, CASE_STUDY_IDS } from '../content/cases';
 import { Badge, Button, Card, Tag } from '../design-system/primitives/Primitives';
-import { MediaGrid, SectionHeader } from '../design-system/containers/Containers';
+import { MediaGrid, ProjectTile, SectionHeader } from '../design-system/containers/Containers';
 import { FireflyCaseStudy } from './FireflyCaseStudy';
 import { CaseStudyView } from './CaseStudyView';
 import './PortfolioCatalog.css';
@@ -56,6 +56,23 @@ function CatalogCard({
   onOpenCase?: (id: string) => void;
 }) {
   const isInteractiveCase = INTERACTIVE_CASES.has(item.id) && Boolean(onOpenCase);
+  const preview = CASE_PREVIEWS[item.id];
+
+  if (preview && isInteractiveCase) {
+    return (
+      <ProjectTile
+        title={item.title}
+        year={item.year}
+        category={item.category}
+        summary={item.summary}
+        tags={item.tags}
+        mediaSrc={preview.poster}
+        previewVideoSrc={preview.video}
+        actionLabel={openCaseLabel}
+        onOpen={() => onOpenCase?.(item.id)}
+      />
+    );
+  }
 
   return (
     <Card

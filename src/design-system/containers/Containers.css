@@ -139,6 +139,49 @@
   border-radius: 0;
 }
 
+.ds-tile-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--frame-bg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ds-tile-cover-zoom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: scale(1);
+  transition: transform var(--motion-enter-duration) var(--motion-enter-curve);
+  will-change: transform;
+}
+
+.ds-project-tile:hover .ds-tile-cover-zoom,
+.ds-project-tile[data-hovered='true'] .ds-tile-cover-zoom {
+  transform: scale(1.045);
+}
+
+.ds-tile-cover-poster,
+.ds-tile-preview-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ds-tile-preview-video {
+  opacity: 0;
+  transition: opacity var(--motion-exit-duration) var(--motion-tactile-curve);
+  pointer-events: none;
+}
+
+.ds-tile-preview-video[data-visible='true'] {
+  opacity: 1;
+}
+
 .ds-tile-body {
   padding: var(--tile-body-padding);
   display: flex;
