@@ -28,15 +28,15 @@
   --card-edge: 1px solid var(--border-subtle);
   --card-edge-hover: 1px solid var(--border-strong);
   --card-radius: var(--raw-radius-md);
-  --card-padding: 24px;
+  --card-padding: 12px;
 
   /* Controls & Hit-Area Rule */
-  --control-radius: 6px;
+  --control-radius: 14px;
   --control-hit-min: 44px;
   --focus-ring: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring-color);
 
   /* Badge Component Tokens */
-  --badge-radius: 16px;
+  --badge-radius: 8px;
 
   /* Tag Component Tokens (Neutral Hierarchy Only; Active uses --action-primary) */
   --tag-bg: var(--surface-subtle);
@@ -52,7 +52,7 @@
   --tag-border-active: var(--action-primary);
   --tag-radius: 999px;
   --tag-padding-y: 3px;
-  --tag-padding-x: 11px;
+  --tag-padding-x: 12px;
   --tag-font-size: var(--type-mono-size);
 
   /* Content Container Tokens */
@@ -63,7 +63,7 @@
   /* 2. MediaFrame (Unified Image / GIF / MP4 Carrier) */
   --frame-bg: var(--surface-subtle);
   --frame-border: 1px solid var(--border-subtle);
-  --frame-radius: 12px;
+  --frame-radius: 10px;
 
   /* 3. ReelStage (Showreel Screening Container) */
   --reel-bg: var(--surface-raised);
@@ -87,14 +87,14 @@
   --case-bg: var(--surface-page);
   --case-border: var(--card-edge);
   --case-radius: var(--card-radius);
-  --case-padding: 28px;
+  --case-padding: 32px;
 
   /* 7. MediaGrid (Multi-Asset Gallery & A/B Comparison Grid) */
-  --grid-gap: 16px;
+  --grid-gap: 12px;
 
   /* 8. Bento Widget System (ATOM63-style Procedural Grid & WidgetShell) */
   --widget-gap: 16px;
-  --widget-padding: 20px;
+  --widget-padding: 24px;
   --widget-radius: var(--card-radius);
   --widget-row-min: 148px;
 
@@ -106,8 +106,8 @@
 
   /* Global Typography Variants */
   --type-display-size: clamp(1.9rem, 4vw, var(--raw-text-3xl));
-  --type-display-leading: 1.18;
-  --type-display-tracking: -0.035em;
+  --type-display-leading: 1.24;
+  --type-display-tracking: 0em;
   --type-display-weight: 400;
 
   --type-heading-size: 22px;
@@ -115,7 +115,7 @@
   --type-heading-tracking: 0em;
   --type-heading-weight: 400;
 
-  --type-title-size: 19px;
+  --type-title-size: 20px;
   --type-title-leading: 1.55;
   --type-title-tracking: -0.015em;
   --type-title-weight: 500;
