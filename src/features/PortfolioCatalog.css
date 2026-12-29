@@ -97,6 +97,21 @@
   gap: var(--space-tight);
 }
 
+.cat-card-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--frame-radius);
+  border: var(--frame-border);
+  background: var(--surface-page);
+  margin-bottom: var(--space-2xs);
+}
+
+.cat-card-cover[data-hovered='true'] .ds-tile-cover-zoom {
+  transform: scale(1.045);
+}
+
 .cat-summary {
   margin: 0;
   font-size: var(--type-caption-size);

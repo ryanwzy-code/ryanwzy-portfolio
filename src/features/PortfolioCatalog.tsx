@@ -78,10 +78,35 @@ function CatalogCard({
     );
   }
 
+  const [hovered, setHovered] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const handleEnter = () => {
+    if (!preview?.video) return;
+    setHovered(true);
+    const v = videoRef.current;
+    if (v) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    }
+  };
+
+  const handleLeave = () => {
+    if (!preview?.video) return;
+    setHovered(false);
+    const v = videoRef.current;
+    if (v) {
+      v.pause();
+      v.currentTime = 0;
+    }
+  };
+
   return (
     <Card
       className={isInteractiveCase ? 'cat-card-clickable' : ''}
       onClick={isInteractiveCase ? () => onOpenCase?.(item.id) : undefined}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
       role={isInteractiveCase ? 'button' : undefined}
       tabIndex={isInteractiveCase ? 0 : undefined}
       onKeyDown={
@@ -96,6 +121,30 @@ function CatalogCard({
       }
     >
       <div className="cat-card-inner">
+        {preview && (
+          <div className="cat-card-cover" data-hovered={hovered || undefined}>
+            <div className="ds-tile-cover-zoom">
+              <img
+                src={preview.poster}
+                alt={item.title}
+                className="ds-tile-cover-poster"
+                loading="lazy"
+              />
+              {preview.video && (
+                <video
+                  ref={videoRef}
+                  src={preview.video}
+                  className="ds-tile-preview-video"
+                  data-visible={hovered || undefined}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                />
+              )}
+            </div>
+          </div>
+        )}
         <div className="ds-project-meta">
           <span>{item.category}</span>
           <span>{item.year}</span>
@@ -312,7 +361,6 @@ export function PortfolioCatalog() {
                                     openCaseLabel={ui.openCase}
                                     githubLabel={ui.github}
                                     docsLabel={ui.docs}
-                                    onOpenCase={handleOpenCase}
                                   />
                                 ))}
                               </MediaGrid>
