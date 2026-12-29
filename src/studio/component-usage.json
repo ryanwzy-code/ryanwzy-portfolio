@@ -3,6 +3,11 @@
     "name": "Card",
     "group": "Primitives",
     "studioSection": "studio-sec-primitives",
+    "sourceFile": "src/design-system/primitives/Primitives.tsx",
+    "props": [
+      "children",
+      "className"
+    ],
     "totalCount": 2,
     "locations": [
       {
@@ -27,6 +32,13 @@
     "name": "Button",
     "group": "Primitives",
     "studioSection": "studio-sec-primitives",
+    "sourceFile": "src/design-system/primitives/Primitives.tsx",
+    "props": [
+      "variant",
+      "active",
+      "className",
+      "children"
+    ],
     "totalCount": 28,
     "locations": [
       {
@@ -64,7 +76,7 @@
       {
         "label": "Composed in CaseCarriers.tsx",
         "file": "src/design-system/containers/CaseCarriers.tsx",
-        "line": 136,
+        "line": 176,
         "count": 1,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -83,12 +95,17 @@
     "name": "Badge",
     "group": "Primitives",
     "studioSection": "studio-sec-primitives",
+    "sourceFile": "src/design-system/primitives/Primitives.tsx",
+    "props": [
+      "children",
+      "emphasis"
+    ],
     "totalCount": 5,
     "locations": [
       {
         "label": "App Shell / Hero",
         "file": "src/App.tsx",
-        "line": 102,
+        "line": 209,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -123,6 +140,15 @@
     "name": "Tag",
     "group": "Primitives",
     "studioSection": "studio-sec-primitives",
+    "sourceFile": "src/design-system/primitives/Primitives.tsx",
+    "props": [
+      "children",
+      "tone",
+      "active",
+      "count",
+      "onClick",
+      "className"
+    ],
     "totalCount": 7,
     "locations": [
       {
@@ -136,7 +162,7 @@
       {
         "label": "Composed in CaseCarriers.tsx",
         "file": "src/design-system/containers/CaseCarriers.tsx",
-        "line": 152,
+        "line": 192,
         "count": 2,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -155,6 +181,13 @@
     "name": "SectionHeader",
     "group": "Containers",
     "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "badge",
+      "title",
+      "description",
+      "action"
+    ],
     "totalCount": 1,
     "locations": [
       {
@@ -171,13 +204,25 @@
     "name": "MediaFrame",
     "group": "Containers",
     "studioSection": "studio-sec-containers",
-    "totalCount": 5,
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "src",
+      "type",
+      "alt",
+      "aspect",
+      "fit",
+      "hoverPlay",
+      "poster",
+      "placeholderLabel",
+      "className"
+    ],
+    "totalCount": 6,
     "locations": [
       {
         "label": "Composed in CaseCarriers.tsx",
         "file": "src/design-system/containers/CaseCarriers.tsx",
         "line": 41,
-        "count": 3,
+        "count": 4,
         "view": "portfolio",
         "caseId": "tiktok"
       },
@@ -203,6 +248,13 @@
     "name": "ReelStage",
     "group": "Containers",
     "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "src",
+      "poster",
+      "title",
+      "durationLabel"
+    ],
     "totalCount": 1,
     "locations": [
       {
@@ -235,6 +287,21 @@
     "name": "ProjectTile",
     "group": "Containers",
     "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "title",
+      "year",
+      "category",
+      "summary",
+      "tags",
+      "mediaSrc",
+      "previewVideoSrc",
+      "mediaType",
+      "actionLabel",
+      "href",
+      "external",
+      "onOpen"
+    ],
     "totalCount": 1,
     "locations": [
       {
@@ -251,6 +318,18 @@
     "name": "DeviceStage",
     "group": "Containers",
     "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "width",
+      "height",
+      "radius",
+      "borderStyle",
+      "borderWidth",
+      "showStatusBar",
+      "showHomeBar",
+      "label",
+      "children"
+    ],
     "totalCount": 1,
     "locations": [
       {
@@ -267,6 +346,17 @@
     "name": "CaseShell",
     "group": "Containers",
     "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "id",
+      "theme",
+      "title",
+      "summary",
+      "badges",
+      "logoSrc",
+      "onClose",
+      "children"
+    ],
     "totalCount": 2,
     "locations": [
       {
@@ -299,6 +389,11 @@
     "name": "MediaGrid",
     "group": "Containers",
     "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "columns",
+      "children"
+    ],
     "totalCount": 2,
     "locations": [
       {
@@ -315,6 +410,11 @@
     "name": "WidgetGrid",
     "group": "Bento Widgets",
     "studioSection": "studio-sec-widgets",
+    "sourceFile": "src/design-system/containers/Widgets.tsx",
+    "props": [
+      "children",
+      "className"
+    ],
     "totalCount": 1,
     "locations": [
       {
@@ -339,6 +439,18 @@
     "name": "WidgetShell",
     "group": "Bento Widgets",
     "studioSection": "studio-sec-widgets",
+    "sourceFile": "src/design-system/containers/Widgets.tsx",
+    "props": [
+      "colSpan",
+      "rowSpan",
+      "surface",
+      "eyebrow",
+      "title",
+      "action",
+      "footer",
+      "children",
+      "className"
+    ],
     "totalCount": 2,
     "locations": [
       {
@@ -355,6 +467,14 @@
     "name": "StatWidget",
     "group": "Bento Widgets",
     "studioSection": "studio-sec-widgets",
+    "sourceFile": "src/design-system/containers/Widgets.tsx",
+    "props": [
+      "eyebrow",
+      "value",
+      "meta",
+      "colSpan",
+      "surface"
+    ],
     "totalCount": 1,
     "locations": [
       {
@@ -379,6 +499,20 @@
     "name": "MediaWidget",
     "group": "Bento Widgets",
     "studioSection": "studio-sec-widgets",
+    "sourceFile": "src/design-system/containers/Widgets.tsx",
+    "props": [
+      "eyebrow",
+      "title",
+      "caption",
+      "mediaSrc",
+      "aspect",
+      "placeholderLabel",
+      "actionLabel",
+      "href",
+      "colSpan",
+      "rowSpan",
+      "surface"
+    ],
     "totalCount": 0,
     "locations": []
   },
@@ -386,6 +520,14 @@
     "name": "ComparisonSplit",
     "group": "Case Carriers",
     "studioSection": "studio-sec-carriers",
+    "sourceFile": "src/design-system/containers/CaseCarriers.tsx",
+    "props": [
+      "title",
+      "leftLabel",
+      "rightLabel",
+      "left",
+      "right"
+    ],
     "totalCount": 1,
     "locations": [
       {
@@ -410,6 +552,16 @@
     "name": "ShowcaseGallery",
     "group": "Case Carriers",
     "studioSection": "studio-sec-carriers",
+    "sourceFile": "src/design-system/containers/CaseCarriers.tsx",
+    "props": [
+      "title",
+      "description",
+      "columns",
+      "aspect",
+      "layout",
+      "showCaptions",
+      "items"
+    ],
     "totalCount": 1,
     "locations": [
       {
@@ -442,6 +594,10 @@
     "name": "ChapterReel",
     "group": "Case Carriers",
     "studioSection": "studio-sec-carriers",
+    "sourceFile": "src/design-system/containers/CaseCarriers.tsx",
+    "props": [
+      "chapters"
+    ],
     "totalCount": 1,
     "locations": [
       {

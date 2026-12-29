@@ -100,6 +100,32 @@ function walkTsx(dir) {
   });
 }
 
+const COMPONENT_SOURCE_FILES = [
+  'src/design-system/primitives/Primitives.tsx',
+  'src/design-system/containers/Containers.tsx',
+  'src/design-system/containers/Widgets.tsx',
+  'src/design-system/containers/CaseCarriers.tsx',
+];
+
+function extractComponentContract(rootDir, componentName) {
+  for (const rel of COMPONENT_SOURCE_FILES) {
+    const abs = path.resolve(rootDir, rel);
+    if (!fs.existsSync(abs)) continue;
+    const content = fs.readFileSync(abs, 'utf8');
+    const fnRe = new RegExp(`export function ${componentName}\\s*\\(\\{([\\s\\S]*?)\\}\\s*:`);
+    const match = content.match(fnRe);
+    if (!match) continue;
+    const props = match[1]
+      .split(',')
+      .map((raw) => raw.trim())
+      .filter((s) => s && !s.startsWith('...'))
+      .map((s) => s.split('=')[0].trim().split(':')[0].trim())
+      .filter(Boolean);
+    return { sourceFile: rel, props };
+  }
+  return { sourceFile: null, props: [] };
+}
+
 export function scanComponentUsage(rootDir = process.cwd()) {
   const scanFiles = [
     path.resolve(rootDir, 'src/App.tsx'),
@@ -146,8 +172,12 @@ export function scanComponentUsage(rootDir = process.cwd()) {
       }
     }
 
+    const contract = extractComponentContract(rootDir, comp.name);
+
     return {
       ...comp,
+      sourceFile: contract.sourceFile,
+      props: contract.props,
       totalCount,
       locations,
     };
