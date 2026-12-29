@@ -109,7 +109,13 @@ function getEnabledCaseItems(caseId: string): NotionCmsItem[] {
 
 function buildCasePreviews(): Record<string, { poster: string; video: string }> {
   const out: Record<string, { poster: string; video: string }> = {};
-  for (const id of CASE_STUDY_IDS) {
+  const previewIds = new Set<string>(CASE_STUDY_IDS);
+  for (const item of NOTION_CMS.items) {
+    if (item.enabled && (item.role === 'Cover' || item.role === 'Preview Video')) {
+      previewIds.add(item.caseId);
+    }
+  }
+  for (const id of previewIds) {
     const rows = getEnabledCaseItems(id);
     const cover = rows.find((r) => r.role === 'Cover');
     const preview = rows.find((r) => r.role === 'Preview Video');

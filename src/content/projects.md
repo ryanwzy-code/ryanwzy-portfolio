@@ -175,17 +175,6 @@ Parametric chamfered shape rigging script for After Effects.
 
 Native macOS media format conversion and productivity utility for designers.
 
-## super-configurator
-- pillar: code-tools
-- codeSubgroup: standalone-apps
-- title: Super Configurator
-- year: 2026
-- category: Workflow Automation
-- tags: macOS App(emphasis), Automation(subtle)
-- href: https://github.com/ryanwzy-code/super-configurator
-
-macOS workflow configuration and automation app.
-
 ## playground-3d
 - pillar: lab
 - title: Playground 3D
@@ -380,17 +369,6 @@ After Effects 参数化倒角图形绑定脚本工具。
 - href: https://github.com/ryanwzy-code/Formatto
 
 面向创作者与设计师的原生 macOS 媒体格式转换与效率工具。
-
-## super-configurator
-- pillar: code-tools
-- codeSubgroup: standalone-apps
-- title: Super Configurator
-- year: 2026
-- category: 工作流自动化
-- tags: macOS App(emphasis), Automation(subtle)
-- href: https://github.com/ryanwzy-code/super-configurator
-
-macOS 工作流配置与自动化管理应用。
 
 ## playground-3d
 - pillar: lab
