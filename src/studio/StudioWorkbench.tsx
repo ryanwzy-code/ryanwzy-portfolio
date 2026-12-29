@@ -74,12 +74,37 @@ const SANS_PRESETS = [
 const MONO_PRESETS = [
   {
     id: 'jetbrains',
-    label: 'JetBrains / SF Mono',
+    label: 'JetBrains Mono',
     value: "'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace",
   },
   {
+    id: 'geist',
+    label: 'Geist Mono',
+    value: "'Geist Mono', 'SF Mono', ui-monospace, Menlo, monospace",
+  },
+  {
+    id: 'ibm-plex',
+    label: 'IBM Plex Mono',
+    value: "'IBM Plex Mono', 'SF Mono', ui-monospace, Menlo, monospace",
+  },
+  {
+    id: 'space-mono',
+    label: 'Space Mono',
+    value: "'Space Mono', 'SF Mono', ui-monospace, Menlo, monospace",
+  },
+  {
+    id: 'fira-code',
+    label: 'Fira Code',
+    value: "'Fira Code', 'SF Mono', ui-monospace, Menlo, monospace",
+  },
+  {
+    id: 'roboto-mono',
+    label: 'Roboto Mono',
+    value: "'Roboto Mono', 'SF Mono', ui-monospace, Menlo, monospace",
+  },
+  {
     id: 'sfmono',
-    label: 'SF Mono',
+    label: 'SF Mono (Apple)',
     value: "'SF Mono', ui-monospace, Menlo, Monaco, monospace",
   },
   {
