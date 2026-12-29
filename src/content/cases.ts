@@ -86,6 +86,7 @@ export const CASE_STUDY_IDS = [
   'firefly',
   'tiktok',
   'ant-fortune',
+  'dora-ai',
   'gtn9',
   'masoomake',
   'bestar',
@@ -303,6 +304,25 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       heroReel: buildHeroReel('ant-fortune', lang),
     },
 
+    'dora-ai': {
+      id: 'dora-ai',
+      theme: 'kinetic',
+      year: '2023',
+      eyebrow: zh ? 'AI 产品发布片' : 'Product Launch Film',
+      title: 'Dora AI Beta',
+      summary: zh
+        ? '为 Dora AI 公测打造的 4K 产品发布片（“Sites beyond imagination, one prompt away”），完整演绎从自然语言 Prompt 到 3D 交互网站自动生成的视觉张力与节奏。'
+        : 'Official 4K beta launch film ("Sites beyond imagination, one prompt away") visualizing prompt-to-website AI generation, 3D low-poly & automotive styles, and adaptive layouts.',
+      tools: 'After Effects · Cinema 4D · Illustrator',
+      stats: [
+        { eyebrow: zh ? '分辨率' : 'Master', value: '4K', meta: '3840 × 2160' },
+        { eyebrow: zh ? '片长' : 'Duration', value: '67s', meta: zh ? '官方公测发布片' : 'Beta Launch Film' },
+        { eyebrow: zh ? '维度' : 'Medium', value: '2D+3D', meta: 'UI & Brand Motion' },
+        { eyebrow: zh ? '年份' : 'Year', value: '2023', meta: 'Dora AI Beta' },
+      ],
+      heroReel: buildHeroReel('dora-ai', lang),
+    },
+
     gtn9: {
       id: 'gtn9',
       theme: 'paper',
@@ -496,31 +516,39 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       eyebrow: zh ? '动态海报与未上线提案' : 'Experiments & Proposals',
       title: zh ? '自由实验与提案库' : 'Creative Repo',
       summary: zh
-        ? '收录未上线品牌提案、动态海报与个人自由实验：含 Rhine Lab、SupoSupo、AOJO、PAOPAO FACTORY、ReflexDesign 与 Strikingly。'
-        : 'A repository of experiments, motion posters, and unpublished brand proposals including Rhine Lab, SupoSupo, AOJO, and ReflexDesign.',
+        ? '按媒介形态拆分呈现：上半部分为 16:9 横屏品牌标识提案、网页交互与角色短片播放器；下半部分为竖屏/异形动态海报与视觉实验瀑布流橱窗。'
+        : 'Organized by medium: 16:9 widescreen brand proposals, web UI & character shorts in the chapter player, paired with an organic masonry window for vertical motion posters and packaging loops.',
       stats: [
         {
-          eyebrow: zh ? '收录片段' : 'Clips',
+          eyebrow: zh ? '横屏短片' : '16:9 Reels',
           value: String(getEnabledCaseItems('repo-proposals').filter((i) => i.role === 'Chapter Clip').length),
-          meta: 'MP4 Experiments',
+          meta: zh ? '播放器逻辑' : 'Chapter Player',
+        },
+        {
+          eyebrow: zh ? '动态海报' : 'Posters',
+          value: String(getEnabledCaseItems('repo-proposals').filter((i) => i.role === 'Gallery Item').length),
+          meta: zh ? '瀑布流橱窗' : 'Masonry Window',
         },
         { eyebrow: zh ? '跨度' : 'Span', value: '4 yrs', meta: '2021–2024' },
-        { eyebrow: zh ? '类型' : 'Focus', value: 'R&D', meta: 'Posters & Proposals' },
-        { eyebrow: zh ? '维度' : 'Medium', value: '2D', meta: 'Motion Exploration' },
+        { eyebrow: zh ? '维度' : 'Medium', value: '2D+3D', meta: 'Motion Exploration' },
       ],
       chapters: buildChapters('repo-proposals', lang, {
-        'brand-proposals': {
-          en: 'Rhine Lab (Arknights) logo motion, SupoSupo bakery animatics, and AOJO eyewear proposals.',
-          zh: 'Rhine Lab (明日方舟) 标志动效、SupoSupo 烘焙品牌动画分镜与 AOJO 眼镜多方向动态提案。',
+        'brand-logo-proposals': {
+          en: 'Widescreen brand identity & logo motion proposals: AOJO eyewear, ReflexDesign monogram, optical 3D lens, generative dark UI curves, and tri-node symbol.',
+          zh: '16:9 品牌与标识提案：AOJO 眼镜标识与线描变形、ReflexDesign 方块标、3D 光学镜片、暗色生成曲线与三节点标志。',
         },
-        'studio-and-web': {
-          en: 'Rebranding and campaign shorts created at ReflexDesign studio, plus Wix-inspired visual style studies for Strikingly.',
-          zh: '在 ReflexDesign 工作室期间制作的品牌升级与活动短片，以及为建站工具 Strikingly 探索的视觉风格测试。',
+        'films-web-shorts': {
+          en: 'Narrative shorts & UI prototypes: Pao.Cake 3D loading bumper, 3D asset library web interaction, Toast & Butter hand-drawn short, and minimal liquid pour study.',
+          zh: '叙事短片与交互原型：Pao.Cake 3D 加载片头、3D 资产库网页交互、手绘吐司涂黄油角色短片与极简撞色倾倒实验。',
         },
-        'posters-loops': {
-          en: 'PAOPAO FACTORY animations, Hangzhou Design Archive & vertical motion posters, and experimental loops.',
-          zh: 'PAOPAO FACTORY 动态视觉、杭州设计档案馆等系列动态海报，以及水流/包装自由循环实验。',
-        },
+      }),
+      gallery: buildGallery('repo-proposals', lang, {
+        descriptionEn: '',
+        descriptionZh: '',
+        columns: 3,
+        aspect: 'auto',
+        layout: 'masonry',
+        showCaptions: false,
       }),
     },
   };

@@ -34,6 +34,16 @@ Motion design across Brand, Promotion, Product, and internal Template systems, i
 
 Fintech product onboarding choreography and core user-flow motion design.
 
+## dora-ai
+- pillar: motion
+- title: Dora AI Beta
+- year: 2023
+- category: Product Launch Film
+- tags: Product(emphasis), Branding, 2D, 3D
+- filterTags: 2D, 3D, Product, Branding
+
+Official 4K beta launch film showcasing prompt-to-website AI generation, spatial 3D layouts, and brand storytelling.
+
 ## gtn9
 - pillar: motion
 - title: GTN9 Rebrand
@@ -229,6 +239,16 @@ Collection of motion posters, creative R&D, and unpublished brand proposals.
 - filterTags: 2D, Product
 
 金融产品新手引导与核心交互流程动效设计。
+
+## dora-ai
+- pillar: motion
+- title: Dora AI Beta
+- year: 2023
+- category: AI 产品发布片
+- tags: Product(emphasis), Branding, 2D, 3D
+- filterTags: 2D, 3D, Product, Branding
+
+4K 产品公测发布片，呈现一句话生成 3D 交互网站的核心体验与品牌视觉叙事。
 
 ## gtn9
 - pillar: motion
