@@ -174,7 +174,7 @@ Parametric chamfered shape rigging script for After Effects.
 - href: https://github.com/ryanwzy-code/Formatto
 - docHref: https://app.notion.com/p/445410167c6581ca9fa3c3595e25d913
 
-Native macOS media format conversion and productivity utility for designers.
+Native macOS workspace for format conversion, media compression, and frame-by-frame review.
 
 ## playground-3d
 - pillar: lab
@@ -370,7 +370,7 @@ After Effects 参数化倒角图形绑定脚本工具。
 - href: https://github.com/ryanwzy-code/Formatto
 - docHref: https://app.notion.com/p/445410167c6581ca9fa3c3595e25d913
 
-面向创作者与设计师的原生 macOS 媒体格式转换与效率工具。
+原生 macOS 媒体工作台：一站式完成格式转换、体积压缩与逐帧拉片预览。
 
 ## playground-3d
 - pillar: lab
