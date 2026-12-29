@@ -216,9 +216,7 @@
 
 .ds-tile-footer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: var(--space-tight);
   margin-top: var(--space-tight);
 }
@@ -226,10 +224,16 @@
 .ds-tile-tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
 
 .ds-tile-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: var(--space-tight);
+  border-top: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: var(--type-mono-size);
   color: var(--action-accent-text);

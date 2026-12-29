@@ -110,18 +110,15 @@
 
 .cat-footer {
   display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: var(--space-tight);
   margin-top: var(--space-tight);
-  padding-top: var(--space-tight);
-  border-top: 1px solid var(--border-subtle);
 }
 
 .cat-tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
   min-width: 0;
 }
@@ -129,8 +126,10 @@
 .cat-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--space-inline);
-  flex-shrink: 0;
+  padding-top: var(--space-tight);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .cat-link {
@@ -143,7 +142,7 @@
 }
 
 .cat-link-secondary {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .cat-link:hover {
