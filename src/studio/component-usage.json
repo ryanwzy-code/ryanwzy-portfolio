@@ -60,7 +60,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 210,
+        "line": 235,
         "count": 2,
         "view": "portfolio",
         "caseId": null
@@ -121,7 +121,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 279,
+        "line": 304,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -193,7 +193,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 207,
+        "line": 232,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -399,7 +399,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 282,
+        "line": 307,
         "count": 2,
         "view": "portfolio",
         "caseId": null
