@@ -375,6 +375,14 @@
   max-width: 66ch;
 }
 
+.ds-case-bottom-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-section);
+  padding-top: var(--space-panel);
+  border-top: 1px solid var(--border-subtle);
+}
+
 /* 7. MediaGrid */
 .ds-media-grid {
   display: grid;

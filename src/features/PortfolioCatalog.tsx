@@ -222,6 +222,7 @@ export function PortfolioCatalog() {
   const [activePillar, setActivePillar] = useState<FilterId>('all');
   const [activeTag, setActiveTag] = useState<MotionFilterTag | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const savedScrollYRef = useRef<number | null>(null);
 
   const ui = CATALOG_UI_COPY[lang];
   const catalogItems = getCatalogItems(lang);
@@ -234,6 +235,7 @@ export function PortfolioCatalog() {
   const showTagFilter = activePillar === 'all' || activePillar === 'motion';
 
   const handleOpenCase = (id: string) => {
+    savedScrollYRef.current = window.scrollY;
     setActiveCaseId(id);
     window.requestAnimationFrame(() => {
       sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -242,9 +244,14 @@ export function PortfolioCatalog() {
 
   const handleCloseCase = () => {
     setActiveCaseId(null);
-    window.requestAnimationFrame(() => {
-      sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    const targetY = savedScrollYRef.current;
+    window.setTimeout(() => {
+      if (targetY !== null) {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      } else {
+        sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 60);
   };
 
   return (

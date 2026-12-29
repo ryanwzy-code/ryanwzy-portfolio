@@ -473,6 +473,14 @@ export function CaseShell({
       </header>
 
       <div className="ds-case-body">{children}</div>
+
+      {onClose && (
+        <div className="ds-case-bottom-bar">
+          <Button variant="subtle" onClick={onClose}>
+            &larr; Close &amp; Back to Index
+          </Button>
+        </div>
+      )}
     </section>
   );
 }

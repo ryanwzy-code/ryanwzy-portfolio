@@ -129,9 +129,15 @@ function SocialDock({
 }
 
 function PortfolioFoundation() {
-  const { speed, view, setView, lang } = useDesignSystem();
+  const { speed, view, setView, setActiveCaseId, lang } = useDesignSystem();
   const profile = getSiteProfile(lang);
   const nav = NAV_COPY[lang];
+
+  const goHome = () => {
+    setActiveCaseId(null);
+    setView('portfolio');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div className={`ds-shell ${view === 'studio' ? 'ds-shell-studio' : ''}`}>
@@ -141,7 +147,7 @@ function PortfolioFoundation() {
           className="ds-brand"
           onClick={(e) => {
             e.preventDefault();
-            setView('portfolio');
+            goHome();
           }}
         >
           <span>ryanwzy.</span>
@@ -152,7 +158,7 @@ function PortfolioFoundation() {
             type="button"
             className="ds-nav-item"
             data-active={view === 'portfolio' || undefined}
-            onClick={() => setView('portfolio')}
+            onClick={goHome}
           >
             {view === 'portfolio' && <span className="ds-nav-dot" aria-hidden="true" />}
             <span>{nav.work}</span>
