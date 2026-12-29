@@ -127,9 +127,28 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-inline);
+  gap: var(--space-tight);
   padding-top: var(--space-tight);
   border-top: 1px solid var(--border-subtle);
+}
+
+.cat-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--pill-radius);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.cat-icon-link:hover {
+  background: var(--surface-subtle);
+  color: var(--action-accent-text);
 }
 
 .cat-link {
@@ -139,10 +158,6 @@
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-.cat-link-secondary {
-  color: var(--text-secondary);
 }
 
 .cat-link:hover {
