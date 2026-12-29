@@ -1,24 +1,23 @@
 (function () {
-  function addChamferCard(comp, w, h, chamfer, roundness, fillColor, strokeColor, strokeW) {
+  function addSliderKeys(layer, name, times, vals) {
+    var fx = layer.Effects.addProperty("ADBE Slider Control");
+    fx.name = name;
+    var p = fx.property("ADBE Slider Control-0001");
+    for (var i = 0; i < times.length; i++) {
+      p.setValueAtTime(times[i], vals[i]);
+    }
+  }
+
+  function addParametricChamferLayer(comp, name, fillColor, strokeColor, strokeW, pathExpr, roundExpr) {
     var layer = comp.layers.addShape();
+    layer.name = name;
     var contents = layer.property("ADBE Root Vectors Group");
     var grp = contents.addProperty("ADBE Vector Group");
     var vec = grp.property("ADBE Vectors Group");
     var p = vec.addProperty("ADBE Vector Shape - Group");
-    var hw = w / 2, hh = h / 2, ch = Math.min(chamfer, hw * 0.45, hh * 0.45);
-    var myShape = new Shape();
-    myShape.vertices = [
-      [-hw + ch, -hh], [hw - ch, -hh],
-      [hw, -hh + ch], [hw, hh - ch],
-      [hw - ch, hh], [-hw + ch, hh],
-      [-hw, hh - ch], [-hw, -hh + ch]
-    ];
-    myShape.closed = true;
-    p.property("ADBE Vector Shape").setValue(myShape);
-    if (roundness > 0) {
-      var rc = vec.addProperty("ADBE Vector Filter - RC");
-      rc.property("ADBE Vector RoundCorner Radius").setValue(roundness);
-    }
+    p.property("ADBE Vector Shape").expression = pathExpr;
+    var rc = vec.addProperty("ADBE Vector Filter - RC");
+    rc.property("ADBE Vector RoundCorner Radius").expression = roundExpr;
     var fill = vec.addProperty("ADBE Vector Graphic - Fill");
     fill.property("ADBE Vector Fill Color").setValue(fillColor);
     var stroke = vec.addProperty("ADBE Vector Graphic - Stroke");
@@ -30,11 +29,11 @@
   function addLabel(comp, txt, startT, endT) {
     var t = comp.layers.addText(txt);
     var td = t.property("Source Text").value;
-    td.fontSize = 36;
+    td.fontSize = 34;
     td.fillColor = [0.76, 0.96, 0.24];
     td.justification = ParagraphJustification.CENTER_JUSTIFY;
     t.property("Source Text").setValue(td);
-    t.property("Position").setValue([960, 118]);
+    t.property("Position").setValue([960, 82]);
     t.inPoint = startT;
     t.outPoint = endT;
     return t;
@@ -43,112 +42,278 @@
   app.beginSuppressDialogs();
   try {
     var proj = app.newProject();
-    var W = 1920, H = 1080, FPS = 30, DUR = 6.0;
+    var W = 1920, H = 1080, FPS = 30, DUR = 9.0;
     var comp = proj.items.addComp("demo_chamfergrid", W, H, 1.0, DUR, FPS);
     comp.layers.addSolid([0.04, 0.045, 0.06], "BG", W, H, 1.0, DUR);
 
-    var darkFill = [0.09, 0.105, 0.135];
-    var accentFill = [0.12, 0.16, 0.11];
+    var darkFill = [0.085, 0.10, 0.13];
+    var accentFill = [0.11, 0.155, 0.105];
     var mutedStroke = [0.28, 0.33, 0.42];
     var limeStroke = [0.76, 0.96, 0.24];
 
-    // 1. GRID (0.0 - 1.0s): 4x3 staggered chamfer grid
-    addLabel(comp, "01 · GRID", 0.0, 1.0);
+    // =========================================================================
+    // 01 · GRID (0.0 - 1.5s)
+    // Master Null drives Cell W/H up, Gap tightens, Chamfer down, Roundness = Chamfer/2
+    // =========================================================================
+    var mGrid = comp.layers.addNull();
+    mGrid.name = "M_GRID";
+    mGrid.inPoint = 0.0; mGrid.outPoint = 1.5;
+    addSliderKeys(mGrid, "Cell W", [0.0, 1.5], [260, 360]);
+    addSliderKeys(mGrid, "Cell H", [0.0, 1.5], [160, 224]);
+    addSliderKeys(mGrid, "Gap", [0.0, 1.5], [56, 14]);
+    addSliderKeys(mGrid, "Chamfer", [0.0, 1.5], [58, 16]);
+
+    var gridPathExpr =
+      "var m = thisComp.layer('M_GRID');" +
+      "var hw = m.effect('Cell W')('Slider') / 2;" +
+      "var hh = m.effect('Cell H')('Slider') / 2;" +
+      "var ch = Math.min(m.effect('Chamfer')('Slider'), hw * 0.45, hh * 0.45);" +
+      "createPath([[-hw+ch,-hh],[hw-ch,-hh],[hw,-hh+ch],[hw,hh-ch],[hw-ch,hh],[-hw+ch,hh],[-hw,hh-ch],[-hw,-hh+ch]],[],[],true);";
+    var gridRoundExpr = "thisComp.layer('M_GRID').effect('Chamfer')('Slider') * 0.5;";
+
     for (var r = 0; r < 3; r++) {
       for (var c = 0; c < 4; c++) {
-        var accent = (r + c) % 3 === 0;
-        var card = addChamferCard(comp, 310, 190, 28, 12, accent ? accentFill : darkFill, accent ? limeStroke : mutedStroke, 3);
-        card.inPoint = 0.0; card.outPoint = 1.0;
-        card.property("Position").setValue([450 + c * 340, 340 + r * 220]);
-        var d = (r + c) * 0.14;
-        card.property("Scale").expression = "var s = 92 + Math.sin(time * 7 - " + d.toFixed(2) + ") * 8; [s, s];";
+        var accG = (r + c) % 3 === 0;
+        var cardG = addParametricChamferLayer(
+          comp, "G_" + r + "_" + c,
+          accG ? accentFill : darkFill, accG ? limeStroke : mutedStroke, 3,
+          gridPathExpr, gridRoundExpr
+        );
+        cardG.inPoint = 0.0; cardG.outPoint = 1.5;
+        cardG.property("Position").expression =
+          "var m = thisComp.layer('M_GRID');" +
+          "var w = m.effect('Cell W')('Slider');" +
+          "var h = m.effect('Cell H')('Slider');" +
+          "var g = m.effect('Gap')('Slider');" +
+          "var cx = (" + c + " - 1.5) * (w + g);" +
+          "var cy = (" + r + " - 1.0) * (h + g);" +
+          "[960 + cx, 560 + cy];";
       }
     }
+    addLabel(comp, "01 · GRID", 0.0, 1.5);
 
-    // 2. CAROUSEL (1.0 - 2.0s): 7-card perspective arc
-    addLabel(comp, "02 · CAROUSEL", 1.0, 2.0);
-    for (var i = -3; i <= 3; i++) {
-      var isHero = i === 0;
-      var card2 = addChamferCard(comp, 280, 360, 32, 14, isHero ? accentFill : darkFill, isHero ? limeStroke : mutedStroke, isHero ? 4 : 2.5);
-      card2.inPoint = 1.0; card2.outPoint = 2.0;
-      card2.property("Position").expression =
-        "var a = (" + i + " + Math.sin((time - 1.0) * Math.PI * 2) * 0.45) * 0.42;" +
-        "[960 + Math.sin(a) * 680, 580 + (1 - Math.cos(a)) * 120];";
-      card2.property("Scale").expression =
-        "var a = (" + i + " + Math.sin((time - 1.0) * Math.PI * 2) * 0.45) * 0.42;" +
-        "var s = 62 + Math.max(0, Math.cos(a)) * 42; [s, s];";
-      card2.property("Rotation").expression =
-        "var a = (" + i + " + Math.sin((time - 1.0) * Math.PI * 2) * 0.45) * 0.42; a * 18;";
+    // =========================================================================
+    // 02 · CAROUSEL (1.5 - 3.0s)
+    // Master Null Offset scrolls continuously in ONE direction (new cards in, old out)
+    // =========================================================================
+    var mCar = comp.layers.addNull();
+    mCar.name = "M_CAROUSEL";
+    mCar.inPoint = 1.5; mCar.outPoint = 3.0;
+    addSliderKeys(mCar, "Offset", [1.5, 3.0], [0, 2.6]);
+
+    var carPath =
+      "var hw = 145, hh = 190, ch = 34;" +
+      "createPath([[-hw+ch,-hh],[hw-ch,-hh],[hw,-hh+ch],[hw,hh-ch],[hw-ch,hh],[-hw+ch,hh],[-hw,hh-ch],[-hw,-hh+ch]],[],[],true);";
+
+    var totalCar = 10;
+    for (var ci = 0; ci < totalCar; ci++) {
+      var accC = ci % 3 === 0;
+      var cardC = addParametricChamferLayer(
+        comp, "CAR_" + ci,
+        accC ? accentFill : darkFill, accC ? limeStroke : mutedStroke, 3,
+        carPath, "17;"
+      );
+      cardC.inPoint = 1.5; cardC.outPoint = 3.0;
+      cardC.threeDLayer = true;
+      var angCode =
+        "var off = thisComp.layer('M_CAROUSEL').effect('Offset')('Slider');" +
+        "var raw = ((" + ci + " - off) % " + totalCar + " + " + totalCar + ") % " + totalCar + ";" +
+        "var rel = raw > " + (totalCar / 2) + " ? raw - " + totalCar + " : raw;" +
+        "var a = rel * (Math.PI * 2 / " + totalCar + ");";
+      cardC.property("Position").expression =
+        angCode + "[960 + Math.sin(a) * 860, 565, (1 - Math.cos(a)) * 620];";
+      cardC.property("ADBE Transform Group").property("ADBE Rotate Y").expression = angCode + "-(a * 180 / Math.PI) * 0.85;";
+      cardC.property("Opacity").expression =
+        angCode + "var deg = Math.abs(a * 180 / Math.PI); linear(deg, 78, 108, 100, 0);";
     }
+    addLabel(comp, "02 · CAROUSEL", 1.5, 3.0);
 
-    // 3. ORBIT (2.0 - 3.0s): 8-card elliptical ring
-    addLabel(comp, "03 · ORBIT", 2.0, 3.0);
-    for (var o = 0; o < 8; o++) {
-      var accO = o % 2 === 0;
-      var card3 = addChamferCard(comp, 210, 150, 24, 10, accO ? accentFill : darkFill, accO ? limeStroke : mutedStroke, 3);
-      card3.inPoint = 2.0; card3.outPoint = 3.0;
-      var baseA = (o / 8) * Math.PI * 2;
-      card3.property("Position").expression =
-        "var a = " + baseA.toFixed(3) + " + (time - 2.0) * 1.4;" +
-        "[960 + Math.cos(a) * 560, 585 + Math.sin(a) * 230];";
-      card3.property("Scale").expression =
-        "var a = " + baseA.toFixed(3) + " + (time - 2.0) * 1.4;" +
-        "var s = 72 + (Math.sin(a) * 0.5 + 0.5) * 38; [s, s];";
+    // =========================================================================
+    // 03 · ORBIT (3.0 - 4.5s)
+    // Master Null Offset orbits continuously with exaggerated front vs back scale
+    // =========================================================================
+    var mOrb = comp.layers.addNull();
+    mOrb.name = "M_ORBIT";
+    mOrb.inPoint = 3.0; mOrb.outPoint = 4.5;
+    addSliderKeys(mOrb, "Offset", [3.0, 4.5], [0, 165]);
+
+    var orbPath =
+      "var hw = 105, hh = 76, ch = 22;" +
+      "createPath([[-hw+ch,-hh],[hw-ch,-hh],[hw,-hh+ch],[hw,hh-ch],[hw-ch,hh],[-hw+ch,hh],[-hw,hh-ch],[-hw,-hh+ch]],[],[],true);";
+
+    var totalOrb = 8;
+    for (var oi = 0; oi < totalOrb; oi++) {
+      var accO = oi % 2 === 0;
+      var cardO = addParametricChamferLayer(
+        comp, "ORB_" + oi,
+        accO ? accentFill : darkFill, accO ? limeStroke : mutedStroke, 3,
+        orbPath, "11;"
+      );
+      cardO.inPoint = 3.0; cardO.outPoint = 4.5;
+      var oAngCode =
+        "var deg = " + (oi * (360 / totalOrb)) + " + thisComp.layer('M_ORBIT').effect('Offset')('Slider');" +
+        "var a = deg * Math.PI / 180;";
+      cardO.property("Position").expression =
+        oAngCode + "[960 + Math.cos(a) * 620, 565 + Math.sin(a) * 235];";
+      cardO.property("Scale").expression =
+        oAngCode + "var d = (Math.sin(a) + 1) * 0.5; var s = 42 + d * 108; [s, s];";
+      cardO.property("Opacity").expression =
+        oAngCode + "var d = (Math.sin(a) + 1) * 0.5; 28 + d * 72;";
     }
+    addLabel(comp, "03 · ORBIT", 3.0, 4.5);
 
-    // 4. MARQUEE (3.0 - 4.0s): 3-row opposing ticker ribbon
-    addLabel(comp, "04 · MARQUEE", 3.0, 4.0);
-    for (var mr = 0; mr < 3; mr++) {
-      var dir = mr % 2 === 0 ? 1 : -1;
-      for (var mc = 0; mc < 5; mc++) {
-        var accM = (mr + mc) % 2 === 0;
-        var card4 = addChamferCard(comp, 340, 155, 26, 12, accM ? accentFill : darkFill, accM ? limeStroke : mutedStroke, 3);
-        card4.inPoint = 3.0; card4.outPoint = 4.0;
-        var bx = 220 + mc * 380;
-        card4.property("Position").expression =
-          "var x = (" + bx + " + (time - 3.0) * " + (dir * 260) + "); [x, " + (365 + mr * 205) + "];";
-        card4.property("Rotation").setValue(-3.5);
+    // =========================================================================
+    // 04 · MARQUEE (4.5 - 6.0s)
+    // Full-screen photo-wall along parallel diagonal tracks, cards stay upright & constant size
+    // =========================================================================
+    var mMar = comp.layers.addNull();
+    mMar.name = "M_MARQUEE";
+    mMar.inPoint = 4.5; mMar.outPoint = 6.0;
+    addSliderKeys(mMar, "Travel", [4.5, 6.0], [0, 420]);
+
+    var marPath =
+      "var hw = 160, hh = 104, ch = 26;" +
+      "createPath([[-hw+ch,-hh],[hw-ch,-hh],[hw,-hh+ch],[hw,hh-ch],[hw-ch,hh],[-hw+ch,hh],[-hw,hh-ch],[-hw,-hh+ch]],[],[],true);";
+
+    // Diagonal track vector (-15 deg): dx = cos(-15), dy = sin(-15)
+    for (var mr = -1; mr <= 7; mr++) {
+      var dirM = (mr % 2 === 0) ? 1 : -1;
+      for (var mc = -2; mc <= 7; mc++) {
+        var accM = ((mr + mc) % 3 === 0);
+        var cardM = addParametricChamferLayer(
+          comp, "MAR_" + mr + "_" + mc,
+          accM ? accentFill : darkFill, accM ? limeStroke : mutedStroke, 2.5,
+          marPath, "13;"
+        );
+        cardM.inPoint = 4.5; cardM.outPoint = 6.0;
+        cardM.property("Position").expression =
+          "var tr = thisComp.layer('M_MARQUEE').effect('Travel')('Slider') * " + dirM + ";" +
+          "var stepX = 356, stepY = 236;" +
+          "var ux = 0.966, uy = -0.259;" + // parallel diagonal unit vector
+          "var baseX = " + (mc * 356 - 60) + " + tr * ux;" +
+          "var baseY = " + (mr * 236 + 110) + " + (" + mc + " * -92) + tr * uy;" +
+          "[baseX, baseY];";
+        // Zero rotation, constant size!
       }
     }
+    addLabel(comp, "04 · MARQUEE", 4.5, 6.0);
 
-    // 5. DECK (4.0 - 5.0s): Hero deck showcase
-    addLabel(comp, "05 · DECK", 4.0, 5.0);
-    var deckOffsets = [-2, -1, 1, 2, 0];
-    for (var di = 0; di < deckOffsets.length; di++) {
-      var k = deckOffsets[di];
-      var isCenter = k === 0;
-      var card5 = addChamferCard(comp, 460, 320, 36, 16, isCenter ? accentFill : darkFill, isCenter ? limeStroke : mutedStroke, isCenter ? 4 : 2.5);
-      card5.inPoint = 4.0; card5.outPoint = 5.0;
-      card5.property("Position").expression =
-        "var shift = Math.sin((time - 4.0) * Math.PI * 2) * 85;" +
-        "[960 + " + (k * 260) + " + shift, 575 + " + (Math.abs(k) * 24) + "];";
-      var sc5 = isCenter ? 102 : (Math.abs(k) === 1 ? 82 : 64);
-      card5.property("Scale").setValue([sc5, sc5]);
+    // =========================================================================
+    // 05 · DECK (6.0 - 7.5s)
+    // Master Null Offset sweeps continuously; transition-only 3D flip entering/leaving center
+    // =========================================================================
+    var mDeck = comp.layers.addNull();
+    mDeck.name = "M_DECK";
+    mDeck.inPoint = 6.0; mDeck.outPoint = 7.5;
+    addSliderKeys(mDeck, "Offset", [6.0, 7.5], [0, 2.5]);
+
+    var deckPath =
+      "var hw = 215, hh = 150, ch = 36;" +
+      "createPath([[-hw+ch,-hh],[hw-ch,-hh],[hw,-hh+ch],[hw,hh-ch],[hw-ch,hh],[-hw+ch,hh],[-hw,hh-ch],[-hw,-hh+ch]],[],[],true);";
+
+    var totalDeck = 7;
+    for (var di = 0; di < totalDeck; di++) {
+      var accD = di % 2 === 0;
+      var cardD = addParametricChamferLayer(
+        comp, "DECK_" + di,
+        accD ? accentFill : darkFill, accD ? limeStroke : mutedStroke, 3.5,
+        deckPath, "18;"
+      );
+      cardD.inPoint = 6.0; cardD.outPoint = 7.5;
+      cardD.threeDLayer = true;
+      var dCode =
+        "var off = thisComp.layer('M_DECK').effect('Offset')('Slider');" +
+        "var d = " + di + " - 1.0 - off;";
+      cardD.property("Position").expression =
+        dCode + "[960 + d * 420, 565, Math.min(1, Math.abs(d)) * 420];";
+      // Signature transition-only 3D flip: 0 deg at center (d=0) & at rest (|d|>=1), peaks at |d|=0.5!
+      cardD.property("ADBE Transform Group").property("ADBE Rotate Y").expression =
+        dCode + "var ad = Math.abs(d); var bell = ad < 1 ? Math.sin(ad * Math.PI) : 0; (d >= 0 ? -1 : 1) * bell * 62;";
+      cardD.property("ADBE Transform Group").property("ADBE Rotate X").expression =
+        dCode + "var ad = Math.abs(d); var bell = ad < 1 ? Math.sin(ad * Math.PI) : 0; bell * 16;";
+      cardD.property("Opacity").expression =
+        dCode + "linear(Math.abs(d), 1.4, 2.2, 100, 0);";
     }
+    addLabel(comp, "05 · DECK", 6.0, 7.5);
 
-    // 6. BENTO (5.0 - 6.0s): Asymmetric recursive magazine Bento
-    addLabel(comp, "06 · BENTO", 5.0, 6.0);
-    var bentoSpecs = [
-      { x: 560, y: 465, w: 620, h: 370, acc: true },
-      { x: 1120, y: 375, w: 450, h: 190, acc: false },
-      { x: 1500, y: 375, w: 260, h: 190, acc: true },
-      { x: 1255, y: 585, w: 720, h: 180, acc: false },
-      { x: 430, y: 785, w: 360, h: 220, acc: false },
-      { x: 845, y: 785, w: 420, h: 220, acc: true },
-      { x: 1345, y: 785, w: 530, h: 220, acc: false }
+    // =========================================================================
+    // 06 · BENTO (7.5 - 9.0s)
+    // Fixed outer frame (1520 x 760), ONLY animating X & Y Split ratios!
+    // =========================================================================
+    var mBen = comp.layers.addNull();
+    mBen.name = "M_BENTO";
+    mBen.inPoint = 7.5; mBen.outPoint = 9.0;
+    addSliderKeys(mBen, "Split X1", [7.5, 8.25, 9.0], [36, 62, 44]);
+    addSliderKeys(mBen, "Split Y1", [7.5, 8.25, 9.0], [60, 38, 54]);
+    addSliderKeys(mBen, "Split X2", [7.5, 8.25, 9.0], [62, 35, 58]);
+    addSliderKeys(mBen, "Split Y2", [7.5, 8.25, 9.0], [42, 64, 46]);
+
+    // 5 cells inside locked outer box [200..1720] x [180..940] (W=1520, H=760), gap = 18
+    var bentoCells = [
+      // 0: Left-Top
+      {
+        acc: true,
+        rect: "var x0=200,y0=180,W=1520,H=760,g=18,m=thisComp.layer('M_BENTO');" +
+              "var lx=m.effect('Split X1')('Slider')/100, ty=m.effect('Split Y1')('Slider')/100;" +
+              "var x1=x0+W*lx-g/2, y1=y0+H*ty-g/2; return [x0,y0,x1,y1];"
+      },
+      // 1: Left-Bottom
+      {
+        acc: false,
+        rect: "var x0=200,y0=180,W=1520,H=760,g=18,m=thisComp.layer('M_BENTO');" +
+              "var lx=m.effect('Split X1')('Slider')/100, ty=m.effect('Split Y1')('Slider')/100;" +
+              "var x1=x0+W*lx-g/2, yA=y0+H*ty+g/2, y1=y0+H; return [x0,yA,x1,y1];"
+      },
+      // 2: Right-Top-Left
+      {
+        acc: false,
+        rect: "var x0=200,y0=180,W=1520,H=760,g=18,m=thisComp.layer('M_BENTO');" +
+              "var lx=m.effect('Split X1')('Slider')/100, rx=m.effect('Split X2')('Slider')/100, ry=m.effect('Split Y2')('Slider')/100;" +
+              "var rL=x0+W*lx+g/2, rW=x0+W-rL;" +
+              "var x1=rL+rW*rx-g/2, y1=y0+H*ry-g/2; return [rL,y0,x1,y1];"
+      },
+      // 3: Right-Top-Right
+      {
+        acc: true,
+        rect: "var x0=200,y0=180,W=1520,H=760,g=18,m=thisComp.layer('M_BENTO');" +
+              "var lx=m.effect('Split X1')('Slider')/100, rx=m.effect('Split X2')('Slider')/100, ry=m.effect('Split Y2')('Slider')/100;" +
+              "var rL=x0+W*lx+g/2, rW=x0+W-rL;" +
+              "var xA=rL+rW*rx+g/2, x1=x0+W, y1=y0+H*ry-g/2; return [xA,y0,x1,y1];"
+      },
+      // 4: Right-Bottom
+      {
+        acc: false,
+        rect: "var x0=200,y0=180,W=1520,H=760,g=18,m=thisComp.layer('M_BENTO');" +
+              "var lx=m.effect('Split X1')('Slider')/100, ry=m.effect('Split Y2')('Slider')/100;" +
+              "var rL=x0+W*lx+g/2, yA=y0+H*ry+g/2; return [rL,yA,x0+W,y0+H];"
+      }
     ];
-    for (var bi = 0; bi < bentoSpecs.length; bi++) {
-      var b = bentoSpecs[bi];
-      var card6 = addChamferCard(comp, b.w, b.h, 30, 14, b.acc ? accentFill : darkFill, b.acc ? limeStroke : mutedStroke, b.acc ? 3.5 : 2.5);
-      card6.inPoint = 5.0; card6.outPoint = 6.0;
-      card6.property("Position").setValue([b.x, b.y]);
-      card6.property("Scale").expression =
-        "var p = Math.sin((time - 5.0) * Math.PI * 2 + " + (bi * 0.5).toFixed(2) + ");" +
-        "var s = 97 + p * 3.5; [s, s];";
+
+    for (var bi = 0; bi < bentoCells.length; bi++) {
+      var spec = bentoCells[bi];
+      var bPathExpr =
+        "var r = (function(){" + spec.rect + "})();" +
+        "var hw = Math.max(20, (r[2] - r[0]) / 2), hh = Math.max(20, (r[3] - r[1]) / 2);" +
+        "var ch = Math.min(30, hw * 0.4, hh * 0.4);" +
+        "createPath([[-hw+ch,-hh],[hw-ch,-hh],[hw,-hh+ch],[hw,hh-ch],[hw-ch,hh],[-hw+ch,hh],[-hw,hh-ch],[-hw,-hh+ch]],[],[],true);";
+      var cardB = addParametricChamferLayer(
+        comp, "BEN_" + bi,
+        spec.acc ? accentFill : darkFill, spec.acc ? limeStroke : mutedStroke, spec.acc ? 3.5 : 2.5,
+        bPathExpr, "15;"
+      );
+      cardB.inPoint = 7.5; cardB.outPoint = 9.0;
+      cardB.property("Position").expression =
+        "var r = (function(){" + spec.rect + "})(); [(r[0]+r[2])/2, (r[1]+r[3])/2];";
     }
+    addLabel(comp, "06 · BENTO", 7.5, 9.0);
 
     var outFile = new File("/tmp/chamfergrid_showcase.aep");
     proj.save(outFile);
-  } catch (err) {}
+  } catch (err) {
+    var lf = new File("/tmp/cg_err.log");
+    lf.open("w");
+    lf.write(err.toString() + " @ line " + err.line);
+    lf.close();
+  }
   app.endSuppressDialogs(false);
 })();
