@@ -312,6 +312,7 @@ export function PortfolioCatalog() {
                                     openCaseLabel={ui.openCase}
                                     githubLabel={ui.github}
                                     docsLabel={ui.docs}
+                                    onOpenCase={handleOpenCase}
                                   />
                                 ))}
                               </MediaGrid>

@@ -95,6 +95,11 @@ export const CASE_STUDY_IDS = [
   'ca22',
   'playground-3d',
   'repo-proposals',
+  'glassfx',
+  'gridwarp',
+  'cosmic',
+  'chamfergrid',
+  'chamferrig',
 ] as const;
 
 /* ============================================================================
@@ -550,6 +555,121 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
         layout: 'masonry',
         showCaptions: false,
       }),
+    },
+
+    glassfx: {
+      id: 'glassfx',
+      theme: 'kinetic',
+      year: '2026',
+      eyebrow: zh ? 'After Effects 原生插件' : 'AE Native Plugin',
+      title: 'GlassFX',
+      summary: zh
+        ? '基于 After Effects C++ SDK 自研的光学玻璃折射插件，支持对形状、文字与遮罩图层开启调节图层开关，实时计算透镜放大、倒角折射、磨砂扩散与色散边缘光。'
+        : 'Native After Effects C++ optical glass refraction plugin with live shape/text geometry reading, curved bevel magnification, frosted diffusion, and prismatic dispersion.',
+      tools: 'C++17 · AE SDK · Apple Silicon',
+      externalLink: {
+        label: 'Documentation',
+        href: 'https://app.notion.com/p/43d410167c658193b038cc532353d69f',
+      },
+      stats: [
+        { eyebrow: zh ? '形态' : 'Type', value: 'Plugin', meta: 'GlassFX.plugin' },
+        { eyebrow: zh ? '核心' : 'Engine', value: 'C++17', meta: 'MFR Multi-Frame' },
+        { eyebrow: zh ? '平台' : 'Arch', value: 'arm64', meta: 'macOS Apple Silicon' },
+        { eyebrow: zh ? '年份' : 'Year', value: '2026', meta: 'v1.0.1' },
+      ],
+      heroReel: buildHeroReel('glassfx', lang),
+    },
+
+    gridwarp: {
+      id: 'gridwarp',
+      theme: 'kinetic',
+      year: '2026',
+      eyebrow: zh ? 'After Effects 原生插件' : 'AE Native Plugin',
+      title: 'GridWarp',
+      summary: zh
+        ? '支持在 AE 视口直接拖拽网格线的弹性变形插件，内置邻域弹性衰减、抗交叉间距保护、程序化波浪动画与可渲染网格描边。'
+        : 'Native After Effects elastic grid deformation plugin with direct viewer line dragging, neighbor falloff profiles, procedural wave animation, and renderable grid strokes.',
+      tools: 'C++17 · AE SDK · Apple Silicon',
+      externalLink: {
+        label: 'Documentation',
+        href: 'https://app.notion.com/p/439410167c6581a4b26bd05f87d134da',
+      },
+      stats: [
+        { eyebrow: zh ? '形态' : 'Type', value: 'Plugin', meta: 'GridWarp.plugin' },
+        { eyebrow: zh ? '网格' : 'Grid', value: '64×64', meta: 'Direct Viewer Drag' },
+        { eyebrow: zh ? '采样' : 'Quality', value: 'Bicubic', meta: 'Catmull-Rom' },
+        { eyebrow: zh ? '年份' : 'Year', value: '2026', meta: 'v1.0.1' },
+      ],
+      heroReel: buildHeroReel('gridwarp', lang),
+    },
+
+    cosmic: {
+      id: 'cosmic',
+      theme: 'kinetic',
+      year: '2026',
+      eyebrow: zh ? 'After Effects 原生插件' : 'AE Native Plugin',
+      title: 'Cosmic',
+      summary: zh
+        ? '面向动态设计的 Oklab 感知渐变与深度场插件，内置 8 套预设色板、双半径高光保护辉光、胶片颗粒与光学边缘散焦。'
+        : 'Perceptual Oklab gradient & procedural depth-field plugin for After Effects featuring 8 curated palettes, highlight-protected dual-radius glow, film grain, and optical diffusion.',
+      tools: 'C++17 · Oklab · AE SDK',
+      externalLink: {
+        label: 'Documentation',
+        href: 'https://app.notion.com/p/439410167c6581158e99c9778dbe6aaa',
+      },
+      stats: [
+        { eyebrow: zh ? '形态' : 'Type', value: 'Plugin', meta: 'Cosmic.plugin' },
+        { eyebrow: zh ? '色彩' : 'Space', value: 'Oklab', meta: '8 Presets + Custom' },
+        { eyebrow: zh ? '光效' : 'Look', value: 'Glow', meta: 'Highlight Protected' },
+        { eyebrow: zh ? '年份' : 'Year', value: '2026', meta: 'v1.2.0' },
+      ],
+      heroReel: buildHeroReel('cosmic', lang),
+    },
+
+    chamfergrid: {
+      id: 'chamfergrid',
+      theme: 'kinetic',
+      year: '2026',
+      eyebrow: zh ? 'After Effects 扩展面板' : 'AE ScriptUI Panel',
+      title: 'ChamferGrid',
+      summary: zh
+        ? '基于 ChamferRig 倒角几何构建的模块化动效网格面板，提供 Grid / Carousel / Orbit / Marquee / Deck / Bento 六大模板与空间场/波浪/随机效应器。'
+        : 'Dockable After Effects ScriptUI panel for procedural chamfer grids, carousels, orbits, decks, and recursive Bento layouts driven by spatial fields and pattern effectors.',
+      tools: 'ExtendScript · Essential Properties',
+      externalLink: {
+        label: 'Documentation',
+        href: 'https://app.notion.com/p/439410167c658144bcd0e6b4405742b7',
+      },
+      stats: [
+        { eyebrow: zh ? '模板' : 'Templates', value: '06', meta: 'Grid · Bento · Orbit' },
+        { eyebrow: zh ? '效应器' : 'Effectors', value: '06', meta: 'Fields · Wave · Random' },
+        { eyebrow: zh ? '形态' : 'Type', value: 'Script', meta: 'ScriptUI Panel' },
+        { eyebrow: zh ? '年份' : 'Year', value: '2026', meta: 'v1.0.1' },
+      ],
+      heroReel: buildHeroReel('chamfergrid', lang),
+    },
+
+    chamferrig: {
+      id: 'chamferrig',
+      theme: 'kinetic',
+      year: '2026',
+      eyebrow: zh ? 'After Effects 扩展面板' : 'AE ScriptUI Panel',
+      title: 'ChamferRig',
+      summary: zh
+        ? '一键生成可动画参数化倒角矩形，或为任意形状图层顶点绑定实时倒角与圆角滑块，支持单点控制、一键烘焙与 KBar 快捷调用。'
+        : 'Procedural chamfered shape & per-vertex rigging panel for After Effects with live chamfer/round-corner sliders, lowest-missing-index vertex units, and one-click bake.',
+      tools: 'ExtendScript · KBar · JS Expressions',
+      externalLink: {
+        label: 'Documentation',
+        href: 'https://app.notion.com/p/439410167c6581e88594d78f4f6e206c',
+      },
+      stats: [
+        { eyebrow: zh ? '模式' : 'Modes', value: '02', meta: 'Rect & Any Shape' },
+        { eyebrow: zh ? '集成' : 'Workflow', value: 'KBar', meta: 'Rig · Bake · Delete' },
+        { eyebrow: zh ? '形态' : 'Type', value: 'Script', meta: 'ScriptUI Panel' },
+        { eyebrow: zh ? '年份' : 'Year', value: '2026', meta: 'v1.1.0' },
+      ],
+      heroReel: buildHeroReel('chamferrig', lang),
     },
   };
 
