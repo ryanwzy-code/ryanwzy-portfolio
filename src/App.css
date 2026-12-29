@@ -328,13 +328,6 @@
   z-index: 50;
 }
 
-.ds-goo-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
 .ds-dock-icon-btn {
   width: 32px;
   height: 32px;
@@ -389,52 +382,25 @@
   position: absolute;
   right: -2px;
   bottom: calc(100% + 10px);
-  width: 146px;
+  width: 144px;
   padding: 6px;
   background: var(--surface-raised);
   border: var(--card-edge);
   border-radius: var(--card-radius);
+  transform-origin: bottom right;
   z-index: 60;
 }
 
-.ds-spectrum-goo-layer {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 30px;
-  height: 274px;
-  pointer-events: none;
-  filter: url(#ds-spectrum-goo);
-  overflow: visible;
-}
-
-.ds-spectrum-goo-ball {
-  position: absolute;
-  right: 8px;
-  width: 14px;
-  height: 14px;
-  border-radius: var(--pill-radius);
-}
-
-.ds-spectrum-goo-anchor {
-  position: absolute;
-  right: 8px;
-  top: 264px;
-  width: 14px;
-  height: 14px;
-  border-radius: var(--pill-radius);
-}
-
 .ds-spectrum-rows {
-  position: relative;
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .ds-spectrum-row {
   width: 100%;
-  height: 32px;
-  padding: 0 8px 0 10px;
+  height: 30px;
+  padding: 0 9px 0 10px;
   border: none;
   border-radius: var(--control-radius);
   background: transparent;
@@ -456,6 +422,7 @@
 }
 
 .ds-spectrum-row[data-active='true'] {
+  background: var(--surface-subtle);
   color: var(--text-primary);
   font-weight: 600;
 }
@@ -464,15 +431,21 @@
   pointer-events: none;
 }
 
-.ds-spectrum-row-ring {
-  width: 14px;
-  height: 14px;
+.ds-spectrum-row-dot {
+  width: 12px;
+  height: 12px;
   border-radius: var(--pill-radius);
   flex-shrink: 0;
-  transition: box-shadow var(--motion-hover-duration) var(--motion-tactile-curve);
+  transition:
+    transform var(--motion-hover-duration) var(--motion-tactile-curve),
+    box-shadow var(--motion-hover-duration) var(--motion-tactile-curve);
 }
 
-.ds-spectrum-row-ring[data-active='true'] {
+.ds-spectrum-row:hover .ds-spectrum-row-dot {
+  transform: scale(1.16);
+}
+
+.ds-spectrum-row-dot[data-active='true'] {
   box-shadow: 0 0 0 2px var(--surface-raised), 0 0 0 3.5px var(--text-primary);
 }
 
