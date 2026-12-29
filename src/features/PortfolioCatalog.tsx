@@ -372,6 +372,7 @@ export function PortfolioCatalog() {
                                         category={item.category}
                                         summary={item.summary}
                                         tags={item.tags}
+                                        iconSrc={item.id === 'formatto' ? '/assets/previews/formatto-icon.png' : undefined}
                                         mediaSrc={preview?.poster}
                                         previewVideoSrc={preview?.video}
                                         actions={

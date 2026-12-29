@@ -433,6 +433,25 @@
   transform: scale(1.045);
 }
 
+.ds-app-tile-icon {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  align-self: center;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-app-tile-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .ds-app-tile-media {
   position: relative;
   width: 184px;

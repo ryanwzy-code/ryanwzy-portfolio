@@ -510,6 +510,7 @@ interface AppTileProps {
   category: string;
   summary: string;
   tags: Array<{ label: string; tone?: TagTone }>;
+  iconSrc?: string;
   mediaSrc?: string;
   previewVideoSrc?: string;
   actions?: React.ReactNode;
@@ -521,6 +522,7 @@ export function AppTile({
   category,
   summary,
   tags,
+  iconSrc,
   mediaSrc,
   previewVideoSrc,
   actions,
@@ -556,7 +558,11 @@ export function AppTile({
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
     >
-      {(mediaSrc || previewVideoSrc) && (
+      {iconSrc ? (
+        <div className="ds-app-tile-icon">
+          <img src={iconSrc} alt={`${title} app icon`} className="ds-app-tile-icon-img" loading="lazy" />
+        </div>
+      ) : (mediaSrc || previewVideoSrc) ? (
         <div className="ds-app-tile-media">
           <div className="ds-tile-cover-zoom">
             {mediaSrc && (
@@ -581,7 +587,7 @@ export function AppTile({
             )}
           </div>
         </div>
-      )}
+      ) : null}
 
       <div className="ds-app-tile-body">
         <div className="ds-app-tile-meta">
