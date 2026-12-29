@@ -1640,6 +1640,32 @@
       "order": 10,
       "enabled": true,
       "note": "5s · 1080p AE Render"
+    },
+    {
+      "caseId": "formatto",
+      "role": "Cover",
+      "section": "cover",
+      "sectionTitleEn": "Cover",
+      "sectionTitleZh": "封面图",
+      "title": "Formatto Cover",
+      "src": "/assets/previews/formatto.jpg",
+      "type": "image",
+      "order": 1,
+      "enabled": true,
+      "note": "Formatto macOS workspace cover"
+    },
+    {
+      "caseId": "formatto",
+      "role": "Preview Video",
+      "section": "preview",
+      "sectionTitleEn": "Preview",
+      "sectionTitleZh": "悬停预览",
+      "title": "Formatto Hover Preview",
+      "src": "/assets/previews/formatto.mp4",
+      "type": "video",
+      "order": 2,
+      "enabled": true,
+      "note": "6s Formatto 4-step workflow demo (960x540)"
     }
   ]
 }

@@ -172,6 +172,7 @@ Parametric chamfered shape rigging script for After Effects.
 - category: Media Format Utility
 - tags: macOS App(emphasis), Media Utility(subtle)
 - href: https://github.com/ryanwzy-code/Formatto
+- docHref: https://app.notion.com/p/445410167c6581ca9fa3c3595e25d913
 
 Native macOS media format conversion and productivity utility for designers.
 
@@ -367,6 +368,7 @@ After Effects 参数化倒角图形绑定脚本工具。
 - category: 媒体格式工具
 - tags: macOS App(emphasis), Media Utility(subtle)
 - href: https://github.com/ryanwzy-code/Formatto
+- docHref: https://app.notion.com/p/445410167c6581ca9fa3c3595e25d913
 
 面向创作者与设计师的原生 macOS 媒体格式转换与效率工具。
 
