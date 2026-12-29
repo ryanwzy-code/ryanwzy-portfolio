@@ -312,7 +312,7 @@
   font-weight: var(--type-title-weight);
 }
 
-/* Floating Appearance Bar + Drop-Up Theme Menu */
+/* Floating Appearance Bar + Icon Controls + Gooey Metaball Spectrum Drop-Up */
 .ds-debug-bar {
   position: fixed;
   right: var(--space-stack);
@@ -320,44 +320,160 @@
   max-width: calc(100vw - var(--space-section));
   display: flex;
   align-items: center;
-  gap: var(--space-tight);
-  padding: var(--space-2xs) var(--space-tight);
+  gap: 4px;
+  padding: 5px 6px;
   background: var(--surface-raised);
   border: var(--card-edge);
   border-radius: var(--pill-radius);
   z-index: 50;
 }
 
-/* Circular Accent Color Spectrum Dots */
-.ds-spectrum-dots {
+.ds-goo-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ds-dock-icon-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--pill-radius);
+  background: transparent;
+  color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 0 var(--space-2xs);
-}
-
-.ds-spectrum-dot {
-  width: 15px;
-  height: 15px;
-  padding: 0;
-  border-radius: var(--pill-radius);
-  border: 1.5px solid var(--border-subtle);
+  justify-content: center;
   cursor: pointer;
   transition:
-    transform var(--motion-hover-duration) var(--motion-tactile-curve),
-    box-shadow var(--motion-hover-duration) var(--motion-tactile-curve),
-    border-color var(--motion-hover-duration) var(--motion-tactile-curve);
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    color var(--motion-hover-duration) var(--motion-tactile-curve),
+    transform var(--motion-hover-duration) var(--motion-tactile-curve);
 }
 
-.ds-spectrum-dot:hover {
-  transform: scale(1.22);
-  border-color: var(--text-primary);
+.ds-dock-icon-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--text-primary);
 }
 
-.ds-spectrum-dot[data-active='true'] {
-  transform: scale(1.24);
-  border-color: var(--surface-raised);
-  box-shadow: 0 0 0 2px var(--text-primary);
+.ds-dock-icon-btn:active {
+  transform: scale(0.92);
+}
+
+.ds-dock-icon-swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-spectrum-dropup {
+  position: relative;
+}
+
+.ds-spectrum-trigger-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--pill-radius);
+  border: 1.5px solid var(--surface-raised);
+  box-shadow: 0 0 0 1.5px var(--border-strong);
+  display: block;
+}
+
+.ds-spectrum-trigger[data-open='true'] {
+  background: var(--surface-subtle);
+}
+
+.ds-spectrum-menu {
+  position: absolute;
+  right: -2px;
+  bottom: calc(100% + 10px);
+  width: 146px;
+  padding: 6px;
+  background: var(--surface-raised);
+  border: var(--card-edge);
+  border-radius: var(--card-radius);
+  z-index: 60;
+}
+
+.ds-spectrum-goo-layer {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 30px;
+  height: 274px;
+  pointer-events: none;
+  filter: url(#ds-spectrum-goo);
+  overflow: visible;
+}
+
+.ds-spectrum-goo-ball {
+  position: absolute;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--pill-radius);
+}
+
+.ds-spectrum-goo-anchor {
+  position: absolute;
+  right: 8px;
+  top: 264px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--pill-radius);
+}
+
+.ds-spectrum-rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-spectrum-row {
+  width: 100%;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border: none;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--type-caption-size);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.ds-spectrum-row:hover {
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.ds-spectrum-row[data-active='true'] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ds-spectrum-row-label {
+  pointer-events: none;
+}
+
+.ds-spectrum-row-ring {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--pill-radius);
+  flex-shrink: 0;
+  transition: box-shadow var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.ds-spectrum-row-ring[data-active='true'] {
+  box-shadow: 0 0 0 2px var(--surface-raised), 0 0 0 3.5px var(--text-primary);
 }
 
 .ds-debug-group {
