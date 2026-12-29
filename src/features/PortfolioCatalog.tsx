@@ -32,7 +32,7 @@ const CATALOG_UI_COPY = {
     tags: 'Tags',
     openCase: 'Open Case',
     github: 'GitHub',
-    docs: 'Notion Docs',
+    docs: 'Documentation',
   },
   zh: {
     badge: '精选作品与工程项目',
@@ -42,7 +42,7 @@ const CATALOG_UI_COPY = {
     tags: '标签',
     openCase: '查看案例',
     github: 'GitHub',
-    docs: 'Notion 文档',
+    docs: 'Documentation',
   },
 } as const;
 

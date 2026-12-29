@@ -7,6 +7,8 @@ export interface SiteProfile {
   location: string;
   email: string;
   instagram: string;
+  linkedin: string;
+  wechat: string;
   headline: string;
   subhead: string;
 }
@@ -45,6 +47,8 @@ function parseSingleSite(md: string): SiteProfile {
     location: fields.location ?? '',
     email: fields.email ?? '',
     instagram: fields.instagram ?? '',
+    linkedin: fields.linkedin ?? '',
+    wechat: fields.wechat ?? '',
     headline: (sections.headline ?? []).join(' '),
     subhead: (sections.subhead ?? []).join(' '),
   };
