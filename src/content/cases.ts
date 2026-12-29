@@ -126,49 +126,49 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
           id: 'brand',
           title: zh ? 'Brand · 品牌与团队 Reel' : 'Brand & Team Reel',
           description: zh
-            ? '多子品牌动态规范与团队年度合集，主导其中大部分 2D 动态项目。'
-            : 'Motion principles and branding films across sub-brands, including the team showreel.',
+            ? '多子品牌动态规范、团队年度合集（主导大部分 2D 动态项目）与 DevDay 2024 官方预告片。'
+            : 'Motion principles and branding films across sub-brands, including the team showreel (2D lead) and DevDay 2024.',
           assets: [
             { src: '/assets/tiktok/vid_01_file.mp4', type: 'video', label: 'Team Showreel (2D Lead)' },
             { src: '/assets/tiktok/vid_02_file.mp4', type: 'video', label: 'TikTok DevDay 2024 Teaser' },
-            { src: '/assets/tiktok/vid_03_file.mp4', type: 'video', label: 'Creator Rewards Rebrand Promo' },
           ],
         },
         {
           id: 'promotion',
           title: zh ? 'Promotion · 活动与功能推广' : 'Promotion & Campaigns',
           description: zh
-            ? '面向全球用户的产品功能推广与教育类动态影片。'
-            : 'Promotional and educational motion pieces for global feature rollouts.',
+            ? '面向全球用户的产品功能推广、创作者激励升级与注册活动影片。'
+            : 'Promotional and educational motion pieces for global feature rollouts and campaigns.',
           assets: [
-            { src: '/assets/tiktok/vid_04_file.mp4', type: 'video', label: '"Add Yours" Feature Promo' },
-            { src: '/assets/tiktok/vid_05_file.mp4', type: 'video', label: 'Sign Up Promotion' },
-            { src: '/assets/tiktok/vid_06_file.mp4', type: 'video', label: 'Campaign Teaser' },
+            { src: '/assets/tiktok/vid_03_file.mp4', type: 'video', label: '"Add Yours" Feature Promo' },
+            { src: '/assets/tiktok/vid_04_file.mp4', type: 'video', label: 'Creator Rewards Program Rebrand' },
+            { src: '/assets/tiktok/vid_06_file.mp4', type: 'video', label: 'Sign Up Promotion' },
           ],
         },
         {
           id: 'product',
           title: zh ? 'Product · 产品交互动效' : 'Product Interaction',
           description: zh
-            ? '产品引导、首次评论彩蛋与内部技术团队 Trust & Safety 动效资产。'
-            : 'Onboarding sequences, First Comment surprise animations, and Trust & Safety assets.',
+            ? 'PicPic 新手引导动效与首次评论彩蛋交互动画。'
+            : 'PicPic onboarding sequence and First Comment surprise interaction animation.',
           assets: [
-            { src: '/assets/tiktok/vid_07_file.mp4', type: 'video', label: 'PicPic Onboarding' },
-            { src: '/assets/tiktok/vid_08_file.mp4', type: 'video', label: 'First Comment Surprise' },
-            { src: '/assets/tiktok/vid_09_file.mp4', type: 'video', label: 'Trust and Safety Assets' },
+            { src: '/assets/tiktok/vid_05_file.mp4', type: 'video', label: 'PicPic Onboarding' },
+            { src: '/assets/tiktok/vid_07_file.mp4', type: 'video', label: 'First Comment Surprise Animation' },
           ],
         },
         {
           id: 'template',
-          title: zh ? 'Template · 内部视频模板系统' : 'Video Template System',
+          title: zh ? 'Template · 视频模板与 Trust & Safety' : 'Templates & Trust and Safety',
           description: zh
-            ? '为内部运营与业务团队搭建的模块化易用视频模板组件。'
-            : 'Modular video template components empowering internal teams to compose videos rapidly.',
+            ? '面向内部员工的横/竖屏易用视频模板，以及内部技术部门 Trust and Safety 专属动态资产。'
+            : 'Easy-to-use internal tutorial video templates and motion identity assets for Trust and Safety.',
           assets: [
-            { src: '/assets/tiktok/vid_10_file.mp4', type: 'video', label: 'Tutorial Video Template 01' },
-            { src: '/assets/tiktok/vid_11_file.mp4', type: 'video', label: 'Tutorial Video Template 02' },
-            { src: '/assets/tiktok/vid_12_file.mp4', type: 'video', label: 'Sub-brand Kit A' },
-            { src: '/assets/tiktok/vid_13_file.mp4', type: 'video', label: 'Sub-brand Kit B' },
+            { src: '/assets/tiktok/vid_08_file.mp4', type: 'video', label: 'Tutorial Video Template (16:9)' },
+            { src: '/assets/tiktok/vid_09_file.mp4', type: 'video', label: 'Tutorial Video Template (9:16)' },
+            { src: '/assets/tiktok/vid_10_file.mp4', type: 'video', label: 'Trust and Safety · Intro Bumper' },
+            { src: '/assets/tiktok/vid_11_file.mp4', type: 'video', label: 'Trust and Safety · Data-TnS Learning Center' },
+            { src: '/assets/tiktok/vid_12_file.mp4', type: 'video', label: 'Trust and Safety · Motion Transition' },
+            { src: '/assets/tiktok/vid_13_file.mp4', type: 'video', label: 'Trust and Safety · End Card' },
           ],
         },
       ],
@@ -194,7 +194,7 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       heroReel: {
         title: zh ? '蚂蚁财富 · 引导流程成片' : 'Ant Fortune · Onboarding Film',
         src: '/assets/ant-fortune/vid_01_file.mp4',
-        durationLabel: '16:9 · Product Motion',
+        durationLabel: '9:16 · Product Motion',
       },
     },
 
@@ -284,8 +284,8 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
           title: zh ? 'Direction A · 质感手绘版 vs 极简纯净版' : 'Direction A · Textured vs Clean',
           leftLabel: zh ? '质感版本 (Textured)' : 'Textured Version',
           rightLabel: zh ? '极简版本 (Clean)' : 'Clean Version',
-          left: { src: '/assets/bestar/vid_01_file.mp4', type: 'video', label: 'Direction A · Textured' },
-          right: { src: '/assets/bestar/vid_02_file.mp4', type: 'video', label: 'Direction A · Clean' },
+          left: { src: '/assets/bestar/vid_02_file.mp4', type: 'video', label: 'Direction A · Textured' },
+          right: { src: '/assets/bestar/vid_01_file.mp4', type: 'video', label: 'Direction A · Clean' },
         },
         {
           title: zh ? 'Direction B · 完整长版 vs 精简短版' : 'Direction B · Long vs Short',
@@ -380,12 +380,12 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
         {
           id: 'trailers',
           title: zh ? '预告片与先导片' : 'Trailers & Teasers',
-          description: zh ? '发售主预告与系列社媒宣发短片。' : 'Official launch trailer and campaign teasers.',
+          description: zh ? '发售主预告、官网交互先导片、NFT 封面循环与逐帧漩涡短片。' : 'Official launch trailer, website teaser, NFT cover loop, and vortex cel teaser.',
           assets: [
-            { src: '/assets/ca22/vid_04_file.mp4', type: 'video', label: 'Main Trailer' },
-            { src: '/assets/ca22/vid_03_file.mp4', type: 'video', label: 'Teaser 03' },
-            { src: '/assets/ca22/vid_02_file.mp4', type: 'video', label: 'Teaser 02' },
-            { src: '/assets/ca22/vid_01_file.mp4', type: 'video', label: 'Teaser 01' },
+            { src: '/assets/ca22/vid_04_file.mp4', type: 'video', label: 'Launch Trailer (1:1)' },
+            { src: '/assets/ca22/vid_03_file.mp4', type: 'video', label: 'Website & Gameplay Teaser' },
+            { src: '/assets/ca22/vid_02_file.mp4', type: 'video', label: 'NFT Cover Design Loop' },
+            { src: '/assets/ca22/vid_01_file.mp4', type: 'video', label: 'Vortex Teaser Loop' },
           ],
         },
       ],
@@ -446,30 +446,45 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       chapters: [
         {
           id: 'brand-proposals',
-          title: zh ? '品牌提案与标志实验' : 'Brand Proposals & Logos',
+          title: zh ? '品牌提案与标志实验' : 'Brand Proposals & Animatics',
           description: zh
-            ? 'Rhine Lab 标志动效、SupoSupo 动画分镜与 AOJO 眼镜品牌动态提案。'
-            : 'Rhine Lab logo motion, SupoSupo animatics, and AOJO eyewear proposals.',
+            ? 'Rhine Lab (明日方舟) 标志动效、SupoSupo 烘焙品牌动画分镜与 AOJO 眼镜多方向动态提案。'
+            : 'Rhine Lab (Arknights) logo motion, SupoSupo bakery animatics, and AOJO eyewear proposals.',
           assets: [
-            { src: '/assets/repo-proposals/vid_08_file.mp4', type: 'video', label: 'Rhine Lab Logo Motion' },
-            { src: '/assets/repo-proposals/vid_04_file.mp4', type: 'video', label: 'SupoSupo Animatics' },
-            { src: '/assets/repo-proposals/vid_10_file.mp4', type: 'video', label: 'AOJO Proposal A' },
-            { src: '/assets/repo-proposals/vid_06_file.mp4', type: 'video', label: 'AOJO Proposal B' },
+            { src: '/assets/repo-proposals/vid_04_file.mp4', type: 'video', label: 'Rhine Lab (Arknights) Logo Motion' },
+            { src: '/assets/repo-proposals/vid_08_file.mp4', type: 'video', label: 'SupoSupo Animatics' },
+            { src: '/assets/repo-proposals/vid_01_file.mp4', type: 'video', label: 'AOJO Eyewear · Proposal A' },
+            { src: '/assets/repo-proposals/vid_09_file.mp4', type: 'video', label: 'AOJO Eyewear · Proposal B' },
+            { src: '/assets/repo-proposals/vid_12_file.mp4', type: 'video', label: 'AOJO Eyewear · Proposal C' },
+          ],
+        },
+        {
+          id: 'studio-and-web',
+          title: zh ? 'ReflexDesign & Strikingly' : 'ReflexDesign & Strikingly',
+          description: zh
+            ? '在 ReflexDesign 工作室期间制作的品牌升级与活动短片，以及为建站工具 Strikingly 探索的视觉风格测试。'
+            : 'Rebranding and campaign shorts created at ReflexDesign studio, plus Wix-inspired visual style studies for Strikingly.',
+          assets: [
+            { src: '/assets/repo-proposals/vid_02_file.mp4', type: 'video', label: 'ReflexDesign · Logo Bumper' },
+            { src: '/assets/repo-proposals/vid_07_file.mp4', type: 'video', label: 'ReflexDesign · Campaign Short' },
+            { src: '/assets/repo-proposals/vid_16_file.mp4', type: 'video', label: 'ReflexDesign · Typography Loop' },
+            { src: '/assets/repo-proposals/vid_06_file.mp4', type: 'video', label: 'Strikingly · UI Visual Style A' },
+            { src: '/assets/repo-proposals/vid_13_file.mp4', type: 'video', label: 'Strikingly · Brand Visual Style B' },
           ],
         },
         {
           id: 'posters-loops',
-          title: zh ? '动态海报与自由循环' : 'Motion Posters & Loops',
+          title: zh ? 'PAOPAO · 动态海报与自由循环' : 'PAOPAO · Motion Posters & Loops',
           description: zh
-            ? 'PAOPAO FACTORY 动态海报、水流循环、ReflexDesign 与 Strikingly 风格测试。'
-            : 'PAOPAO FACTORY posters, water loop, ReflexDesign shorts, and Strikingly studies.',
+            ? 'PAOPAO FACTORY 动态视觉、杭州设计档案馆等系列动态海报，以及水流/包装自由循环实验。'
+            : 'PAOPAO FACTORY animations, Hangzhou Design Archive & vertical motion posters, and experimental loops.',
           assets: [
-            { src: '/assets/repo-proposals/vid_13_file.mp4', type: 'video', label: 'PAOPAO FACTORY' },
-            { src: '/assets/repo-proposals/vid_03_file.mp4', type: 'video', label: 'Motion Poster 01' },
-            { src: '/assets/repo-proposals/vid_11_file.mp4', type: 'video', label: 'ReflexDesign Short' },
-            { src: '/assets/repo-proposals/vid_07_file.mp4', type: 'video', label: 'Strikingly Style Study' },
-            { src: '/assets/repo-proposals/vid_14_file.mp4', type: 'video', label: 'Water Loop' },
-            { src: '/assets/repo-proposals/vid_15_file.mp4', type: 'video', label: 'Kinetic Experiment' },
+            { src: '/assets/repo-proposals/vid_03_file.mp4', type: 'video', label: 'PAOPAO FACTORY · Loading HOT' },
+            { src: '/assets/repo-proposals/vid_11_file.mp4', type: 'video', label: 'PAOPAO FACTORY · Pao.Cake Poster' },
+            { src: '/assets/repo-proposals/vid_14_file.mp4', type: 'video', label: 'Motion Poster · Hangzhou Design Archive' },
+            { src: '/assets/repo-proposals/vid_15_file.mp4', type: 'video', label: 'Motion Poster · Brand Launch' },
+            { src: '/assets/repo-proposals/vid_10_file.mp4', type: 'video', label: 'Motion Poster · Halftone Kinetic' },
+            { src: '/assets/repo-proposals/vid_05_file.mp4', type: 'video', label: 'Coconut Water · Packaging Loop' },
           ],
         },
       ],

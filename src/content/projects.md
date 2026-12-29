@@ -100,8 +100,9 @@ Launch trailer, teasers, and social campaign motion footage for a community-driv
 - title: GlassFX
 - year: 2026
 - category: Optical Refraction
-- tags: AE Plugin(emphasis), C++(subtle)
+- tags: AE Plugin(emphasis), Optical FX(subtle)
 - href: https://github.com/ryanwzy-code/GlassFX
+- docHref: https://app.notion.com/p/43d410167c658193b038cc532353d69f
 
 Optical glass refraction native plugin for After Effects supporting Shape, Text, Mask, and Solid layers.
 
@@ -111,8 +112,9 @@ Optical glass refraction native plugin for After Effects supporting Shape, Text,
 - title: GridWarp
 - year: 2026
 - category: Geometry Deformation
-- tags: AE Plugin(emphasis), C++(subtle)
+- tags: AE Plugin(emphasis), Deformation(subtle)
 - href: https://github.com/ryanwzy-code/GridWarp
+- docHref: https://app.notion.com/p/439410167c6581a4b26bd05f87d134da
 
 Native After Effects effect plugin for grid warping and geometric deformation.
 
@@ -122,10 +124,11 @@ Native After Effects effect plugin for grid warping and geometric deformation.
 - title: Cosmic
 - year: 2026
 - category: Visual Effect
-- tags: AE Plugin(emphasis), C++(subtle)
+- tags: AE Plugin(emphasis), Visual FX(subtle)
 - href: https://github.com/ryanwzy-code/Cosmic
+- docHref: https://app.notion.com/p/439410167c6581158e99c9778dbe6aaa
 
-Native C++ visual effect plugin built with the After Effects SDK.
+Native visual effect plugin built with the After Effects SDK.
 
 ## chamfergrid
 - pillar: code-tools
@@ -133,8 +136,9 @@ Native C++ visual effect plugin built with the After Effects SDK.
 - title: ChamferGrid
 - year: 2026
 - category: Modular Grid System
-- tags: AE Script(emphasis), JavaScript(subtle)
+- tags: AE Script(emphasis), Grid System(subtle)
 - href: https://github.com/ryanwzy-code/ChamferGrid
+- docHref: https://app.notion.com/p/439410167c658144bcd0e6b4405742b7
 
 Modular chamfered grid templates and effectors for After Effects.
 
@@ -144,8 +148,9 @@ Modular chamfered grid templates and effectors for After Effects.
 - title: ChamferRig
 - year: 2026
 - category: Parametric Rigging
-- tags: AE Script(emphasis), JavaScript(subtle)
+- tags: AE Script(emphasis), Rigging(subtle)
 - href: https://github.com/ryanwzy-code/ChamferRig
+- docHref: https://app.notion.com/p/439410167c6581e88594d78f4f6e206c
 
 Parametric chamfered shape rigging script for After Effects.
 
@@ -155,7 +160,7 @@ Parametric chamfered shape rigging script for After Effects.
 - title: Formatto
 - year: 2026
 - category: Media Format Utility
-- tags: macOS App(emphasis), Swift(subtle)
+- tags: macOS App(emphasis), Media Utility(subtle)
 - href: https://github.com/ryanwzy-code/Formatto
 
 Native macOS media format conversion and productivity utility for designers.
@@ -166,7 +171,7 @@ Native macOS media format conversion and productivity utility for designers.
 - title: Super Configurator
 - year: 2026
 - category: Workflow Automation
-- tags: macOS App(emphasis), Python(subtle)
+- tags: macOS App(emphasis), Automation(subtle)
 - href: https://github.com/ryanwzy-code/super-configurator
 
 macOS workflow configuration and automation app.
@@ -291,8 +296,9 @@ Collection of motion posters, creative R&D, and unpublished brand proposals.
 - title: GlassFX
 - year: 2026
 - category: 光学折射插件
-- tags: AE Plugin(emphasis), C++(subtle)
+- tags: AE Plugin(emphasis), Optical FX(subtle)
 - href: https://github.com/ryanwzy-code/GlassFX
+- docHref: https://app.notion.com/p/43d410167c658193b038cc532353d69f
 
 After Effects 光学玻璃折射原生插件，支持形状、文字、遮罩与纯色图层。
 
@@ -302,8 +308,9 @@ After Effects 光学玻璃折射原生插件，支持形状、文字、遮罩与
 - title: GridWarp
 - year: 2026
 - category: 网格变形插件
-- tags: AE Plugin(emphasis), C++(subtle)
+- tags: AE Plugin(emphasis), Deformation(subtle)
 - href: https://github.com/ryanwzy-code/GridWarp
+- docHref: https://app.notion.com/p/439410167c6581a4b26bd05f87d134da
 
 After Effects 网格扭曲与几何变形原生特效插件。
 
@@ -313,10 +320,11 @@ After Effects 网格扭曲与几何变形原生特效插件。
 - title: Cosmic
 - year: 2026
 - category: 视觉特效插件
-- tags: AE Plugin(emphasis), C++(subtle)
+- tags: AE Plugin(emphasis), Visual FX(subtle)
 - href: https://github.com/ryanwzy-code/Cosmic
+- docHref: https://app.notion.com/p/439410167c6581158e99c9778dbe6aaa
 
-基于 After Effects SDK 开发的 C++ 原生视觉特效插件。
+基于 After Effects SDK 开发的原生视觉特效插件。
 
 ## chamfergrid
 - pillar: code-tools
@@ -324,8 +332,9 @@ After Effects 网格扭曲与几何变形原生特效插件。
 - title: ChamferGrid
 - year: 2026
 - category: 模块化网格系统
-- tags: AE Script(emphasis), JavaScript(subtle)
+- tags: AE Script(emphasis), Grid System(subtle)
 - href: https://github.com/ryanwzy-code/ChamferGrid
+- docHref: https://app.notion.com/p/439410167c658144bcd0e6b4405742b7
 
 面向 After Effects 的模块化倒角网格模板与效果器脚本。
 
@@ -335,8 +344,9 @@ After Effects 网格扭曲与几何变形原生特效插件。
 - title: ChamferRig
 - year: 2026
 - category: 参数化绑定脚本
-- tags: AE Script(emphasis), JavaScript(subtle)
+- tags: AE Script(emphasis), Rigging(subtle)
 - href: https://github.com/ryanwzy-code/ChamferRig
+- docHref: https://app.notion.com/p/439410167c6581e88594d78f4f6e206c
 
 After Effects 参数化倒角图形绑定脚本工具。
 
@@ -346,7 +356,7 @@ After Effects 参数化倒角图形绑定脚本工具。
 - title: Formatto
 - year: 2026
 - category: 媒体格式工具
-- tags: macOS App(emphasis), Swift(subtle)
+- tags: macOS App(emphasis), Media Utility(subtle)
 - href: https://github.com/ryanwzy-code/Formatto
 
 面向创作者与设计师的原生 macOS 媒体格式转换与效率工具。
@@ -357,7 +367,7 @@ After Effects 参数化倒角图形绑定脚本工具。
 - title: Super Configurator
 - year: 2026
 - category: 工作流自动化
-- tags: macOS App(emphasis), Python(subtle)
+- tags: macOS App(emphasis), Automation(subtle)
 - href: https://github.com/ryanwzy-code/super-configurator
 
 macOS 工作流配置与自动化管理应用。

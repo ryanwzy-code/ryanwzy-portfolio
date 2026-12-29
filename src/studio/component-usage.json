@@ -16,7 +16,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 78,
+        "line": 82,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -48,7 +48,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 193,
+        "line": 210,
         "count": 2,
         "view": "portfolio",
         "caseId": null
@@ -104,7 +104,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 262,
+        "line": 279,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -128,7 +128,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 104,
+        "line": 108,
         "count": 4,
         "view": "portfolio",
         "caseId": null
@@ -144,7 +144,7 @@
       {
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
-        "line": 339,
+        "line": 345,
         "count": 1,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -160,7 +160,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 190,
+        "line": 207,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -184,7 +184,7 @@
       {
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
-        "line": 302,
+        "line": 308,
         "count": 1,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -240,7 +240,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 63,
+        "line": 67,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -304,7 +304,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 265,
+        "line": 282,
         "count": 2,
         "view": "portfolio",
         "caseId": null

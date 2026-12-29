@@ -32,6 +32,7 @@ const CATALOG_UI_COPY = {
     tags: 'Tags',
     openCase: 'Open Case',
     github: 'GitHub',
+    docs: 'Notion Docs',
   },
   zh: {
     badge: '精选作品与工程项目',
@@ -41,6 +42,7 @@ const CATALOG_UI_COPY = {
     tags: '标签',
     openCase: '查看案例',
     github: 'GitHub',
+    docs: 'Notion 文档',
   },
 } as const;
 
@@ -48,11 +50,13 @@ function CatalogCard({
   item,
   openCaseLabel,
   githubLabel,
+  docsLabel,
   onOpenCase,
 }: {
   item: CatalogItem;
   openCaseLabel: string;
   githubLabel: string;
+  docsLabel: string;
   onOpenCase?: (id: string) => void;
 }) {
   const isInteractiveCase = INTERACTIVE_CASES.has(item.id) && Boolean(onOpenCase);
@@ -106,20 +110,33 @@ function CatalogCard({
               </Tag>
             ))}
           </div>
-          {item.href && (
-            <a
-              href={item.href}
-              target={item.external ? '_blank' : undefined}
-              rel={item.external ? 'noreferrer' : undefined}
-              className="cat-link"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {githubLabel} &rarr;
-            </a>
-          )}
-          {isInteractiveCase && (
-            <span className="cat-link">{openCaseLabel} &rarr;</span>
-          )}
+          <div className="cat-actions">
+            {item.docHref && (
+              <a
+                href={item.docHref}
+                target="_blank"
+                rel="noreferrer"
+                className="cat-link"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {docsLabel} ↗
+              </a>
+            )}
+            {item.href && (
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noreferrer' : undefined}
+                className="cat-link cat-link-secondary"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {githubLabel} &rarr;
+              </a>
+            )}
+            {isInteractiveCase && (
+              <span className="cat-link">{openCaseLabel} &rarr;</span>
+            )}
+          </div>
         </div>
       </div>
     </Card>
@@ -269,6 +286,7 @@ export function PortfolioCatalog() {
                                     item={item}
                                     openCaseLabel={ui.openCase}
                                     githubLabel={ui.github}
+                                    docsLabel={ui.docs}
                                   />
                                 ))}
                               </MediaGrid>
@@ -298,6 +316,7 @@ export function PortfolioCatalog() {
                           item={item}
                           openCaseLabel={ui.openCase}
                           githubLabel={ui.github}
+                          docsLabel={ui.docs}
                           onOpenCase={handleOpenCase}
                         />
                       ))}

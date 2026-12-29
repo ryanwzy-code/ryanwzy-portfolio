@@ -50,8 +50,9 @@
 
 .ds-compare-media {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
   display: block;
   border-radius: var(--frame-radius);
   background: var(--surface-page);
@@ -151,16 +152,22 @@
 .ds-chapter-stage {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: var(--space-inline);
-}
-
-.ds-chapter-video {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  display: block;
   background: var(--surface-page);
   border: var(--frame-border);
   border-radius: var(--frame-radius);
+  overflow: hidden;
+}
+
+.ds-chapter-video {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 74vh;
+  display: block;
   object-fit: contain;
 }
 

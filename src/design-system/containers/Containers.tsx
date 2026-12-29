@@ -250,11 +250,6 @@ export function ProjectTile({
 
   const handleEnter = () => {
     setHovered(true);
-    const v = videoRef.current;
-    if (v && previewVideoSrc) {
-      v.currentTime = 0;
-      v.play().catch(() => {});
-    }
   };
 
   const handleLeave = () => {
@@ -262,8 +257,19 @@ export function ProjectTile({
     const v = videoRef.current;
     if (v) {
       v.pause();
+      v.currentTime = 0;
     }
   };
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !previewVideoSrc) return;
+    if (hovered) {
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  }, [hovered, videoReady, previewVideoSrc]);
 
   return (
     <article
