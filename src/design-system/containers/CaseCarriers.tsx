@@ -82,12 +82,16 @@ export function ShowcaseGallery({
   description,
   columns = 3,
   aspect = '4/3',
+  layout = 'grid',
+  showCaptions = true,
   items,
 }: {
   title: string;
   description?: string;
   columns?: 2 | 3 | 4;
   aspect?: MediaAspect;
+  layout?: 'grid' | 'masonry';
+  showCaptions?: boolean;
   items: CarrierAsset[];
 }) {
   return (
@@ -96,20 +100,56 @@ export function ShowcaseGallery({
         <h3>{title}</h3>
         {description && <p className="ds-muted">{description}</p>}
       </div>
-      <div className="ds-gallery-grid" data-columns={columns}>
-        {items.map((item) => (
-          <figure key={`${item.label}-${item.src ?? 'placeholder'}`} className="ds-gallery-item">
-            <MediaFrame
-              src={item.src}
-              alt={item.label}
-              type={item.type}
-              aspect={aspect}
-              placeholderLabel={item.label}
-            />
-            <figcaption className="ds-gallery-caption">{item.label}</figcaption>
-          </figure>
-        ))}
-      </div>
+      {layout === 'masonry' ? (
+        <div className="ds-gallery-masonry" data-columns={columns}>
+          {items.map((item) => (
+            <figure
+              key={`${item.label}-${item.src ?? 'placeholder'}`}
+              className="ds-gallery-masonry-item"
+              title={item.label}
+            >
+              {item.src ? (
+                item.type === 'video' ? (
+                  <video
+                    src={item.src}
+                    className="ds-gallery-masonry-media"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                  />
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={item.label}
+                    className="ds-gallery-masonry-media"
+                    loading="lazy"
+                  />
+                )
+              ) : (
+                <MediaFrame aspect="4/3" alt={item.label} placeholderLabel={item.label} />
+              )}
+              {showCaptions && <figcaption className="ds-gallery-caption">{item.label}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div className="ds-gallery-grid" data-columns={columns}>
+          {items.map((item) => (
+            <figure key={`${item.label}-${item.src ?? 'placeholder'}`} className="ds-gallery-item">
+              <MediaFrame
+                src={item.src}
+                alt={item.label}
+                type={item.type}
+                aspect={aspect}
+                placeholderLabel={item.label}
+              />
+              {showCaptions && <figcaption className="ds-gallery-caption">{item.label}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

@@ -75,6 +75,8 @@ export function CaseStudyView({ caseId, onClose }: { caseId: string; onClose: ()
             description={data.gallery.description}
             columns={data.gallery.columns}
             aspect={data.gallery.aspect}
+            layout={data.gallery.layout}
+            showCaptions={data.gallery.showCaptions}
             items={data.gallery.items}
           />
         )}

@@ -76,6 +76,8 @@ export interface CaseStudyData {
     description: string;
     columns: 2 | 3 | 4;
     aspect: '16/9' | '4/3' | '1/1' | 'auto';
+    layout?: 'grid' | 'masonry';
+    showCaptions?: boolean;
     items: CaseAsset[];
   };
 }
@@ -209,7 +211,14 @@ function buildComparisons(caseId: string, lang: AppLang): CaseComparison[] | und
 function buildGallery(
   caseId: string,
   lang: AppLang,
-  opts: { descriptionEn: string; descriptionZh: string; columns: 2 | 3 | 4; aspect: '16/9' | '4/3' | '1/1' | 'auto' }
+  opts: {
+    descriptionEn: string;
+    descriptionZh: string;
+    columns: 2 | 3 | 4;
+    aspect: '16/9' | '4/3' | '1/1' | 'auto';
+    layout?: 'grid' | 'masonry';
+    showCaptions?: boolean;
+  }
 ): CaseStudyData['gallery'] | undefined {
   const items = getEnabledCaseItems(caseId).filter((r) => r.role === 'Gallery Item');
   if (items.length === 0) return undefined;
@@ -220,6 +229,8 @@ function buildGallery(
     description: zh ? opts.descriptionZh : opts.descriptionEn,
     columns: opts.columns,
     aspect: opts.aspect,
+    layout: opts.layout,
+    showCaptions: opts.showCaptions,
     items: items.map((i) => ({
       src: i.src,
       type: i.type,
@@ -410,10 +421,12 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
         { eyebrow: zh ? '年份' : 'Year', value: '2021', meta: 'Luggage Brand' },
       ],
       gallery: buildGallery('jollying', lang, {
-        descriptionEn: 'Samples and final e-commerce product feature loops built for Taobao.',
-        descriptionZh: '覆盖结构框架、基础款、情侣套装、锁具细节与电商详情页动效。',
+        descriptionEn: '',
+        descriptionZh: '',
         columns: 3,
         aspect: 'auto',
+        layout: 'masonry',
+        showCaptions: false,
       }),
     },
 
