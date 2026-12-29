@@ -79,12 +79,99 @@
   background: var(--border-subtle);
 }
 
-.ds-nav-external {
-  color: var(--text-muted);
+/* Hover-to-Reveal Social Media Icon Dock */
+.ds-social-dock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: var(--pill-radius);
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    border-color var(--motion-hover-duration) var(--motion-tactile-curve);
 }
 
-.ds-nav-external:hover {
+.ds-social-dock:hover,
+.ds-social-dock:focus-within {
+  background: var(--surface-subtle);
+  border-color: var(--border-subtle);
+}
+
+.ds-social-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--pill-radius);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.ds-social-dock:hover .ds-social-trigger,
+.ds-social-dock:focus-within .ds-social-trigger {
+  color: var(--action-accent-text);
+}
+
+.ds-social-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    max-width var(--motion-enter-duration) var(--motion-enter-curve),
+    opacity var(--motion-hover-duration) var(--motion-tactile-curve),
+    padding-right var(--motion-enter-duration) var(--motion-enter-curve);
+}
+
+.ds-social-dock:hover .ds-social-icons,
+.ds-social-dock:focus-within .ds-social-icons {
+  max-width: 152px;
+  opacity: 1;
+  padding-right: 4px;
+  pointer-events: auto;
+}
+
+.ds-social-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: var(--pill-radius);
+  background: transparent;
+  color: var(--text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.ds-social-icon-btn:hover {
+  background: var(--surface-raised);
+  color: var(--action-accent-text);
+}
+
+.ds-social-toast {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  padding: 4px 10px;
+  border-radius: var(--pill-radius);
+  background: var(--surface-raised);
+  border: var(--card-edge);
   color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  white-space: nowrap;
+  z-index: 40;
 }
 
 .ds-hero {

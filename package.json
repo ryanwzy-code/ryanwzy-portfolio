@@ -8,10 +8,13 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "sync:themes": "node scripts/sync-themes.mjs",
+    "sync:notion": "node scripts/sync-notion-cms.mjs",
+    "scan:usage": "node scripts/scan-component-usage.mjs",
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:themes": "node scripts/check-themes.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check:ds": "npm run check:tokens && npm run check:themes && npm run check:contrast"
+    "check:ds": "npm run check:tokens && npm run check:themes && npm run check:contrast",
+    "check:all": "npm run sync:themes && npm run sync:notion && npm run scan:usage && npm run check:ds && npm run build"
   },
   "dependencies": {
     "motion": "^12.23.0",

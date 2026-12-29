@@ -22,6 +22,7 @@ export interface CatalogItem {
   tags: CatalogTag[];
   filterTags?: MotionFilterTag[];
   href?: string;
+  docHref?: string;
   anchor?: string;
   external?: boolean;
 }
@@ -45,10 +46,13 @@ const ALLOWED_TAGS = new Set<string>([
   'AE Plugin',
   'AE Script',
   'macOS App',
-  'C++',
-  'JavaScript',
-  'Swift',
-  'Python',
+  'Optical FX',
+  'Deformation',
+  'Visual FX',
+  'Grid System',
+  'Rigging',
+  'Media Utility',
+  'Automation',
 ]);
 
 export const PORTFOLIO_PILLARS_BY_LANG: Record<
@@ -99,7 +103,7 @@ export const CODE_SUBGROUPS_BY_LANG: Record<
     {
       id: 'ae-tools',
       title: 'AE Tools',
-      subtitle: 'Native C++ AE Plugins and JavaScript AE Scripts',
+      subtitle: 'Effect plugins, procedural templates, and rigging scripts for After Effects',
     },
     {
       id: 'standalone-apps',
@@ -111,7 +115,7 @@ export const CODE_SUBGROUPS_BY_LANG: Record<
     {
       id: 'ae-tools',
       title: 'AE 工具集',
-      subtitle: 'C++ 原生插件与 JavaScript 脚本模板系统',
+      subtitle: 'After Effects 特效插件、模块化网格与参数化绑定脚本',
     },
     {
       id: 'standalone-apps',
@@ -171,6 +175,7 @@ function parseSingleCatalog(md: string): CatalogItem[] {
       : undefined;
 
     const href = meta.href || undefined;
+    const docHref = meta.docHref || undefined;
     items.push({
       id,
       pillar: (meta.pillar as PillarId) || 'motion',
@@ -182,6 +187,7 @@ function parseSingleCatalog(md: string): CatalogItem[] {
       tags,
       filterTags,
       href,
+      docHref,
       anchor: meta.anchor || undefined,
       external: href ? href.startsWith('http') : undefined,
     });

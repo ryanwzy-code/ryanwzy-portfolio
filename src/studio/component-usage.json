@@ -1,0 +1,629 @@
+[
+  {
+    "name": "Card",
+    "group": "Primitives",
+    "studioSection": "studio-sec-primitives",
+    "sourceFile": "src/design-system/primitives/Primitives.tsx",
+    "props": [
+      "children",
+      "className"
+    ],
+    "totalCount": 2,
+    "locations": [
+      {
+        "label": "Firefly Case",
+        "file": "src/features/FireflyCaseStudy.tsx",
+        "line": 276,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "firefly"
+      },
+      {
+        "label": "Work Index",
+        "file": "src/features/PortfolioCatalog.tsx",
+        "line": 82,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": null
+      }
+    ]
+  },
+  {
+    "name": "Button",
+    "group": "Primitives",
+    "studioSection": "studio-sec-primitives",
+    "sourceFile": "src/design-system/primitives/Primitives.tsx",
+    "props": [
+      "variant",
+      "active",
+      "className",
+      "children"
+    ],
+    "totalCount": 28,
+    "locations": [
+      {
+        "label": "Appearance Bar",
+        "file": "src/features/AppearanceBar.tsx",
+        "line": 31,
+        "count": 3,
+        "view": "portfolio",
+        "caseId": null
+      },
+      {
+        "label": "Firefly Case",
+        "file": "src/features/FireflyCaseStudy.tsx",
+        "line": 256,
+        "count": 15,
+        "view": "portfolio",
+        "caseId": "firefly"
+      },
+      {
+        "label": "Work Index",
+        "file": "src/features/PortfolioCatalog.tsx",
+        "line": 235,
+        "count": 2,
+        "view": "portfolio",
+        "caseId": null
+      },
+      {
+        "label": "CV / Resume",
+        "file": "src/features/ResumePage.tsx",
+        "line": 89,
+        "count": 3,
+        "view": "resume",
+        "caseId": null
+      },
+      {
+        "label": "Composed in CaseCarriers.tsx",
+        "file": "src/design-system/containers/CaseCarriers.tsx",
+        "line": 176,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      },
+      {
+        "label": "Composed in Containers.tsx",
+        "file": "src/design-system/containers/Containers.tsx",
+        "line": 194,
+        "count": 4,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      }
+    ]
+  },
+  {
+    "name": "Badge",
+    "group": "Primitives",
+    "studioSection": "studio-sec-primitives",
+    "sourceFile": "src/design-system/primitives/Primitives.tsx",
+    "props": [
+      "children",
+      "emphasis"
+    ],
+    "totalCount": 5,
+    "locations": [
+      {
+        "label": "App Shell / Hero",
+        "file": "src/App.tsx",
+        "line": 209,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": null
+      },
+      {
+        "label": "Firefly Case",
+        "file": "src/features/FireflyCaseStudy.tsx",
+        "line": 508,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "firefly"
+      },
+      {
+        "label": "Work Index",
+        "file": "src/features/PortfolioCatalog.tsx",
+        "line": 304,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": null
+      },
+      {
+        "label": "Composed in Containers.tsx",
+        "file": "src/design-system/containers/Containers.tsx",
+        "line": 21,
+        "count": 2,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      }
+    ]
+  },
+  {
+    "name": "Tag",
+    "group": "Primitives",
+    "studioSection": "studio-sec-primitives",
+    "sourceFile": "src/design-system/primitives/Primitives.tsx",
+    "props": [
+      "children",
+      "tone",
+      "active",
+      "count",
+      "onClick",
+      "className"
+    ],
+    "totalCount": 7,
+    "locations": [
+      {
+        "label": "Work Index",
+        "file": "src/features/PortfolioCatalog.tsx",
+        "line": 108,
+        "count": 4,
+        "view": "portfolio",
+        "caseId": null
+      },
+      {
+        "label": "Composed in CaseCarriers.tsx",
+        "file": "src/design-system/containers/CaseCarriers.tsx",
+        "line": 192,
+        "count": 2,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      },
+      {
+        "label": "Composed in Containers.tsx",
+        "file": "src/design-system/containers/Containers.tsx",
+        "line": 345,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      }
+    ]
+  },
+  {
+    "name": "SectionHeader",
+    "group": "Containers",
+    "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "badge",
+      "title",
+      "description",
+      "action"
+    ],
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "Work Index",
+        "file": "src/features/PortfolioCatalog.tsx",
+        "line": 232,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": null
+      }
+    ]
+  },
+  {
+    "name": "MediaFrame",
+    "group": "Containers",
+    "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "src",
+      "type",
+      "alt",
+      "aspect",
+      "fit",
+      "hoverPlay",
+      "poster",
+      "placeholderLabel",
+      "className"
+    ],
+    "totalCount": 6,
+    "locations": [
+      {
+        "label": "Composed in CaseCarriers.tsx",
+        "file": "src/design-system/containers/CaseCarriers.tsx",
+        "line": 41,
+        "count": 4,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      },
+      {
+        "label": "Composed in Containers.tsx",
+        "file": "src/design-system/containers/Containers.tsx",
+        "line": 308,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      },
+      {
+        "label": "Composed in Widgets.tsx",
+        "file": "src/design-system/containers/Widgets.tsx",
+        "line": 155,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      }
+    ]
+  },
+  {
+    "name": "ReelStage",
+    "group": "Containers",
+    "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "src",
+      "poster",
+      "title",
+      "durationLabel"
+    ],
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "GTN9 Case (Launch Film)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 51,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "gtn9"
+      },
+      {
+        "label": "MASOOMAKE Case (Film)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 51,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "masoomake"
+      },
+      {
+        "label": "Ant Fortune Case",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 51,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "ant-fortune"
+      }
+    ]
+  },
+  {
+    "name": "ProjectTile",
+    "group": "Containers",
+    "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "title",
+      "year",
+      "category",
+      "summary",
+      "tags",
+      "mediaSrc",
+      "previewVideoSrc",
+      "mediaType",
+      "actionLabel",
+      "href",
+      "external",
+      "onOpen"
+    ],
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "Work Index",
+        "file": "src/features/PortfolioCatalog.tsx",
+        "line": 67,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": null
+      }
+    ]
+  },
+  {
+    "name": "DeviceStage",
+    "group": "Containers",
+    "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "width",
+      "height",
+      "radius",
+      "borderStyle",
+      "borderWidth",
+      "showStatusBar",
+      "showHomeBar",
+      "label",
+      "children"
+    ],
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "Firefly Case",
+        "file": "src/features/FireflyCaseStudy.tsx",
+        "line": 187,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "firefly"
+      }
+    ]
+  },
+  {
+    "name": "CaseShell",
+    "group": "Containers",
+    "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "id",
+      "theme",
+      "title",
+      "summary",
+      "badges",
+      "logoSrc",
+      "onClose",
+      "children"
+    ],
+    "totalCount": 2,
+    "locations": [
+      {
+        "label": "TikTok Case",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 28,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      },
+      {
+        "label": "BeStar Case",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 28,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "bestar"
+      },
+      {
+        "label": "Firefly Case",
+        "file": "src/features/FireflyCaseStudy.tsx",
+        "line": 175,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "firefly"
+      }
+    ]
+  },
+  {
+    "name": "MediaGrid",
+    "group": "Containers",
+    "studioSection": "studio-sec-containers",
+    "sourceFile": "src/design-system/containers/Containers.tsx",
+    "props": [
+      "columns",
+      "children"
+    ],
+    "totalCount": 2,
+    "locations": [
+      {
+        "label": "Work Index",
+        "file": "src/features/PortfolioCatalog.tsx",
+        "line": 307,
+        "count": 2,
+        "view": "portfolio",
+        "caseId": null
+      }
+    ]
+  },
+  {
+    "name": "WidgetGrid",
+    "group": "Bento Widgets",
+    "studioSection": "studio-sec-widgets",
+    "sourceFile": "src/design-system/containers/Widgets.tsx",
+    "props": [
+      "children",
+      "className"
+    ],
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "TikTok Case (Header Grid)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 37,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      },
+      {
+        "label": "GTN9 Case (Header Grid)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 37,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "gtn9"
+      }
+    ]
+  },
+  {
+    "name": "WidgetShell",
+    "group": "Bento Widgets",
+    "studioSection": "studio-sec-widgets",
+    "sourceFile": "src/design-system/containers/Widgets.tsx",
+    "props": [
+      "colSpan",
+      "rowSpan",
+      "surface",
+      "eyebrow",
+      "title",
+      "action",
+      "footer",
+      "children",
+      "className"
+    ],
+    "totalCount": 2,
+    "locations": [
+      {
+        "label": "Composed in Widgets.tsx",
+        "file": "src/design-system/containers/Widgets.tsx",
+        "line": 99,
+        "count": 2,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      }
+    ]
+  },
+  {
+    "name": "StatWidget",
+    "group": "Bento Widgets",
+    "studioSection": "studio-sec-widgets",
+    "sourceFile": "src/design-system/containers/Widgets.tsx",
+    "props": [
+      "eyebrow",
+      "value",
+      "meta",
+      "colSpan",
+      "surface"
+    ],
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "TikTok Case (Metrics)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 39,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      },
+      {
+        "label": "BeStar Case (Metrics)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 39,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "bestar"
+      }
+    ]
+  },
+  {
+    "name": "MediaWidget",
+    "group": "Bento Widgets",
+    "studioSection": "studio-sec-widgets",
+    "sourceFile": "src/design-system/containers/Widgets.tsx",
+    "props": [
+      "eyebrow",
+      "title",
+      "caption",
+      "mediaSrc",
+      "aspect",
+      "placeholderLabel",
+      "actionLabel",
+      "href",
+      "colSpan",
+      "rowSpan",
+      "surface"
+    ],
+    "totalCount": 0,
+    "locations": []
+  },
+  {
+    "name": "ComparisonSplit",
+    "group": "Case Carriers",
+    "studioSection": "studio-sec-carriers",
+    "sourceFile": "src/design-system/containers/CaseCarriers.tsx",
+    "props": [
+      "title",
+      "leftLabel",
+      "rightLabel",
+      "left",
+      "right"
+    ],
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "BeStar Case (A/B)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 62,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "bestar"
+      },
+      {
+        "label": "Flipos Case (Loops)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 62,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "flipos"
+      }
+    ]
+  },
+  {
+    "name": "ShowcaseGallery",
+    "group": "Case Carriers",
+    "studioSection": "studio-sec-carriers",
+    "sourceFile": "src/design-system/containers/CaseCarriers.tsx",
+    "props": [
+      "title",
+      "description",
+      "columns",
+      "aspect",
+      "layout",
+      "showCaptions",
+      "items"
+    ],
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "Jollying Case (12 GIFs)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 73,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "jollying"
+      },
+      {
+        "label": "Playground 3D (14 Stills)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 73,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "playground-3d"
+      },
+      {
+        "label": "CA22 Case (Cel Loops)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 73,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "ca22"
+      }
+    ]
+  },
+  {
+    "name": "ChapterReel",
+    "group": "Case Carriers",
+    "studioSection": "studio-sec-carriers",
+    "sourceFile": "src/design-system/containers/CaseCarriers.tsx",
+    "props": [
+      "chapters"
+    ],
+    "totalCount": 1,
+    "locations": [
+      {
+        "label": "TikTok Case (4 Pillars)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 58,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "tiktok"
+      },
+      {
+        "label": "Creative Repo (16 Clips)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 58,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "repo-proposals"
+      },
+      {
+        "label": "CA22 Case (Trailers)",
+        "file": "src/features/CaseStudyView.tsx",
+        "line": 58,
+        "count": 1,
+        "view": "portfolio",
+        "caseId": "ca22"
+      }
+    ]
+  }
+]

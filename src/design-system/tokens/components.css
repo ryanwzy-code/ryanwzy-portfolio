@@ -31,12 +31,12 @@
   --card-padding: 24px;
 
   /* Controls & Hit-Area Rule */
-  --control-radius: var(--raw-radius-sm);
+  --control-radius: 6px;
   --control-hit-min: 44px;
   --focus-ring: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring-color);
 
   /* Badge Component Tokens */
-  --badge-radius: var(--raw-radius-sm);
+  --badge-radius: 6px;
 
   /* Tag Component Tokens (Neutral Hierarchy Only; Active uses --action-primary) */
   --tag-bg: var(--surface-subtle);

@@ -37,6 +37,7 @@ This repository enforces a strict 3-layer Design System inspired by ATOM63's fou
 - Register every new Primitive or Container's **UI variants only** (never duplicated business content) in `src/studio/StudioWorkbench.tsx` so it can be inspected across all themes and light/dark modes.
 - Before finishing any UI edit, run:
   ```bash
-  npm run sync:themes && npm run check:ds && npm run build
+  npm run check:all
   ```
-  All checks must exit `0` with zero token, layer-boundary, theme-sync, or WCAG 2.1 AA contrast violations.
+  (Runs `sync:themes` + `sync:notion` + `scan:usage` + `check:ds` + `build`.) All checks must exit `0` with zero token, layer-boundary, theme-sync, or WCAG 2.1 AA contrast violations.
+- Before authoring new UI, inspect `src/studio/component-usage.json` to reuse existing Primitives, Containers, Widgets, and Case Carriers along with their extracted `props` contracts.

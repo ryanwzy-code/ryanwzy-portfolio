@@ -11,10 +11,14 @@ import {
   type MotionFilterTag,
   type PillarId,
 } from '../content/catalog';
+import { CASE_PREVIEWS, CASE_STUDY_IDS } from '../content/cases';
 import { Badge, Button, Card, Tag } from '../design-system/primitives/Primitives';
-import { MediaGrid, SectionHeader } from '../design-system/containers/Containers';
+import { MediaGrid, ProjectTile, SectionHeader } from '../design-system/containers/Containers';
 import { FireflyCaseStudy } from './FireflyCaseStudy';
+import { CaseStudyView } from './CaseStudyView';
 import './PortfolioCatalog.css';
+
+const INTERACTIVE_CASES = new Set<string>(CASE_STUDY_IDS);
 
 type FilterId = 'all' | PillarId;
 
@@ -28,6 +32,7 @@ const CATALOG_UI_COPY = {
     tags: 'Tags',
     openCase: 'Open Case',
     github: 'GitHub',
+    docs: 'Documentation',
   },
   zh: {
     badge: '精选作品与工程项目',
@@ -37,6 +42,7 @@ const CATALOG_UI_COPY = {
     tags: '标签',
     openCase: '查看案例',
     github: 'GitHub',
+    docs: 'Documentation',
   },
 } as const;
 
@@ -44,14 +50,33 @@ function CatalogCard({
   item,
   openCaseLabel,
   githubLabel,
+  docsLabel,
   onOpenCase,
 }: {
   item: CatalogItem;
   openCaseLabel: string;
   githubLabel: string;
+  docsLabel: string;
   onOpenCase?: (id: string) => void;
 }) {
-  const isInteractiveCase = item.id === 'firefly' && Boolean(onOpenCase);
+  const isInteractiveCase = INTERACTIVE_CASES.has(item.id) && Boolean(onOpenCase);
+  const preview = CASE_PREVIEWS[item.id];
+
+  if (preview && isInteractiveCase) {
+    return (
+      <ProjectTile
+        title={item.title}
+        year={item.year}
+        category={item.category}
+        summary={item.summary}
+        tags={item.tags}
+        mediaSrc={preview.poster}
+        previewVideoSrc={preview.video}
+        actionLabel={openCaseLabel}
+        onOpen={() => onOpenCase?.(item.id)}
+      />
+    );
+  }
 
   return (
     <Card
@@ -85,20 +110,58 @@ function CatalogCard({
               </Tag>
             ))}
           </div>
-          {item.href && (
-            <a
-              href={item.href}
-              target={item.external ? '_blank' : undefined}
-              rel={item.external ? 'noreferrer' : undefined}
-              className="cat-link"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {githubLabel} &rarr;
-            </a>
-          )}
-          {isInteractiveCase && (
-            <span className="cat-link">{openCaseLabel} &rarr;</span>
-          )}
+          <div className="cat-actions">
+            {item.docHref && (
+              <a
+                href={item.docHref}
+                target="_blank"
+                rel="noreferrer"
+                className="cat-icon-link"
+                aria-label={docsLabel}
+                title={docsLabel}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+              </a>
+            )}
+            {item.href && (
+              <a
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noreferrer' : undefined}
+                className="cat-icon-link"
+                aria-label={githubLabel}
+                title={githubLabel}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+              </a>
+            )}
+            {isInteractiveCase && (
+              <span className="cat-link">{openCaseLabel} &rarr;</span>
+            )}
+          </div>
         </div>
       </div>
     </Card>
@@ -106,10 +169,9 @@ function CatalogCard({
 }
 
 export function PortfolioCatalog() {
-  const { speed, lang } = useDesignSystem();
+  const { speed, lang, activeCaseId, setActiveCaseId } = useDesignSystem();
   const [activePillar, setActivePillar] = useState<FilterId>('all');
   const [activeTag, setActiveTag] = useState<MotionFilterTag | null>(null);
-  const [openCaseId, setOpenCaseId] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
 
   const ui = CATALOG_UI_COPY[lang];
@@ -123,14 +185,14 @@ export function PortfolioCatalog() {
   const showTagFilter = activePillar === 'all' || activePillar === 'motion';
 
   const handleOpenCase = (id: string) => {
-    setOpenCaseId(id);
+    setActiveCaseId(id);
     window.requestAnimationFrame(() => {
       sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
 
   const handleCloseCase = () => {
-    setOpenCaseId(null);
+    setActiveCaseId(null);
     window.requestAnimationFrame(() => {
       sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -139,7 +201,7 @@ export function PortfolioCatalog() {
   return (
     <section id="work" ref={sectionRef} className="ds-section">
       <AnimatePresence mode="wait">
-        {openCaseId === 'firefly' ? (
+        {activeCaseId === 'firefly' ? (
           <motion.div
             key="firefly-case-detail"
             initial={{ opacity: 0, y: 12 }}
@@ -148,6 +210,16 @@ export function PortfolioCatalog() {
             transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
           >
             <FireflyCaseStudy onClose={handleCloseCase} />
+          </motion.div>
+        ) : activeCaseId ? (
+          <motion.div
+            key={`case-detail-${activeCaseId}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
+          >
+            <CaseStudyView caseId={activeCaseId} onClose={handleCloseCase} />
           </motion.div>
         ) : (
           <motion.div
@@ -239,6 +311,7 @@ export function PortfolioCatalog() {
                                     item={item}
                                     openCaseLabel={ui.openCase}
                                     githubLabel={ui.github}
+                                    docsLabel={ui.docs}
                                   />
                                 ))}
                               </MediaGrid>
@@ -268,6 +341,7 @@ export function PortfolioCatalog() {
                           item={item}
                           openCaseLabel={ui.openCase}
                           githubLabel={ui.github}
+                          docsLabel={ui.docs}
                           onOpenCase={handleOpenCase}
                         />
                       ))}

@@ -54,6 +54,13 @@
   aspect-ratio: 750 / 1624;
 }
 
+.ds-media-frame[data-aspect='auto'] .ds-media-el {
+  width: 100%;
+  height: auto;
+  max-height: 76vh;
+  object-fit: contain;
+}
+
 .ds-media-el {
   width: 100%;
   height: 100%;
@@ -87,8 +94,18 @@
 
 .ds-reel-viewport {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--surface-page);
+}
+
+.ds-reel-viewport .ds-media-el {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 76vh;
+  object-fit: contain;
 }
 
 .ds-reel-bar {
@@ -139,6 +156,49 @@
   border-radius: 0;
 }
 
+.ds-tile-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--frame-bg);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ds-tile-cover-zoom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: scale(1);
+  transition: transform var(--motion-enter-duration) var(--motion-enter-curve);
+  will-change: transform;
+}
+
+.ds-project-tile:hover .ds-tile-cover-zoom,
+.ds-project-tile[data-hovered='true'] .ds-tile-cover-zoom {
+  transform: scale(1.045);
+}
+
+.ds-tile-cover-poster,
+.ds-tile-preview-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.ds-tile-preview-video {
+  opacity: 0;
+  transition: opacity var(--motion-exit-duration) var(--motion-tactile-curve);
+  pointer-events: none;
+}
+
+.ds-tile-preview-video[data-visible='true'] {
+  opacity: 1;
+}
+
 .ds-tile-body {
   padding: var(--tile-body-padding);
   display: flex;
@@ -156,9 +216,7 @@
 
 .ds-tile-footer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: var(--space-tight);
   margin-top: var(--space-tight);
 }
@@ -166,10 +224,16 @@
 .ds-tile-tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
 
 .ds-tile-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: var(--space-tight);
+  border-top: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: var(--type-mono-size);
   color: var(--action-accent-text);

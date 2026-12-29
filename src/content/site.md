@@ -5,6 +5,8 @@
 - location: Shanghai, China
 - email: ryanwzymotion@gmail.com
 - instagram: https://www.instagram.com/thisiswzy/
+- linkedin: https://www.linkedin.com/in/ryanwzy/
+- wechat: thisiswzy
 
 ## Headline
 I’m a 2D motion designer with a software engineering background, specializing in branding motion, UX motion, and interactive design systems.
@@ -19,6 +21,8 @@ Obsessed with the Bezier curves behind keyframes — and building them directly 
 - location: 中国 · 上海
 - email: ryanwzymotion@gmail.com
 - instagram: https://www.instagram.com/thisiswzy/
+- linkedin: https://www.linkedin.com/in/ryanwzy/
+- wechat: thisiswzy
 
 ## Headline
 我是一名拥有软件工程背景的动态设计师，专注于品牌动态、产品交互动效与设计系统构建。

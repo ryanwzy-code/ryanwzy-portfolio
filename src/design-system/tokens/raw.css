@@ -23,8 +23,8 @@
   --raw-rose-400: #ff5c7c;
 
   /* Typography Families & Scale */
-  --raw-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
-  --raw-font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+  --raw-font-sans: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', sans-serif;
+  --raw-font-mono: 'IBM Plex Mono', 'SF Mono', ui-monospace, Menlo, monospace;
 
   --raw-text-xs: 0.75rem;      /* 12px */
   --raw-text-sm: 0.875rem;     /* 14px */
