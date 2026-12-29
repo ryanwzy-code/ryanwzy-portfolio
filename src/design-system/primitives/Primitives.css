@@ -1,0 +1,137 @@
+/* ============================================================================
+ * LAYER 3 CORE PRIMITIVES (Card, Button, Badge, Tag)
+ * Consumes strictly Layer 2/3 semantic tokens — zero --raw-* or magic mixes.
+ * ============================================================================ */
+
+.ds-card {
+  background: var(--card-bg);
+  border: var(--card-edge);
+  border-radius: var(--card-radius);
+  padding: var(--card-padding);
+  transition: border-color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.ds-card:hover {
+  border: var(--card-edge-hover);
+}
+
+.ds-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: var(--space-2xs) var(--space-tight);
+  border-radius: var(--badge-radius);
+}
+
+.ds-badge[data-emphasis='accent'] {
+  color: var(--action-accent-text);
+  border-color: var(--border-accent-subtle);
+}
+
+.ds-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-tight);
+  padding: var(--space-tight) var(--space-inline);
+  border-radius: var(--control-radius);
+  border: var(--card-edge);
+  font-family: var(--font-sans);
+  font-size: var(--type-mono-size);
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    border-color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+/* Hit-Area Rule: expands touch area without bloating visual height */
+.ds-button::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.ds-button[data-variant='primary'] {
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  border-color: transparent;
+}
+
+.ds-button[data-variant='primary']:hover {
+  background: var(--action-primary-hover);
+}
+
+.ds-button[data-variant='ghost'] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.ds-button[data-variant='ghost']:hover {
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--tag-padding-y) var(--tag-padding-x);
+  border-radius: var(--tag-radius);
+  font-family: var(--font-mono);
+  font-size: var(--tag-font-size);
+  line-height: 1.4;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  border: 1px solid var(--tag-border);
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    border-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.ds-tag[data-tone='emphasis'] {
+  background: var(--tag-bg-emphasis);
+  color: var(--tag-text-emphasis);
+  border-color: var(--tag-border-emphasis);
+}
+
+.ds-tag[data-tone='subtle'] {
+  background: transparent;
+  color: var(--tag-text-subtle);
+  border-color: var(--tag-border);
+}
+
+.ds-tag[data-interactive='true'] {
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.ds-tag[data-interactive='true']:hover {
+  background: var(--tag-bg-hover);
+  color: var(--text-primary);
+}
+
+.ds-tag[data-active='true'] {
+  background: var(--tag-bg-active);
+  color: var(--tag-text-active);
+  border-color: var(--tag-border-active);
+}
+
+.ds-tag[data-active='true']:hover {
+  background: var(--action-primary-hover);
+  color: var(--tag-text-active);
+}
+
+.ds-tag-count {
+  opacity: var(--opacity-muted);
+  font-size: 0.7rem;
+}

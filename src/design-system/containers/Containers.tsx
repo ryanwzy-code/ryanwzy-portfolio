@@ -1,0 +1,434 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useDesignSystem } from '../motion/MotionContext';
+import type { ThemeId } from '../themes/registry';
+import { Badge, Button, Tag, type TagTone } from '../primitives/Primitives';
+import './Containers.css';
+
+/* ============================================================================
+ * 1. SectionHeader — Unified rhythm for every page section
+ * ============================================================================ */
+interface SectionHeaderProps {
+  badge?: string;
+  title: string;
+  description?: string;
+  action?: React.ReactNode;
+}
+
+export function SectionHeader({ badge, title, description, action }: SectionHeaderProps) {
+  return (
+    <div data-slot="section-header" className="ds-section-head-row">
+      <div className="ds-section-head-copy">
+        {badge && <Badge>{badge}</Badge>}
+        <h2>{title}</h2>
+        {description && <p className="ds-muted">{description}</p>}
+      </div>
+      {action && <div className="ds-section-head-action">{action}</div>}
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 2. MediaFrame — Unified Image / GIF / MP4 Carrier (synced with global speed)
+ * ============================================================================ */
+export type MediaAspect = '16/9' | '4/3' | '1/1' | '9/19.5' | 'auto';
+
+interface MediaFrameProps {
+  src?: string;
+  type?: 'image' | 'gif' | 'video';
+  alt: string;
+  aspect?: MediaAspect;
+  fit?: 'cover' | 'contain';
+  hoverPlay?: boolean;
+  poster?: string;
+  placeholderLabel?: string;
+  className?: string;
+}
+
+export function MediaFrame({
+  src,
+  type = 'image',
+  alt,
+  aspect = '16/9',
+  fit = 'cover',
+  hoverPlay = false,
+  poster,
+  placeholderLabel,
+  className = '',
+}: MediaFrameProps) {
+  const { speed } = useDesignSystem();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = speed;
+    }
+  }, [speed, src]);
+
+  const handleMouseEnter = () => {
+    if (hoverPlay && videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (hoverPlay && videoRef.current) {
+      videoRef.current.pause();
+    }
+  };
+
+  return (
+    <div
+      data-slot="media-frame"
+      data-aspect={aspect}
+      className={`ds-media-frame ${className}`}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      {!src ? (
+        <div className="ds-media-placeholder">
+          <span>{placeholderLabel ?? alt}</span>
+        </div>
+      ) : type === 'video' ? (
+        <video
+          ref={videoRef}
+          src={src}
+          poster={poster}
+          className="ds-media-el"
+          style={{ objectFit: fit }}
+          autoPlay={!hoverPlay}
+          loop
+          muted
+          playsInline
+        />
+      ) : (
+        <img src={src} alt={alt} className="ds-media-el" style={{ objectFit: fit }} />
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 3. ReelStage — Screening-room Showreel container with playback & speed sync
+ * ============================================================================ */
+interface ReelStageProps {
+  src?: string;
+  poster?: string;
+  title?: string;
+  durationLabel?: string;
+}
+
+export function ReelStage({
+  src,
+  poster,
+  title = 'Showreel',
+  durationLabel = '16:9 · 60fps',
+}: ReelStageProps) {
+  const { speed } = useDesignSystem();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [playing, setPlaying] = useState(Boolean(src));
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = speed;
+    }
+  }, [speed, src]);
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().catch(() => {});
+      setPlaying(true);
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+  };
+
+  const replay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+    setPlaying(true);
+  };
+
+  return (
+    <div data-slot="reel-stage" className="ds-reel-stage">
+      <div className="ds-reel-viewport">
+        {src ? (
+          <video
+            ref={videoRef}
+            src={src}
+            poster={poster}
+            className="ds-media-el"
+            autoPlay
+            loop
+            muted={muted}
+            playsInline
+          />
+        ) : (
+          <div className="ds-media-placeholder">
+            <strong>{title}</strong>
+            <span className="ds-muted">Ready for Showreel MP4 · {durationLabel}</span>
+          </div>
+        )}
+      </div>
+
+      <div className="ds-reel-bar">
+        <div className="ds-reel-meta">
+          <strong>{title}</strong>
+          <span className="ds-muted">
+            {durationLabel} · Speed {speed}x
+          </span>
+        </div>
+        <div className="ds-reel-actions">
+          <Button variant="subtle" onClick={togglePlay} disabled={!src}>
+            {playing ? 'Pause' : 'Play'}
+          </Button>
+          <Button variant="ghost" onClick={replay} disabled={!src}>
+            Replay
+          </Button>
+          <Button variant="ghost" onClick={toggleMute} disabled={!src}>
+            {muted ? 'Unmute' : 'Mute'}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 4. ProjectTile — Visual Cover + Metadata + Layer 3 Tags Index Card
+ * ============================================================================ */
+export interface ProjectTileTag {
+  label: string;
+  tone?: TagTone;
+}
+
+interface ProjectTileProps {
+  title: string;
+  year: string;
+  category: string;
+  summary: string;
+  tags: ProjectTileTag[];
+  mediaSrc?: string;
+  mediaType?: 'image' | 'gif' | 'video';
+  actionLabel?: string;
+  href?: string;
+  external?: boolean;
+  onOpen?: () => void;
+}
+
+export function ProjectTile({
+  title,
+  year,
+  category,
+  summary,
+  tags,
+  mediaSrc,
+  mediaType = 'image',
+  actionLabel,
+  href,
+  external,
+  onOpen,
+}: ProjectTileProps) {
+  const interactive = Boolean(onOpen);
+
+  return (
+    <article
+      data-slot="project-tile"
+      className={`ds-project-tile ${interactive ? 'is-clickable' : ''}`}
+      onClick={onOpen}
+      role={interactive ? 'button' : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      onKeyDown={
+        interactive
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onOpen?.();
+              }
+            }
+          : undefined
+      }
+    >
+      {mediaSrc && (
+        <MediaFrame
+          src={mediaSrc}
+          type={mediaType}
+          alt={title}
+          aspect="16/9"
+          hoverPlay={mediaType === 'video'}
+          className="ds-tile-media"
+        />
+      )}
+
+      <div className="ds-tile-body">
+        <div className="ds-project-meta">
+          <span>{category}</span>
+          <span>{year}</span>
+        </div>
+        <h4 className="ds-project-title">{title}</h4>
+        <p className="ds-muted ds-tile-summary">{summary}</p>
+        <div className="ds-tile-footer">
+          <div className="ds-tile-tags">
+            {tags.map((t) => (
+              <Tag key={t.label} tone={t.tone}>
+                {t.label}
+              </Tag>
+            ))}
+          </div>
+          {href && (
+            <a
+              href={href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noreferrer' : undefined}
+              className="ds-tile-link"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {actionLabel ?? 'Open'} &rarr;
+            </a>
+          )}
+          {interactive && !href && (
+            <span className="ds-tile-link">{actionLabel ?? 'Open Case'} &rarr;</span>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/* ============================================================================
+ * 5. DeviceStage — Unified-Width, Per-Scene Height & Chrome Mobile Container
+ * ============================================================================ */
+interface DeviceStageProps {
+  width: number;
+  height: number;
+  radius?: number;
+  borderStyle?: 'none' | 'subtle' | 'strong' | 'accent';
+  borderWidth?: number;
+  showStatusBar?: boolean;
+  showHomeBar?: boolean;
+  label?: string;
+  children: React.ReactNode;
+}
+
+export function DeviceStage({
+  width,
+  height,
+  radius = 38,
+  borderStyle = 'subtle',
+  borderWidth = 1,
+  showStatusBar = false,
+  showHomeBar = false,
+  label,
+  children,
+}: DeviceStageProps) {
+  return (
+    <div
+      data-slot="device-stage"
+      data-border={borderStyle}
+      className="ds-device-stage"
+      style={{
+        width: `${width}px`,
+        height: `${height}px`,
+        borderRadius: `${radius}px`,
+        borderWidth: borderStyle === 'none' ? '0px' : `${borderWidth}px`,
+      }}
+      aria-label={label}
+    >
+      {showStatusBar && (
+        <div className="ds-stage-status" aria-hidden="true">
+          <span>9:41</span>
+          <span className="ds-stage-island" />
+          <span>5G</span>
+        </div>
+      )}
+      <div className="ds-stage-content">{children}</div>
+      {showHomeBar && <div className="ds-stage-homebar" aria-hidden="true" />}
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 6. CaseShell — On-Demand Case Study Wrapper with Local Theme Scoping & Close
+ * ============================================================================ */
+interface CaseShellProps {
+  id?: string;
+  theme?: ThemeId;
+  title: string;
+  summary?: string;
+  badges?: string[];
+  logoSrc?: string;
+  onClose?: () => void;
+  children: React.ReactNode;
+}
+
+export function CaseShell({
+  id,
+  theme,
+  title,
+  summary,
+  badges = [],
+  logoSrc,
+  onClose,
+  children,
+}: CaseShellProps) {
+  useEffect(() => {
+    if (!onClose) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  return (
+    <section id={id} data-theme={theme} data-slot="case-shell" className="ds-case-shell">
+      <header className="ds-case-header">
+        <div className="ds-case-header-top">
+          <div className="ds-case-brand-row">
+            {logoSrc && <img src={logoSrc} alt="" className="ds-case-logo" />}
+            {badges.map((b) => (
+              <Badge key={b}>{b}</Badge>
+            ))}
+          </div>
+          {onClose && (
+            <Button variant="subtle" onClick={onClose}>
+              &times; Close to Index
+            </Button>
+          )}
+        </div>
+        <h2>{title}</h2>
+        {summary && <p className="ds-muted ds-case-summary">{summary}</p>}
+      </header>
+
+      <div className="ds-case-body">{children}</div>
+    </section>
+  );
+}
+
+/* ============================================================================
+ * 7. MediaGrid — Multi-Asset Gallery & A/B Comparison Layout
+ * ============================================================================ */
+interface MediaGridProps {
+  columns?: 2 | 3;
+  children: React.ReactNode;
+}
+
+export function MediaGrid({ columns = 2, children }: MediaGridProps) {
+  return (
+    <div data-slot="media-grid" data-columns={columns} className="ds-media-grid">
+      {children}
+    </div>
+  );
+}

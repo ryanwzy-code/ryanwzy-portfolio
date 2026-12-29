@@ -1,6 +1,6 @@
 /* ============================================================================
- * LAYER 1: RAW VALUES
- * Never reference --raw-* directly inside UI components.
+ * LAYER 1: RAW VALUES (Foundation)
+ * Never reference --raw-* directly inside UI components or page stylesheets.
  * Always map them through Layer 2 (semantic.css) or Layer 3 (components.css).
  * ============================================================================ */
 
@@ -19,20 +19,10 @@
   --raw-neutral-900: #151513;
   --raw-neutral-950: #0c0c0b;
 
-  /* Brand Accent Scale — Kinetic Lime (swappable per project reskin) */
-  --raw-lime-100: #f1ffd1;
-  --raw-lime-300: #d9ff80;
-  --raw-lime-400: #c8ff4d;
-  --raw-lime-500: #9ee01a;
-  --raw-lime-700: #4c8200;
-  --raw-lime-800: #376100;
-
-  /* Secondary Signal Colors */
-  --raw-cyan-400: #4de8ff;
-  --raw-amber-400: #ffbf4d;
+  /* Validation / Danger Signal (only non-theme status color) */
   --raw-rose-400: #ff5c7c;
 
-  /* Typography */
+  /* Typography Families & Scale */
   --raw-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
   --raw-font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
 

@@ -1,20 +1,136 @@
 /* ============================================================================
- * LAYER 3: COMPONENT SHARED RULES
- * Shared structural recipes across component families.
+ * LAYER 3: COMPONENT SHARED RULES (Parts)
+ * Shared structural recipes & purpose-named layout/type slots.
+ * UI components and page stylesheets MUST consume Layer 2/3 tokens only,
+ * NEVER --raw-* directly.
  * ============================================================================ */
 
 :root {
+  /* Purpose-Named Font Slots */
+  --font-sans: var(--raw-font-sans);
+  --font-mono: var(--raw-font-mono);
+
+  /* Purpose-Named Spacing Slots (Name by job, not number) */
+  --space-2xs: var(--raw-space-1);      /* 4px: micro gaps */
+  --space-tight: var(--raw-space-2);    /* 8px: dense inline & chip gaps */
+  --space-inline: var(--raw-space-3);   /* 12px: toolbar / row item gaps */
+  --space-stack: var(--raw-space-4);    /* 16px: card/block vertical rhythm */
+  --space-panel: var(--raw-space-5);    /* 24px: panel padding & sticky offset */
+  --space-section: var(--raw-space-6);  /* 32px: section internal rhythm */
+  --space-hero: var(--raw-space-8);     /* 48px: major band separation */
+  --space-page-end: var(--raw-space-10);/* 72px: page bottom breathing room */
+
+  /* Shared Pill Radius */
+  --pill-radius: var(--raw-radius-pill);
+
   /* One-Edge Rule: a card gets ONE clean edge (border), never stacked shadows */
   --card-bg: var(--surface-raised);
   --card-edge: 1px solid var(--border-subtle);
   --card-edge-hover: 1px solid var(--border-strong);
   --card-radius: var(--raw-radius-md);
-  --card-padding: var(--raw-space-5);
+  --card-padding: 24px;
 
   /* Controls & Hit-Area Rule */
   --control-radius: var(--raw-radius-sm);
   --control-hit-min: 44px;
   --focus-ring: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring-color);
+
+  /* Badge Component Tokens */
+  --badge-radius: var(--raw-radius-sm);
+
+  /* Tag Component Tokens (Neutral Hierarchy Only; Active uses --action-primary) */
+  --tag-bg: var(--surface-subtle);
+  --tag-bg-hover: var(--surface-hover);
+  --tag-bg-emphasis: var(--surface-hover);
+  --tag-bg-active: var(--action-primary);
+  --tag-text: var(--text-secondary);
+  --tag-text-subtle: var(--text-muted);
+  --tag-text-emphasis: var(--text-primary);
+  --tag-text-active: var(--action-primary-text);
+  --tag-border: var(--border-subtle);
+  --tag-border-emphasis: var(--border-strong);
+  --tag-border-active: var(--action-primary);
+  --tag-radius: 999px;
+  --tag-padding-y: 3px;
+  --tag-padding-x: 10px;
+  --tag-font-size: var(--type-mono-size);
+
+  /* Content Container Tokens */
+  /* 1. SectionHeader */
+  --section-gap: var(--space-tight);
+  --section-margin-bottom: var(--space-panel);
+
+  /* 2. MediaFrame (Unified Image / GIF / MP4 Carrier) */
+  --frame-bg: var(--surface-subtle);
+  --frame-border: 1px solid var(--border-subtle);
+  --frame-radius: 12px;
+
+  /* 3. ReelStage (Showreel Screening Container) */
+  --reel-bg: var(--surface-raised);
+  --reel-border: var(--card-edge);
+  --reel-radius: var(--card-radius);
+  --reel-bar-bg: var(--surface-subtle);
+
+  /* 4. ProjectTile (Visual Cover + Metadata Index Card) */
+  --tile-bg: var(--card-bg);
+  --tile-border: var(--card-edge);
+  --tile-border-hover: var(--card-edge-hover);
+  --tile-radius: var(--card-radius);
+  --tile-body-padding: var(--space-stack);
+
+  /* 5. DeviceStage (Unified-Width, Per-Scene Crop Mobile Stage) */
+  --stage-bg: var(--surface-raised);
+  --stage-border: var(--border-subtle);
+  --stage-radius: 38px;
+
+  /* 6. CaseShell (On-Demand Case Study Container with Local Theme Scope) */
+  --case-bg: var(--surface-page);
+  --case-border: var(--card-edge);
+  --case-radius: var(--card-radius);
+  --case-padding: 32px;
+
+  /* 7. MediaGrid (Multi-Asset Gallery & A/B Comparison Grid) */
+  --grid-gap: 16px;
+
+  /* 8. Bento Widget System (ATOM63-style Procedural Grid & WidgetShell) */
+  --widget-gap: 16px;
+  --widget-padding: 20px;
+  --widget-radius: var(--card-radius);
+  --widget-row-min: 148px;
+
+  /* Layout Rhythm & Alignment Guardrails */
+  --section-gap-y: var(--space-section);
+  --shell-bottom-clearance: 96px;
+  --card-meta-height: 20px;
+  --card-summary-lines: 3;
+
+  /* Global Typography Variants */
+  --type-display-size: clamp(1.9rem, 4vw, var(--raw-text-3xl));
+  --type-display-leading: 1.12;
+  --type-display-tracking: -0.03em;
+  --type-display-weight: 600;
+
+  --type-heading-size: 24px;
+  --type-heading-leading: 1.24;
+  --type-heading-tracking: -0.02em;
+  --type-heading-weight: 600;
+
+  --type-title-size: 18px;
+  --type-title-leading: 1.3;
+  --type-title-tracking: -0.015em;
+  --type-title-weight: 600;
+
+  --type-body-size: 16px;
+  --type-body-leading: 1.55;
+  --type-body-weight: 400;
+
+  --type-caption-size: 14px;
+  --type-caption-leading: 1.5;
+  --type-caption-weight: 400;
+
+  --type-mono-size: 12px;
+  --type-mono-leading: 1.4;
+  --type-mono-tracking: 0.04em;
 
   /* Motion Semantic Aliases */
   --motion-enter-curve: var(--raw-ease-breath);
@@ -38,7 +154,7 @@ body {
   padding: 0;
   background-color: var(--surface-page);
   color: var(--text-primary);
-  font-family: var(--raw-font-sans);
+  font-family: var(--font-sans);
   font-size: var(--raw-text-base);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -50,7 +166,7 @@ body {
 code,
 pre,
 kbd {
-  font-family: var(--raw-font-mono);
+  font-family: var(--font-mono);
 }
 
 :focus-visible {

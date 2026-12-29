@@ -1,98 +1,114 @@
 import { motion } from 'motion/react';
 import { DesignSystemProvider, useDesignSystem } from './design-system/motion/MotionContext';
 import { BEZIER_TOKENS, scaledBezier } from './design-system/motion/tokens';
-import { Badge, Card } from './components/Primitives';
-import { MotionPlayground } from './components/MotionPlayground';
-import { DebugToolbar } from './components/DebugToolbar';
-import { PROFILE, TOKEN_LAYERS } from './content/profile';
+import { Badge } from './design-system/primitives/Primitives';
+import { PortfolioCatalog } from './features/PortfolioCatalog';
+import { ResumePage } from './features/ResumePage';
+import { AppearanceBar } from './features/AppearanceBar';
+import { StudioWorkbench } from './studio/StudioWorkbench';
+import { getSiteProfile } from './content/profile';
 import './App.css';
 
+const NAV_COPY = {
+  en: {
+    work: 'Work',
+    system: 'System',
+    cv: 'CV',
+    contact: 'Email',
+  },
+  zh: {
+    work: '作品',
+    system: '系统',
+    cv: '简历',
+    contact: '联系',
+  },
+} as const;
+
 function PortfolioFoundation() {
-  const { speed } = useDesignSystem();
+  const { speed, view, setView, lang } = useDesignSystem();
+  const profile = getSiteProfile(lang);
+  const nav = NAV_COPY[lang];
 
   return (
-    <div className="ds-shell">
-      <header className="ds-nav">
-        <a href="#top" className="ds-brand">
-          ryanwzy.
+    <div className={`ds-shell ${view === 'studio' ? 'ds-shell-studio' : ''}`}>
+      <header className="ds-nav no-print">
+        <a
+          href="#top"
+          className="ds-brand"
+          onClick={(e) => {
+            e.preventDefault();
+            setView('portfolio');
+          }}
+        >
+          <span>ryanwzy.</span>
         </a>
-        <nav className="ds-nav-links">
-          <a href="#motion">Motion System</a>
-          <a href="#tokens">3-Layer Tokens</a>
-          <a href="#work">Selected Work</a>
-          <a href={`mailto:${PROFILE.email}`}>Contact</a>
+
+        <nav className="ds-nav-links" aria-label="Primary navigation">
+          <button
+            type="button"
+            className="ds-nav-item"
+            data-active={view === 'portfolio' || undefined}
+            onClick={() => setView('portfolio')}
+          >
+            {view === 'portfolio' && <span className="ds-nav-dot" aria-hidden="true" />}
+            <span>{nav.work}</span>
+          </button>
+
+          <button
+            type="button"
+            className="ds-nav-item"
+            data-active={view === 'studio' || undefined}
+            onClick={() => setView('studio')}
+          >
+            {view === 'studio' && <span className="ds-nav-dot" aria-hidden="true" />}
+            <span>{nav.system}</span>
+          </button>
+
+          <button
+            type="button"
+            className="ds-nav-item"
+            data-active={view === 'resume' || undefined}
+            onClick={() => setView('resume')}
+          >
+            {view === 'resume' && <span className="ds-nav-dot" aria-hidden="true" />}
+            <span>{nav.cv}</span>
+          </button>
+
+          <span className="ds-nav-sep" aria-hidden="true" />
+
+          <a href={`mailto:${profile.email}`} className="ds-nav-item ds-nav-external">
+            <span>{nav.contact}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </nav>
       </header>
 
-      <main id="top">
-        <motion.section
-          className="ds-hero"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
-        >
-          <Badge>{PROFILE.role}</Badge>
-          <h1>{PROFILE.headline}</h1>
-          <p>{PROFILE.subhead}</p>
-        </motion.section>
+      {view === 'studio' ? (
+        <main id="studio">
+          <StudioWorkbench />
+        </main>
+      ) : view === 'resume' ? (
+        <main id="resume">
+          <ResumePage />
+        </main>
+      ) : (
+        <main id="top">
+          <motion.section
+            className="ds-hero"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
+          >
+            <Badge emphasis="accent">{profile.role}</Badge>
+            <h1>{profile.headline}</h1>
+            <p>{profile.subhead}</p>
+          </motion.section>
 
-        <div id="motion">
-          <MotionPlayground />
-        </div>
+          <PortfolioCatalog />
+        </main>
+      )}
 
-        <section id="tokens" className="ds-section">
-          <div className="ds-section-header">
-            <Badge>Architecture</Badge>
-            <h2>3-Layer Design System Foundation</h2>
-            <p className="ds-muted">
-              Press <code>Cmd+Shift+D</code> to toggle non-shifting box outlines, or toggle
-              Dark/Light to watch Layer 2 semantic pointers reskin every component automatically.
-            </p>
-          </div>
-          <div className="ds-grid-3">
-            {TOKEN_LAYERS.map((item) => (
-              <Card key={item.layer}>
-                <strong>{item.layer}</strong>
-                <p className="ds-muted" style={{ marginTop: '6px' }}>
-                  {item.description}
-                </p>
-                <div className="ds-token-list">
-                  {item.examples.map((ex) => (
-                    <span key={ex} className="ds-token-chip">
-                      {ex}
-                    </span>
-                  ))}
-                </div>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section id="work" className="ds-section">
-          <div className="ds-section-header">
-            <Badge>Next Up · Case Studies</Badge>
-            <h2>Selected Work Queue</h2>
-            <p className="ds-muted">
-              Ready to hydrate from <code>/Users/ryan.ziyuan.wang/ryanwzy_assets/</code> with
-              interactive components &amp; WebM/MP4 motion assets.
-            </p>
-          </div>
-          <div className="ds-grid-2">
-            {PROFILE.featuredProjects.map((proj) => (
-              <Card key={proj.slug}>
-                <div className="ds-project-meta">
-                  <span>{proj.category}</span>
-                  <span>{proj.year}</span>
-                </div>
-                <h3 className="ds-project-title">{proj.title}</h3>
-                <p className="ds-muted">{proj.summary}</p>
-              </Card>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <DebugToolbar />
+      <AppearanceBar />
     </div>
   );
 }

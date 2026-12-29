@@ -1,27 +1,64 @@
 /* ============================================================================
- * DESIGN ENGINEER DEBUG MODE (Cmd+Shift+D / Ctrl+Shift+D)
+ * DEVELOPMENT-ONLY DESIGN ENGINEER DEBUG MODE (Cmd+Shift+D / Ctrl+Shift+D)
  * Uses `outline` (never `border`) so turning it on shifts ZERO pixels.
+ * Color legend:
+ *   - Buttons: red
+ *   - Links: blue
+ *   - Inputs: orange
+ *   - Sections: cyan
+ *   - Flex & Grid containers: amber
  * ============================================================================ */
+
+[data-debug='true'] [data-debug-layout='flex'],
+[data-debug='true'] [data-debug-layout='grid'] {
+  outline: 1px dashed rgba(245, 158, 11, 0.78) !important;
+  outline-offset: -1px;
+}
 
 [data-debug='true'] section,
 [data-debug='true'] header,
 [data-debug='true'] main,
+[data-debug='true'] aside,
+[data-debug='true'] article,
 [data-debug='true'] footer {
-  outline: 1px dashed rgba(77, 232, 255, 0.55) !important;
+  outline: 1px dashed rgba(34, 211, 238, 0.72) !important;
   outline-offset: -1px;
 }
 
-[data-debug='true'] button {
-  outline: 1px solid rgba(255, 92, 124, 0.85) !important;
+[data-debug='true'] button,
+[data-debug='true'] button[data-debug-layout] {
+  outline: 1px solid rgba(239, 68, 68, 0.95) !important;
   outline-offset: 1px;
 }
 
-[data-debug='true'] a {
-  outline: 1px solid rgba(77, 166, 255, 0.85) !important;
+[data-debug='true'] a,
+[data-debug='true'] a[data-debug-layout] {
+  outline: 1px solid rgba(59, 130, 246, 0.95) !important;
   outline-offset: 1px;
 }
 
-[data-debug='true'] [data-slot='card'] {
-  outline: 1px dashed rgba(255, 191, 77, 0.7) !important;
-  outline-offset: -1px;
+[data-debug='true'] input,
+[data-debug='true'] textarea,
+[data-debug='true'] select {
+  outline: 1px solid rgba(249, 115, 22, 0.95) !important;
+  outline-offset: 1px;
+}
+
+/* Small corner "Debug" label (non-interactive, zero layout shift) */
+html[data-debug='true']::after {
+  content: 'Debug';
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 99999;
+  pointer-events: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--raw-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(239, 68, 68, 0.92);
+  color: #ffffff;
 }

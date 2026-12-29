@@ -1,14 +1,15 @@
 /* ============================================================================
- * LAYER 2: SEMANTIC PURPOSE
- * Named strictly by PURPOSE (what it's for), never by raw number.
- * Changing theme or reskinning a brand only swaps these pointers.
+ * LAYER 2: SEMANTIC PURPOSE (Jobs — Orthogonal data-mode x data-theme)
+ * - [data-mode] controls light/dark luminance (surfaces, text, borders).
+ * - [data-theme] blocks are AUTO-GENERATED from src/design-system/themes/registry.ts
+ *   via `npm run sync:themes` (Single Source of Truth).
  * ============================================================================ */
 
 :root,
-[data-theme='dark'] {
+[data-mode='dark'] {
   color-scheme: dark;
 
-  /* Surfaces */
+  /* Surfaces (Neutral Hierarchy) */
   --surface-page: var(--raw-neutral-950);
   --surface-raised: var(--raw-neutral-900);
   --surface-subtle: var(--raw-neutral-800);
@@ -21,27 +22,35 @@
   --text-muted: var(--raw-neutral-400);
   --text-inverse: var(--raw-neutral-950);
 
-  /* Borders & Edges */
+  /* Borders & Named Opacity */
   --border-subtle: var(--raw-neutral-800);
   --border-strong: var(--raw-neutral-700);
+  --border-accent-subtle: color-mix(in srgb, var(--action-primary) 32%, var(--border-subtle));
+  --opacity-muted: 0.72;
 
-  /* Interactive Actions */
-  --action-primary: var(--raw-lime-400);
-  --action-primary-hover: var(--raw-lime-300);
-  --action-primary-text: var(--raw-neutral-950);
-  --action-accent-text: var(--raw-lime-400);
-  --focus-ring-color: var(--raw-lime-400);
+  /* Default Interactive Actions (Kinetic Dark) */
+  --action-primary: #c8ff4d;
+  --action-primary-hover: #d9ff80;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #c8ff4d;
+  --focus-ring-color: #c8ff4d;
 
-  /* Semantic Status */
-  --status-info: var(--raw-cyan-400);
-  --status-warn: var(--raw-amber-400);
+  /* Validation / Danger */
   --status-danger: var(--raw-rose-400);
+
+  /* Print-only Semantic Tokens (Always Crisp Ink on Paper) */
+  --print-bg: var(--raw-neutral-0);
+  --print-ink: var(--raw-neutral-950);
+  --print-ink-secondary: var(--raw-neutral-800);
+  --print-ink-muted: var(--raw-neutral-600);
+  --print-border: var(--raw-neutral-300);
+  --print-border-subtle: var(--raw-neutral-200);
 }
 
-[data-theme='light'] {
+[data-mode='light'] {
   color-scheme: light;
 
-  /* Surfaces */
+  /* Surfaces (Neutral Hierarchy) */
   --surface-page: var(--raw-neutral-50);
   --surface-raised: var(--raw-neutral-0);
   --surface-subtle: var(--raw-neutral-100);
@@ -54,19 +63,120 @@
   --text-muted: var(--raw-neutral-500);
   --text-inverse: var(--raw-neutral-50);
 
-  /* Borders & Edges */
+  /* Borders & Named Opacity */
   --border-subtle: var(--raw-neutral-200);
   --border-strong: var(--raw-neutral-300);
+  --border-accent-subtle: color-mix(in srgb, var(--action-primary) 32%, var(--border-subtle));
+  --opacity-muted: 0.72;
 
-  /* Interactive Actions */
-  --action-primary: var(--raw-lime-700);
-  --action-primary-hover: var(--raw-lime-800);
-  --action-primary-text: var(--raw-neutral-0);
-  --action-accent-text: var(--raw-lime-700);
-  --focus-ring-color: var(--raw-lime-700);
+  /* Default Interactive Actions (Kinetic Light) */
+  --action-primary: #dc3004;
+  --action-primary-hover: #bd2600;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #dc3004;
+  --focus-ring-color: #dc3004;
 
-  /* Semantic Status */
-  --status-info: var(--raw-cyan-400);
-  --status-warn: var(--raw-amber-400);
+  /* Validation / Danger */
   --status-danger: var(--raw-rose-400);
 }
+
+/* ============================================================================
+ * ORTHOGONAL BRAND THEMES ([data-theme])
+ * ============================================================================ */
+/* AUTO-GENERATED THEME BLOCKS:START */
+/* 1. Kinetic Lime */
+[data-theme='kinetic'] {
+  --surface-page: #0c0c0b;
+  --action-primary: #c8ff4d;
+  --action-primary-hover: #d9ff80;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #c8ff4d;
+  --focus-ring-color: #c8ff4d;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
+}
+
+[data-mode='light'][data-theme='kinetic'],
+[data-mode='light'] [data-theme='kinetic'] {
+  --surface-page: #f8f8f7;
+  --action-primary: #dc3004;
+  --action-primary-hover: #bd2600;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #dc3004;
+  --focus-ring-color: #dc3004;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
+}
+
+/* 2. Editorial Paper */
+[data-theme='paper'] {
+  --surface-page: #11100f;
+  --action-primary: #ff7043;
+  --action-primary-hover: #ff8a65;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #ff7043;
+  --focus-ring-color: #ff7043;
+  --card-radius: 6px;
+  --card-edge: 1px solid var(--border-strong);
+}
+
+[data-mode='light'][data-theme='paper'],
+[data-mode='light'] [data-theme='paper'] {
+  --surface-page: #f7f4ee;
+  --action-primary: #b83214;
+  --action-primary-hover: #96270e;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #b83214;
+  --focus-ring-color: #b83214;
+  --card-radius: 6px;
+  --card-edge: 1px solid var(--border-strong);
+}
+
+/* 3. Firefly Showcase */
+[data-theme='firefly'] {
+  --surface-page: #0e0f0d;
+  --action-primary: #c8ff4d;
+  --action-primary-hover: #d9ff80;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #c8ff4d;
+  --focus-ring-color: #c8ff4d;
+  --card-radius: 16px;
+  --card-edge: 1px solid var(--border-accent-subtle);
+}
+
+[data-mode='light'][data-theme='firefly'],
+[data-mode='light'] [data-theme='firefly'] {
+  --surface-page: #faf8f2;
+  --action-primary: #2c816c;
+  --action-primary-hover: #537f74;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #2c816c;
+  --focus-ring-color: #2c816c;
+  --card-radius: 16px;
+  --card-edge: 1px solid var(--border-accent-subtle);
+}
+
+/* 4. TikTok Kinetic */
+[data-theme='tiktok'] {
+  --surface-page: #0b0d10;
+  --action-primary: #4de8ff;
+  --action-primary-hover: #80efff;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #4de8ff;
+  --focus-ring-color: #4de8ff;
+  --card-radius: 18px;
+  --card-edge: 1px solid var(--border-accent-subtle);
+}
+
+[data-mode='light'][data-theme='tiktok'],
+[data-mode='light'] [data-theme='tiktok'] {
+  --surface-page: #f5f9fa;
+  --action-primary: #00687a;
+  --action-primary-hover: #005160;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #00687a;
+  --focus-ring-color: #00687a;
+  --card-radius: 18px;
+  --card-edge: 1px solid var(--border-accent-subtle);
+}
+/* AUTO-GENERATED THEME BLOCKS:END */

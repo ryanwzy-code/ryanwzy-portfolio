@@ -1,18 +1,26 @@
 .ds-shell {
   max-width: 1040px;
   margin: 0 auto;
-  padding: var(--raw-space-6) var(--raw-space-5) var(--raw-space-10);
+  padding: var(--space-section) var(--space-panel) var(--shell-bottom-clearance);
+}
+
+.ds-shell-studio {
+  max-width: 1380px;
+  padding-bottom: var(--space-stack);
 }
 
 .ds-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: var(--raw-space-6);
+  gap: var(--space-stack);
+  padding-bottom: var(--space-panel);
   border-bottom: var(--card-edge);
 }
 
 .ds-brand {
+  display: inline-flex;
+  align-items: center;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text-primary);
@@ -21,282 +29,280 @@
 
 .ds-nav-links {
   display: flex;
-  gap: var(--raw-space-4);
   align-items: center;
+  gap: var(--space-2xs);
 }
 
-.ds-nav-links a {
+.ds-nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-inline);
+  border: 1px solid transparent;
+  border-radius: var(--pill-radius);
+  background: transparent;
   color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--type-caption-size);
+  font-weight: 500;
   text-decoration: none;
-  font-size: var(--raw-text-sm);
-  transition: color var(--motion-hover-duration) var(--motion-tactile-curve);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    color var(--motion-hover-duration) var(--motion-tactile-curve),
+    border-color var(--motion-hover-duration) var(--motion-tactile-curve);
 }
 
-.ds-nav-links a:hover {
+.ds-nav-item:hover {
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+}
+
+.ds-nav-item[data-active='true'] {
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+  border-color: var(--border-subtle);
+}
+
+.ds-nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--pill-radius);
+  background: var(--action-primary);
+}
+
+.ds-nav-sep {
+  width: 1px;
+  height: 14px;
+  margin: 0 var(--space-2xs);
+  background: var(--border-subtle);
+}
+
+.ds-nav-external {
+  color: var(--text-muted);
+}
+
+.ds-nav-external:hover {
   color: var(--text-primary);
 }
 
 .ds-hero {
-  padding: var(--raw-space-8) 0 var(--raw-space-6);
+  padding: var(--space-section) 0 var(--space-tight);
 }
 
 .ds-hero h1 {
-  margin: var(--raw-space-4) 0 var(--raw-space-3);
-  font-size: clamp(1.9rem, 4vw, var(--raw-text-3xl));
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  margin: var(--space-stack) 0 var(--space-inline);
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-leading);
+  letter-spacing: var(--type-display-tracking);
+  font-weight: var(--type-display-weight);
   max-width: 820px;
 }
 
 .ds-hero p {
   max-width: 680px;
   color: var(--text-secondary);
-  font-size: var(--raw-text-lg);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
   margin: 0;
 }
 
 .ds-section {
-  margin-top: var(--raw-space-8);
+  margin-top: var(--section-gap-y);
 }
 
 .ds-section-header {
-  margin-bottom: var(--raw-space-5);
+  margin-bottom: var(--space-panel);
 }
 
 .ds-section-header h2 {
-  margin: var(--raw-space-2) 0 var(--raw-space-1);
-  font-size: var(--raw-text-xl);
-  letter-spacing: -0.02em;
+  margin: var(--space-tight) 0 var(--space-2xs);
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-leading);
+  letter-spacing: var(--type-heading-tracking);
+  font-weight: var(--type-heading-weight);
 }
 
 .ds-muted {
   color: var(--text-muted);
-  font-size: var(--raw-text-sm);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+  margin: 0;
+}
+
+/* Layer 3 Typography Variant Classes */
+.ds-type-display {
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-leading);
+  letter-spacing: var(--type-display-tracking);
+  font-weight: var(--type-display-weight);
+  margin: 0;
+}
+
+.ds-type-heading {
+  font-size: var(--type-heading-size);
+  line-height: var(--type-heading-leading);
+  letter-spacing: var(--type-heading-tracking);
+  font-weight: var(--type-heading-weight);
+  margin: 0;
+}
+
+.ds-type-title {
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-leading);
+  letter-spacing: var(--type-title-tracking);
+  font-weight: var(--type-title-weight);
+  margin: 0;
+}
+
+.ds-type-body {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
+  font-weight: var(--type-body-weight);
+  margin: 0;
+}
+
+.ds-type-caption {
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+  font-weight: var(--type-caption-weight);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.ds-type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  line-height: var(--type-mono-leading);
+  letter-spacing: var(--type-mono-tracking);
+  color: var(--text-muted);
   margin: 0;
 }
 
 .ds-grid-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: var(--raw-space-4);
+  gap: var(--grid-gap);
 }
 
 .ds-grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--raw-space-4);
-}
-
-/* Layer 3 Primitives */
-.ds-card {
-  background: var(--card-bg);
-  border: var(--card-edge);
-  border-radius: var(--card-radius);
-  padding: var(--card-padding);
-  transition: border-color var(--motion-hover-duration) var(--motion-tactile-curve);
-}
-
-.ds-card:hover {
-  border: var(--card-edge-hover);
-}
-
-.ds-badge {
-  display: inline-block;
-  font-family: var(--raw-font-mono);
-  font-size: var(--raw-text-xs);
-  color: var(--action-accent-text);
-  background: var(--surface-subtle);
-  padding: var(--raw-space-1) var(--raw-space-2);
-  border-radius: var(--raw-radius-sm);
-}
-
-.ds-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--raw-space-2);
-  padding: var(--raw-space-2) var(--raw-space-3);
-  border-radius: var(--control-radius);
-  border: var(--card-edge);
-  font-family: var(--raw-font-sans);
-  font-size: var(--raw-text-xs);
-  font-weight: 500;
-  cursor: pointer;
-  background: var(--surface-subtle);
-  color: var(--text-primary);
-  transition:
-    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
-    border-color var(--motion-hover-duration) var(--motion-tactile-curve);
-}
-
-/* Hit-Area Rule: expands touch area to 44px without bloating visual height */
-.ds-button::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
-}
-
-.ds-button[data-variant='primary'] {
-  background: var(--action-primary);
-  color: var(--action-primary-text);
-  border-color: transparent;
-}
-
-.ds-button[data-variant='primary']:hover {
-  background: var(--action-primary-hover);
-}
-
-.ds-button[data-variant='ghost'] {
-  background: transparent;
-  border-color: transparent;
-  color: var(--text-secondary);
-}
-
-.ds-button[data-variant='ghost']:hover {
-  background: var(--surface-subtle);
-  color: var(--text-primary);
-}
-
-/* Motion Playground */
-.ds-token-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--raw-space-2);
-  margin-bottom: var(--raw-space-4);
-}
-
-.ds-stage {
-  position: relative;
-  height: 112px;
-  border-radius: var(--raw-radius-sm);
-  background: var(--surface-page);
-  border: var(--card-edge);
-  padding: var(--raw-space-4);
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  overflow: hidden;
-  margin-bottom: var(--raw-space-4);
-}
-
-.ds-puck {
-  width: 48px;
-  height: 48px;
-  background: var(--action-primary);
-}
-
-.ds-stage-hint {
-  position: absolute;
-  right: var(--raw-space-3);
-  bottom: var(--raw-space-2);
-  font-family: var(--raw-font-mono);
-  font-size: var(--raw-text-xs);
-  color: var(--text-muted);
-}
-
-.ds-token-meta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--raw-space-1);
-}
-
-.ds-code-line {
-  margin-top: var(--raw-space-2);
-  font-size: var(--raw-text-xs);
-  color: var(--action-accent-text);
-  background: var(--surface-page);
-  padding: var(--raw-space-2);
-  border-radius: var(--raw-radius-sm);
-}
-
-.ds-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--raw-space-2);
-  flex-wrap: wrap;
-  margin-bottom: var(--raw-space-4);
-}
-
-.ds-tab-row {
-  display: flex;
-  gap: var(--raw-space-1);
-}
-
-.ds-paired-box {
-  min-height: 150px;
-  padding: var(--raw-space-4);
-  border-radius: var(--raw-radius-sm);
-  background: var(--surface-page);
-  border: var(--card-edge);
-  display: flex;
-  align-items: center;
-}
-
-.ds-paired-box h3 {
-  margin: 0 0 var(--raw-space-2);
-  font-size: var(--raw-text-lg);
-}
-
-.ds-token-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--raw-space-2);
-  margin-top: var(--raw-space-3);
-}
-
-.ds-token-chip {
-  font-family: var(--raw-font-mono);
-  font-size: var(--raw-text-xs);
-  color: var(--text-secondary);
-  background: var(--surface-page);
-  border: var(--card-edge);
-  padding: 2px 8px;
-  border-radius: var(--raw-radius-sm);
+  gap: var(--grid-gap);
 }
 
 .ds-project-meta {
   display: flex;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--raw-space-2);
-  font-family: var(--raw-font-mono);
-  font-size: var(--raw-text-xs);
+  gap: var(--space-tight);
+  min-height: var(--card-meta-height);
+  margin-bottom: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
   color: var(--text-muted);
 }
 
-.ds-project-title {
-  margin: 0 0 var(--raw-space-2);
-  font-size: var(--raw-text-lg);
+.ds-project-meta > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
-/* Floating Debug Bar */
+.ds-project-meta > :last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ds-project-title {
+  margin: 0;
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-leading);
+  letter-spacing: var(--type-title-tracking);
+  font-weight: var(--type-title-weight);
+}
+
+/* Floating Appearance Bar + Drop-Up Theme Menu */
 .ds-debug-bar {
   position: fixed;
-  right: var(--raw-space-4);
-  bottom: var(--raw-space-4);
+  right: var(--space-stack);
+  bottom: var(--space-stack);
+  max-width: calc(100vw - var(--space-section));
   display: flex;
   align-items: center;
-  gap: var(--raw-space-2);
-  padding: var(--raw-space-2) var(--raw-space-3);
+  gap: var(--space-tight);
+  padding: var(--space-2xs) var(--space-tight);
   background: var(--surface-raised);
   border: var(--card-edge);
-  border-radius: var(--raw-radius-pill);
+  border-radius: var(--pill-radius);
   z-index: 50;
+}
+
+.ds-dropup {
+  position: relative;
+}
+
+.ds-dropup-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-tight));
+  min-width: 176px;
+  padding: var(--space-2xs);
+  background: var(--surface-raised);
+  border: var(--card-edge);
+  border-radius: var(--card-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+
+.ds-dropup-item {
+  width: 100%;
+  min-height: 36px;
+  padding: var(--space-tight) var(--space-inline);
+  border: none;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--type-caption-size);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-tight);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.ds-dropup-item:hover {
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+.ds-dropup-item[data-active='true'] {
+  background: var(--surface-subtle);
+  color: var(--action-accent-text);
+  font-weight: 600;
+}
+
+.ds-dropup-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--pill-radius);
+  background: var(--action-primary);
 }
 
 .ds-debug-group {
   display: flex;
   align-items: center;
-  gap: var(--raw-space-1);
-}
-
-.ds-debug-label {
-  font-family: var(--raw-font-mono);
-  font-size: var(--raw-text-xs);
-  color: var(--text-muted);
-  margin-right: var(--raw-space-1);
+  gap: var(--space-2xs);
 }
 
 .ds-debug-divider {
