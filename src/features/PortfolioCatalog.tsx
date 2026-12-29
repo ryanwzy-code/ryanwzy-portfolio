@@ -11,10 +11,14 @@ import {
   type MotionFilterTag,
   type PillarId,
 } from '../content/catalog';
+import { CASE_STUDY_IDS } from '../content/cases';
 import { Badge, Button, Card, Tag } from '../design-system/primitives/Primitives';
 import { MediaGrid, SectionHeader } from '../design-system/containers/Containers';
 import { FireflyCaseStudy } from './FireflyCaseStudy';
+import { CaseStudyView } from './CaseStudyView';
 import './PortfolioCatalog.css';
+
+const INTERACTIVE_CASES = new Set<string>(CASE_STUDY_IDS);
 
 type FilterId = 'all' | PillarId;
 
@@ -51,7 +55,7 @@ function CatalogCard({
   githubLabel: string;
   onOpenCase?: (id: string) => void;
 }) {
-  const isInteractiveCase = item.id === 'firefly' && Boolean(onOpenCase);
+  const isInteractiveCase = INTERACTIVE_CASES.has(item.id) && Boolean(onOpenCase);
 
   return (
     <Card
@@ -106,10 +110,9 @@ function CatalogCard({
 }
 
 export function PortfolioCatalog() {
-  const { speed, lang } = useDesignSystem();
+  const { speed, lang, activeCaseId, setActiveCaseId } = useDesignSystem();
   const [activePillar, setActivePillar] = useState<FilterId>('all');
   const [activeTag, setActiveTag] = useState<MotionFilterTag | null>(null);
-  const [openCaseId, setOpenCaseId] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
 
   const ui = CATALOG_UI_COPY[lang];
@@ -123,14 +126,14 @@ export function PortfolioCatalog() {
   const showTagFilter = activePillar === 'all' || activePillar === 'motion';
 
   const handleOpenCase = (id: string) => {
-    setOpenCaseId(id);
+    setActiveCaseId(id);
     window.requestAnimationFrame(() => {
       sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
 
   const handleCloseCase = () => {
-    setOpenCaseId(null);
+    setActiveCaseId(null);
     window.requestAnimationFrame(() => {
       sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -139,7 +142,7 @@ export function PortfolioCatalog() {
   return (
     <section id="work" ref={sectionRef} className="ds-section">
       <AnimatePresence mode="wait">
-        {openCaseId === 'firefly' ? (
+        {activeCaseId === 'firefly' ? (
           <motion.div
             key="firefly-case-detail"
             initial={{ opacity: 0, y: 12 }}
@@ -148,6 +151,16 @@ export function PortfolioCatalog() {
             transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
           >
             <FireflyCaseStudy onClose={handleCloseCase} />
+          </motion.div>
+        ) : activeCaseId ? (
+          <motion.div
+            key={`case-detail-${activeCaseId}`}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
+          >
+            <CaseStudyView caseId={activeCaseId} onClose={handleCloseCase} />
           </motion.div>
         ) : (
           <motion.div

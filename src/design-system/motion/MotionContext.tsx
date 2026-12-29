@@ -41,6 +41,9 @@ interface DesignSystemState {
   toggleDebug: () => void;
   view: AppView;
   setView: (v: AppView) => void;
+  activeCaseId: string | null;
+  setActiveCaseId: (id: string | null) => void;
+  jumpToUsage: (targetView: AppView, caseId?: string | null) => void;
   lang: AppLang;
   setLang: (l: AppLang) => void;
   toggleLang: () => void;
@@ -107,6 +110,7 @@ export function DesignSystemProvider({ children }: { children: React.ReactNode }
   const [speed, setSpeed] = useState<MotionSpeed>(1);
   const [debug, setDebug] = useState<boolean>(getInitialDebug);
   const [view, setViewState] = useState<AppView>(getInitialView);
+  const [activeCaseId, setActiveCaseId] = useState<string | null>(null);
   const [lang, setLang] = useState<AppLang>(getInitialLang);
   const [overrides, setOverrides] = useState<LiveTokenOverrides>({});
 
@@ -258,6 +262,19 @@ export function DesignSystemProvider({ children }: { children: React.ReactNode }
     setOverrides({});
   }, []);
 
+  const jumpToUsage = useCallback(
+    (targetView: AppView, caseId?: string | null) => {
+      setView(targetView);
+      if (targetView === 'portfolio') {
+        setActiveCaseId(caseId ?? null);
+      }
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    },
+    [setView]
+  );
+
   return (
     <DesignSystemContext.Provider
       value={{
@@ -272,6 +289,9 @@ export function DesignSystemProvider({ children }: { children: React.ReactNode }
         toggleDebug: () => setDebug((d) => !d),
         view,
         setView,
+        activeCaseId,
+        setActiveCaseId,
+        jumpToUsage,
         lang,
         setLang,
         toggleLang: () => setLang((l) => (l === 'en' ? 'zh' : 'en')),

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDesignSystem } from '../design-system/motion/MotionContext';
 import {
   getContrastRatio,
@@ -26,6 +26,12 @@ import {
   WidgetGrid,
   WidgetShell,
 } from '../design-system/containers/Widgets';
+import {
+  ChapterReel,
+  ComparisonSplit,
+  ShowcaseGallery,
+} from '../design-system/containers/CaseCarriers';
+import { ComponentIndexBar } from './ComponentIndexBar';
 import './StudioWorkbench.css';
 
 const EDGE_STYLES: CardEdgeStyle[] = ['crisp', 'hairline', 'accent'];
@@ -329,6 +335,15 @@ export function StudioWorkbench() {
   const [copied, setCopied] = useState<'css' | 'json' | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveResult, setSaveResult] = useState<{ ok: boolean; output: string } | null>(null);
+  const canvasScrollRef = useRef<HTMLElement | null>(null);
+
+  const scrollToStudioSection = (sectionId: string) => {
+    const container = canvasScrollRef.current;
+    const target = container?.querySelector<HTMLElement>(`#${sectionId}`);
+    if (container && target) {
+      container.scrollTo({ top: target.offsetTop - 12, behavior: 'smooth' });
+    }
+  };
 
   const baseElements = useMemo(() => resolveThemeElements(theme, mode), [theme, mode]);
 
@@ -1103,8 +1118,14 @@ export function StudioWorkbench() {
       </aside>
 
       {/* RIGHT: Always-visible full component catalog organized into clear sections */}
-      <section className="studio-canvas-scroll" aria-label="Live component showcase">
+      <section
+        ref={canvasScrollRef}
+        className="studio-canvas-scroll"
+        aria-label="Live component showcase"
+      >
         <div className="studio-canvas-inner">
+          <ComponentIndexBar onScrollToSection={scrollToStudioSection} />
+
           {/* Section 1: Color Restraint & Hierarchy */}
           <section className="studio-panel-section">
             <div className="studio-panel-section-head">
@@ -1200,7 +1221,7 @@ export function StudioWorkbench() {
           </section>
 
           {/* Section 3: Core Primitives (UI Forms Only) */}
-          <section className="studio-panel-section">
+          <section id="studio-sec-primitives" className="studio-panel-section">
             <div className="studio-panel-section-head">
               <Badge>03 · Primitives</Badge>
               <h2>Buttons, Badges &amp; Tags (UI Variants Only)</h2>
@@ -1238,7 +1259,7 @@ export function StudioWorkbench() {
           </section>
 
           {/* Section 4: Content Containers & Carriers */}
-          <section className="studio-panel-section">
+          <section id="studio-sec-containers" className="studio-panel-section">
             <div className="studio-panel-section-head">
               <Badge>04 · Containers</Badge>
               <h2>Content Containers &amp; Carriers (7 Components)</h2>
@@ -1313,7 +1334,7 @@ export function StudioWorkbench() {
           </section>
 
           {/* Section 5: Bento Widget System (ATOM63-style) */}
-          <section className="studio-panel-section">
+          <section id="studio-sec-widgets" className="studio-panel-section">
             <div className="studio-panel-section-head">
               <Badge>05 · Bento Widgets</Badge>
               <h2>WidgetGrid, WidgetShell, StatWidget &amp; MediaWidget</h2>
@@ -1374,10 +1395,62 @@ export function StudioWorkbench() {
             </WidgetGrid>
           </section>
 
-          {/* Section 6: Local Section Scoping */}
+          {/* Section 6: Case Study Media Carriers */}
+          <section id="studio-sec-carriers" className="studio-panel-section">
+            <div className="studio-panel-section-head">
+              <Badge>06 · Case Carriers</Badge>
+              <h2>ComparisonSplit, ShowcaseGallery &amp; ChapterReel</h2>
+              <p className="ds-muted">
+                Tailored Layer 3 carriers powering A/B brand comparisons, multi-GIF/3D galleries,
+                and chaptered video reels across all case studies.
+              </p>
+            </div>
+
+            <ComparisonSplit
+              title="ComparisonSplit · A/B Direction Pair"
+              leftLabel="Variant A"
+              rightLabel="Variant B"
+              left={{ type: 'image', label: 'Left Media Slot (16:9)' }}
+              right={{ type: 'image', label: 'Right Media Slot (16:9)' }}
+            />
+
+            <ShowcaseGallery
+              title="ShowcaseGallery · Multi-Asset Grid"
+              description="Supports 2, 3, or 4 columns for GIF feature loops and 3D stills."
+              columns={3}
+              aspect="4/3"
+              items={[
+                { type: 'image', label: 'Asset Slot 01' },
+                { type: 'image', label: 'Asset Slot 02' },
+                { type: 'image', label: 'Asset Slot 03' },
+              ]}
+            />
+
+            <ChapterReel
+              chapters={[
+                {
+                  id: 'ch-1',
+                  title: 'Chapter 01',
+                  description: 'Multi-chapter reel switcher with paired enter/exit motion.',
+                  assets: [
+                    { type: 'video', label: 'Clip 01' },
+                    { type: 'video', label: 'Clip 02' },
+                  ],
+                },
+                {
+                  id: 'ch-2',
+                  title: 'Chapter 02',
+                  description: 'Secondary chapter slot.',
+                  assets: [{ type: 'video', label: 'Clip 03' }],
+                },
+              ]}
+            />
+          </section>
+
+          {/* Section 7: Local Section Scoping */}
           <section className="studio-panel-section">
             <div className="studio-panel-section-head">
-              <Badge>06 · Theme Scoping</Badge>
+              <Badge>07 · Theme Scoping</Badge>
               <h2>All Themes Side-by-Side (Per-Project Reskin)</h2>
             </div>
             <div className="studio-scope-grid">

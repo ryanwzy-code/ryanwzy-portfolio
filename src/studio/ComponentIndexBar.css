@@ -1,0 +1,158 @@
+.studio-index-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-inline);
+  padding: var(--space-stack);
+  background: var(--surface-raised);
+  border: var(--card-edge);
+  border-radius: var(--card-radius);
+}
+
+.studio-index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-tight);
+}
+
+.studio-index-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+}
+
+.studio-index-group-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.studio-index-group-label {
+  min-width: 96px;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--type-mono-tracking);
+}
+
+.studio-index-item {
+  position: relative;
+  display: inline-flex;
+}
+
+.studio-index-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--pill-radius);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  cursor: pointer;
+  transition:
+    border-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.studio-index-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.studio-index-pill[data-unused='true'] {
+  background: transparent;
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+.studio-index-count {
+  color: var(--text-muted);
+}
+
+.studio-index-pill[data-unused='false'] .studio-index-count {
+  color: var(--action-accent-text);
+}
+
+/* Hover Usage Inspector Popover */
+.studio-usage-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  min-width: 264px;
+  max-width: 320px;
+  padding: var(--space-inline);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--card-radius);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+}
+
+.studio-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-tight);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+}
+
+.studio-popover-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.studio-popover-jump {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-tight);
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--type-mono-size);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    border-color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.studio-popover-jump:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.studio-popover-file {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.studio-popover-arrow {
+  color: var(--action-accent-text);
+  flex-shrink: 0;
+}
+
+.studio-popover-empty {
+  margin: 0;
+  font-size: var(--type-mono-size);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
