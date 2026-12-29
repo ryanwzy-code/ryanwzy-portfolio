@@ -5,6 +5,7 @@ export type StageBorderStyle = 'none' | 'subtle' | 'strong' | 'accent';
 export type StageFit = 'cover' | 'contain';
 
 export interface SceneStageConfig {
+  width: number;
   height: number;
   radius: number;
   scale: number;
@@ -36,6 +37,7 @@ export interface FireflyScene {
 }
 
 export const DEFAULT_SCENE_STAGE: SceneStageConfig = {
+  width: 320,
   height: 660,
   radius: 38,
   scale: 1.0,

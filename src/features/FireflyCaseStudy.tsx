@@ -23,10 +23,13 @@ const FIT_MODES: StageFit[] = ['cover', 'contain'];
 
 function buildInitialScenes(store: FireflyStageStore): Record<string, SceneStageConfig> {
   const map: Record<string, SceneStageConfig> = {};
+  const fallbackWidth = store.unifiedWidth || DEFAULT_SCENE_STAGE.width;
   for (const scene of FIREFLY_SCENES) {
+    const saved = store.scenes?.[scene.id] ?? {};
     map[scene.id] = {
       ...DEFAULT_SCENE_STAGE,
-      ...(store.scenes?.[scene.id] ?? {}),
+      width: fallbackWidth,
+      ...saved,
     };
   }
   return map;
@@ -41,7 +44,6 @@ export function FireflyCaseStudy({ onClose }: { onClose?: () => void }) {
   const [replaySeed, setReplaySeed] = useState(0);
   const [autoCycle, setAutoCycle] = useState(false);
   const [tuneOpen, setTuneOpen] = useState(false);
-  const [unifiedWidth, setUnifiedWidth] = useState<number>(initialStore.unifiedWidth || 320);
   const [scenesConfig, setScenesConfig] = useState<Record<string, SceneStageConfig>>(() =>
     buildInitialScenes(initialStore)
   );
@@ -112,7 +114,7 @@ export function FireflyCaseStudy({ onClose }: { onClose?: () => void }) {
   };
 
   const buildPayload = (): FireflyStageStore => ({
-    unifiedWidth,
+    unifiedWidth: initialStore.unifiedWidth || DEFAULT_SCENE_STAGE.width,
     scenes: scenesConfig,
   });
 
@@ -185,7 +187,7 @@ export function FireflyCaseStudy({ onClose }: { onClose?: () => void }) {
         {/* LEFT: Unified-Width, Per-Scene Height & Chrome DeviceStage */}
         <div className="firefly-device-col">
           <DeviceStage
-            width={unifiedWidth}
+            width={stage.width}
             height={stage.height}
             radius={stage.radius}
             borderStyle={stage.borderStyle}
@@ -247,7 +249,7 @@ export function FireflyCaseStudy({ onClose }: { onClose?: () => void }) {
           <div className="firefly-caption-bar">
             <span className="firefly-caption-title">{displayTitle}</span>
             <span className="ds-muted">
-              {unifiedWidth} × {stage.height}px stage
+              {stage.width} × {stage.height}px stage
               {detectedDims ? ` · source ${detectedDims}` : ''}
             </span>
           </div>
@@ -327,14 +329,14 @@ export function FireflyCaseStudy({ onClose }: { onClose?: () => void }) {
                 {/* Geometry & Crop Sliders */}
                 <div className="firefly-slider-grid">
                   <label className="firefly-slider-field">
-                    <span>全局统一宽度 · Width ({unifiedWidth}px)</span>
+                    <span>单场景宽度 · Stage Width ({stage.width}px)</span>
                     <input
                       type="range"
-                      min={240}
-                      max={420}
+                      min={200}
+                      max={560}
                       step={4}
-                      value={unifiedWidth}
-                      onChange={(e) => setUnifiedWidth(Number(e.target.value))}
+                      value={stage.width}
+                      onChange={(e) => updateCurrentStage({ width: Number(e.target.value) })}
                     />
                   </label>
 
@@ -513,7 +515,7 @@ export function FireflyCaseStudy({ onClose }: { onClose?: () => void }) {
 
             <div className="firefly-meta-footer">
               <span>
-                Stage: <code>{unifiedWidth} &times; {stage.height}px</code>
+                Stage: <code>{stage.width} &times; {stage.height}px</code>
               </span>
               <span>
                 Scope: <code>data-theme=&quot;firefly&quot;</code>
