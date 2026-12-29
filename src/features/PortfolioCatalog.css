@@ -86,6 +86,12 @@
   font-size: var(--type-caption-size);
 }
 
+.cat-app-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--grid-gap);
+}
+
 .cat-card-clickable {
   cursor: pointer;
 }

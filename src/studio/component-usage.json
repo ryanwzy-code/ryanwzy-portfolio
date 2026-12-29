@@ -39,16 +39,8 @@
       "className",
       "children"
     ],
-    "totalCount": 31,
+    "totalCount": 29,
     "locations": [
-      {
-        "label": "Appearance Bar",
-        "file": "src/features/AppearanceBar.tsx",
-        "line": 10,
-        "count": 2,
-        "view": "portfolio",
-        "caseId": null
-      },
       {
         "label": "Firefly Case",
         "file": "src/features/FireflyCaseStudy.tsx",
@@ -149,7 +141,7 @@
       "onClick",
       "className"
     ],
-    "totalCount": 9,
+    "totalCount": 10,
     "locations": [
       {
         "label": "Work Index",
@@ -171,7 +163,7 @@
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
         "line": 345,
-        "count": 1,
+        "count": 2,
         "view": "portfolio",
         "caseId": "tiktok"
       }
@@ -399,7 +391,7 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 363,
+        "line": 431,
         "count": 2,
         "view": "portfolio",
         "caseId": null

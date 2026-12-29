@@ -500,3 +500,107 @@ export function MediaGrid({ columns = 2, children }: MediaGridProps) {
     </div>
   );
 }
+
+/* ============================================================================
+ * 8. AppTile — Compact Horizontal Showcase Card for Standalone Apps
+ * ============================================================================ */
+interface AppTileProps {
+  title: string;
+  year: string;
+  category: string;
+  summary: string;
+  tags: Array<{ label: string; tone?: TagTone }>;
+  mediaSrc?: string;
+  previewVideoSrc?: string;
+  actions?: React.ReactNode;
+}
+
+export function AppTile({
+  title,
+  year,
+  category,
+  summary,
+  tags,
+  mediaSrc,
+  previewVideoSrc,
+  actions,
+}: AppTileProps) {
+  const [hovered, setHovered] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  const handleEnter = () => {
+    if (!previewVideoSrc) return;
+    setHovered(true);
+    const v = videoRef.current;
+    if (v) {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    }
+  };
+
+  const handleLeave = () => {
+    if (!previewVideoSrc) return;
+    setHovered(false);
+    const v = videoRef.current;
+    if (v) {
+      v.pause();
+      v.currentTime = 0;
+    }
+  };
+
+  return (
+    <article
+      data-slot="app-tile"
+      data-hovered={hovered || undefined}
+      className="ds-app-tile"
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+    >
+      {(mediaSrc || previewVideoSrc) && (
+        <div className="ds-app-tile-media">
+          <div className="ds-tile-cover-zoom">
+            {mediaSrc && (
+              <img
+                src={mediaSrc}
+                alt={title}
+                className="ds-tile-cover-poster"
+                loading="lazy"
+              />
+            )}
+            {previewVideoSrc && (
+              <video
+                ref={videoRef}
+                src={previewVideoSrc}
+                className="ds-tile-preview-video"
+                data-visible={hovered || undefined}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            )}
+          </div>
+        </div>
+      )}
+
+      <div className="ds-app-tile-body">
+        <div className="ds-app-tile-meta">
+          <span>{category}</span>
+          <span>{year}</span>
+        </div>
+        <h4 className="ds-app-tile-title">{title}</h4>
+        <p className="ds-muted ds-app-tile-summary">{summary}</p>
+        <div className="ds-app-tile-footer">
+          <div className="ds-app-tile-tags">
+            {tags.map((tag) => (
+              <Tag key={tag.label} tone={tag.tone}>
+                {tag.label}
+              </Tag>
+            ))}
+          </div>
+          {actions && <div className="ds-app-tile-actions">{actions}</div>}
+        </div>
+      </div>
+    </article>
+  );
+}
