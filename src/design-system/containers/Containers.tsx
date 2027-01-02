@@ -2,28 +2,60 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useDesignSystem } from '../motion/MotionContext';
 import type { ThemeId } from '../themes/registry';
 import { Badge, Button, Tag, TypewriterText, type TagTone } from '../primitives/Primitives';
+import {
+  CategorySymbol,
+  ThemeMotif,
+  type CategorySymbolId,
+} from '../identity/Identity';
 import './Containers.css';
 
 /* ============================================================================
- * 1. SectionHeader — Unified rhythm for every page section
+ * 1. SectionHeader — Unified editorial rhythm for every page section
+ * Anatomy: [Symbol + Eyebrow] -> [Title] -> [Description] | [Right Action]
  * ============================================================================ */
 interface SectionHeaderProps {
+  eyebrow?: string;
   badge?: string;
+  symbol?: CategorySymbolId;
   title: string;
   description?: string;
   action?: React.ReactNode;
+  showDivider?: boolean;
+  showThemeMotif?: boolean;
 }
 
-export function SectionHeader({ badge, title, description, action }: SectionHeaderProps) {
+export function SectionHeader({
+  eyebrow,
+  badge,
+  symbol,
+  title,
+  description,
+  action,
+  showDivider = false,
+  showThemeMotif = false,
+}: SectionHeaderProps) {
+  const { theme } = useDesignSystem();
+  const label = eyebrow ?? badge;
+
   return (
-    <div data-slot="section-header" className="ds-section-head-row">
+    <header
+      data-slot="section-header"
+      data-divider={showDivider ? 'true' : undefined}
+      className="ds-section-head-row"
+    >
       <div className="ds-section-head-copy">
-        {badge && <Badge>{badge}</Badge>}
+        {label && (
+          <div className="ds-section-eyebrow">
+            {symbol && <CategorySymbol id={symbol} size={14} />}
+            <span>{label}</span>
+            {showThemeMotif && <ThemeMotif theme={theme} size={12} />}
+          </div>
+        )}
         <h2>{title}</h2>
-        {description && <p className="ds-muted">{description}</p>}
+        {description && <p className="ds-section-desc">{description}</p>}
       </div>
       {action && <div className="ds-section-head-action">{action}</div>}
-    </div>
+    </header>
   );
 }
 

@@ -10,35 +10,42 @@
   --font-sans: var(--raw-font-sans);
   --font-mono: var(--raw-font-mono);
 
-  /* Purpose-Named Spacing Slots (Name by job, not number) */
-  --space-2xs: var(--raw-space-1);      /* 4px: micro gaps */
-  --space-tight: var(--raw-space-2);    /* 8px: dense inline & chip gaps */
-  --space-inline: var(--raw-space-3);   /* 12px: toolbar / row item gaps */
-  --space-stack: var(--raw-space-4);    /* 16px: card/block vertical rhythm */
-  --space-panel: var(--raw-space-5);    /* 24px: panel padding & sticky offset */
-  --space-section: var(--raw-space-6);  /* 32px: section internal rhythm */
-  --space-hero: var(--raw-space-8);     /* 48px: major band separation */
-  --space-page-end: var(--raw-space-10);/* 72px: page bottom breathing room */
+  /* Purpose-Named Spacing Slots (4px grid) */
+  --space-2xs: var(--raw-space-1);      /* 4px */
+  --space-tight: var(--raw-space-2);    /* 8px */
+  --space-inline: var(--raw-space-3);   /* 12px */
+  --space-stack: var(--raw-space-4);    /* 16px */
+  --space-card: var(--raw-space-45);    /* 20px */
+  --space-panel: var(--raw-space-5);    /* 24px */
+  --space-section: var(--raw-space-6);  /* 32px */
+  --space-band: var(--raw-space-7);     /* 40px */
+  --space-hero: var(--raw-space-8);     /* 48px */
+  --space-chapter: var(--raw-space-9);  /* 64px */
+  --space-page-end: var(--raw-space-10);/* 80px */
+  --space-major: var(--raw-space-12);   /* 96px */
 
   /* Shared Pill Radius */
   --pill-radius: var(--raw-radius-pill);
 
-  /* One-Edge Rule: a card gets ONE clean edge (border), never stacked shadows */
+  /* Card & Control Structural Defaults (governed cleanly by [data-style]) */
   --card-bg: var(--surface-raised);
   --card-edge: 1px solid var(--border-subtle);
   --card-edge-hover: 1px solid var(--border-strong);
-  --card-radius: var(--raw-radius-md);
-  --card-padding: 12px;
+  --card-radius: var(--raw-radius-sm);
+  --card-padding: var(--space-panel);
 
   /* Controls & Hit-Area Rule */
-  --control-radius: 14px;
+  --control-radius: var(--raw-radius-sm);
   --control-hit-min: 44px;
   --focus-ring: 0 0 0 2px var(--surface-page), 0 0 0 4px var(--focus-ring-color);
+  --nav-item-radius: var(--raw-radius-xs);
+  --input-radius: var(--raw-radius-sm);
+  --divider-style: solid;
 
   /* Badge Component Tokens */
-  --badge-radius: 8px;
+  --badge-radius: var(--raw-radius-xs);
 
-  /* Tag Component Tokens (Neutral Hierarchy Only; Active uses --action-primary) */
+  /* Tag Component Tokens (Neutral Hierarchy; Active uses --action-primary) */
   --tag-bg: var(--surface-subtle);
   --tag-bg-hover: var(--surface-hover);
   --tag-bg-emphasis: var(--surface-hover);
@@ -50,51 +57,43 @@
   --tag-border: var(--border-subtle);
   --tag-border-emphasis: var(--border-strong);
   --tag-border-active: var(--action-primary);
-  --tag-radius: 999px;
+  --tag-radius: var(--raw-radius-xs);
   --tag-padding-y: 3px;
-  --tag-padding-x: 12px;
-  --tag-font-size: var(--type-mono-size);
+  --tag-padding-x: 10px;
+  --tag-font-size: var(--type-meta-size);
 
   /* Content Container Tokens */
-  /* 1. SectionHeader */
   --section-gap: var(--space-tight);
-  --section-margin-bottom: var(--space-panel);
+  --section-margin-bottom: var(--space-section);
 
-  /* 2. MediaFrame (Unified Image / GIF / MP4 Carrier) */
   --frame-bg: var(--surface-subtle);
   --frame-border: 1px solid var(--border-subtle);
-  --frame-radius: 10px;
+  --frame-radius: var(--raw-radius-sm);
 
-  /* 3. ReelStage (Showreel Screening Container) */
   --reel-bg: var(--surface-raised);
   --reel-border: var(--card-edge);
   --reel-radius: var(--card-radius);
   --reel-bar-bg: var(--surface-subtle);
 
-  /* 4. ProjectTile (Visual Cover + Metadata Index Card) */
   --tile-bg: var(--card-bg);
   --tile-border: var(--card-edge);
   --tile-border-hover: var(--card-edge-hover);
   --tile-radius: var(--card-radius);
-  --tile-body-padding: var(--space-stack);
+  --tile-body-padding: var(--space-card);
 
-  /* 5. DeviceStage (Unified-Width, Per-Scene Crop Mobile Stage) */
   --stage-bg: var(--surface-raised);
   --stage-border: var(--border-subtle);
   --stage-radius: 38px;
 
-  /* 6. CaseShell (On-Demand Case Study Container with Local Theme Scope) */
   --case-bg: var(--surface-page);
   --case-border: var(--card-edge);
   --case-radius: var(--card-radius);
-  --case-padding: 32px;
+  --case-padding: var(--space-section);
 
-  /* 7. MediaGrid (Multi-Asset Gallery & A/B Comparison Grid) */
-  --grid-gap: 12px;
+  --grid-gap: var(--space-panel);
 
-  /* 8. Bento Widget System (ATOM63-style Procedural Grid & WidgetShell) */
-  --widget-gap: 16px;
-  --widget-padding: 24px;
+  --widget-gap: var(--space-stack);
+  --widget-padding: var(--space-panel);
   --widget-radius: var(--card-radius);
   --widget-row-min: 148px;
 
@@ -103,10 +102,10 @@
   --layout-gutter: var(--raw-layout-gutter);
   --measure-lead: var(--raw-measure-lead);
   --measure-prose: var(--raw-measure-prose);
-  --section-gap-y: var(--space-section);
-  --shell-bottom-clearance: 96px;
+  --section-gap-y: var(--space-page-end);
+  --shell-bottom-clearance: var(--space-major);
   --card-meta-height: 20px;
-  --card-summary-lines: 3;
+  --card-summary-lines: 2;
 
   /* Iconography & Media Aspect Ratio Aliases */
   --icon-xs: var(--raw-icon-xs);
@@ -120,41 +119,89 @@
   --ratio-square: var(--raw-ratio-square);
   --ratio-mobile: var(--raw-ratio-mobile);
 
-  /* Global Typography Variants */
-  --type-display-size: clamp(1.9rem, 4vw, var(--raw-text-3xl));
-  --type-display-leading: 1.24;
-  --type-display-tracking: 0em;
-  --type-display-weight: 400;
+  /* Global Responsive Typography Scale (Display -> Meta) */
+  --type-display-size: clamp(2.5rem, 5.2vw, var(--raw-text-3xl));
+  --type-display-leading: 1.08;
+  --type-display-tracking: -0.032em;
+  --type-display-weight: var(--raw-weight-medium);
 
-  --type-heading-size: 22px;
-  --type-heading-leading: 1.05;
-  --type-heading-tracking: 0em;
-  --type-heading-weight: 400;
+  --type-h1-size: clamp(2.125rem, 3.8vw, var(--raw-text-h1));
+  --type-h1-leading: 1.14;
+  --type-h1-tracking: -0.028em;
+  --type-h1-weight: var(--raw-weight-medium);
 
-  --type-title-size: 20px;
-  --type-title-leading: 1.55;
-  --type-title-tracking: -0.015em;
-  --type-title-weight: 500;
+  --type-h2-size: clamp(1.625rem, 2.5vw, var(--raw-text-2xl));
+  --type-h2-leading: 1.18;
+  --type-h2-tracking: -0.022em;
+  --type-h2-weight: var(--raw-weight-medium);
 
-  --type-body-size: 15px;
-  --type-body-leading: 1.35;
-  --type-body-weight: 300;
+  --type-h3-size: clamp(1.25rem, 1.5vw, var(--raw-text-xl));
+  --type-h3-leading: 1.28;
+  --type-h3-tracking: -0.016em;
+  --type-h3-weight: var(--raw-weight-medium);
 
-  --type-caption-size: 12px;
+  --type-h4-size: var(--raw-text-h4);
+  --type-h4-leading: 1.32;
+  --type-h4-tracking: -0.01em;
+  --type-h4-weight: var(--raw-weight-medium);
+
+  /* Backward-compatible semantic aliases */
+  --type-heading-size: var(--type-h2-size);
+  --type-heading-leading: var(--type-h2-leading);
+  --type-heading-tracking: var(--type-h2-tracking);
+  --type-heading-weight: var(--type-h2-weight);
+
+  --type-title-size: var(--type-h3-size);
+  --type-title-leading: var(--type-h3-leading);
+  --type-title-tracking: var(--type-h3-tracking);
+  --type-title-weight: var(--type-h3-weight);
+
+  --type-body-l-size: clamp(1.0625rem, 1.15vw, var(--raw-text-lg));
+  --type-body-l-leading: 1.6;
+
+  --type-body-size: var(--raw-text-base);
+  --type-body-leading: 1.64;
+  --type-body-weight: var(--raw-weight-regular);
+
+  --type-body-s-size: var(--raw-text-sm);
+  --type-body-s-leading: 1.55;
+
+  --type-caption-size: var(--raw-text-sm);
   --type-caption-leading: 1.5;
-  --type-caption-weight: 400;
+  --type-caption-weight: var(--raw-weight-regular);
 
-  --type-mono-size: 12px;
+  --type-meta-size: var(--raw-text-meta);
+  --type-meta-leading: 1.4;
+  --type-meta-tracking: 0.04em;
+
+  --type-mono-size: var(--raw-text-meta);
   --type-mono-leading: 1.4;
-  --type-mono-tracking: 0.02em;
+  --type-mono-tracking: 0.03em;
 
   /* Motion Semantic Aliases */
   --motion-enter-curve: var(--raw-ease-breath);
   --motion-exit-curve: var(--raw-ease-exit);
   --motion-tactile-curve: var(--raw-ease-snappy);
-  --motion-enter-duration: var(--raw-duration-base);
-  --motion-exit-duration: var(--raw-duration-fast);
+  --motion-micro-duration: var(--raw-duration-micro);
   --motion-hover-duration: var(--raw-duration-instant);
+  --motion-exit-duration: var(--raw-duration-fast);
+  --motion-enter-duration: var(--raw-duration-base);
+  --motion-reveal-duration: var(--raw-duration-slow);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --layout-gutter: var(--raw-layout-gutter-tablet);
+    --grid-gap: var(--space-card);
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --layout-gutter: var(--raw-layout-gutter-mobile);
+    --grid-gap: var(--space-stack);
+    --section-gap-y: var(--space-chapter);
+  }
 }
 
 /* Global Base Reset */
@@ -171,8 +218,8 @@ body {
   background-color: var(--surface-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: var(--raw-text-base);
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition:
     background-color var(--motion-hover-duration) var(--motion-tactile-curve),
@@ -202,12 +249,12 @@ kbd {
 
 /* Compact density axis (ATOM63) */
 [data-density='compact'] {
-  --card-padding: 10px;
+  --card-padding: 12px;
   --tile-body-padding: var(--space-inline);
   --widget-padding: 16px;
-  --grid-gap: 10px;
+  --grid-gap: 12px;
   --tag-padding-y: 2px;
-  --tag-padding-x: 9px;
+  --tag-padding-x: 8px;
 }
 
 @keyframes ds-shimmer {

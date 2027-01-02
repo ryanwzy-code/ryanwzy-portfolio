@@ -5,7 +5,7 @@
  * ============================================================================ */
 
 :root {
-  /* Curated Neutral Scale (12 steps — no 47 random greys) */
+  /* Curated Neutral Scale (12 steps — no random greys) */
   --raw-neutral-0: #ffffff;
   --raw-neutral-50: #f8f8f7;
   --raw-neutral-100: #f0f0ee;
@@ -19,7 +19,7 @@
   --raw-neutral-900: #151513;
   --raw-neutral-950: #0c0c0b;
 
-  /* Semantic Status Raw Palette (dark-mode luminous + light-mode ink) */
+  /* Semantic Status Raw Palette (dark-mode luminous + light-mode AA ink) */
   --raw-emerald-400: #34e89e;
   --raw-emerald-700: #0d6e52;
   --raw-amber-400: #ffc43d;
@@ -29,40 +29,50 @@
   --raw-sky-400: #4de8ff;
   --raw-sky-700: #00687a;
 
-  /* Typography Families, Weights, Measures & Scale */
-  --raw-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
-  --raw-font-mono: 'SF Mono', ui-monospace, Menlo, Monaco, monospace;
+  /* Canonical Typography Pair: Geist (Sans) + Geist Mono (Meta/Code) */
+  --raw-font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
+  --raw-font-mono: 'Geist Mono', 'SF Mono', ui-monospace, Menlo, Monaco, monospace;
 
-  --raw-weight-light: 300;
+  --raw-weight-light: 400;
   --raw-weight-regular: 400;
   --raw-weight-medium: 500;
   --raw-weight-semibold: 600;
 
-  --raw-measure-lead: 48ch;
-  --raw-measure-prose: 62ch;
+  --raw-measure-lead: 54ch;
+  --raw-measure-prose: 66ch;
 
-  --raw-text-xs: 0.75rem;      /* 12px */
-  --raw-text-sm: 0.875rem;     /* 14px */
-  --raw-text-base: 1rem;       /* 16px */
-  --raw-text-lg: 1.125rem;     /* 18px */
-  --raw-text-xl: 1.375rem;     /* 22px */
-  --raw-text-2xl: 1.875rem;    /* 30px */
-  --raw-text-3xl: 2.75rem;     /* 44px */
+  /* Responsive Typography Scale Foundations */
+  --raw-text-meta: 0.75rem;      /* 12px */
+  --raw-text-xs: 0.75rem;        /* 12px */
+  --raw-text-sm: 0.8125rem;      /* 13px */
+  --raw-text-base: 0.9375rem;    /* 15px */
+  --raw-text-lg: 1.125rem;       /* 18px */
+  --raw-text-h4: 1.1875rem;      /* 19px */
+  --raw-text-xl: 1.5rem;         /* 24px */
+  --raw-text-2xl: 2.25rem;       /* 36px */
+  --raw-text-h1: 3.25rem;        /* 52px */
+  --raw-text-3xl: 4.25rem;       /* 68px */
 
-  /* Spacing Scale (4px base grid) */
-  --raw-space-1: 0.25rem;      /* 4px */
-  --raw-space-2: 0.5rem;       /* 8px */
-  --raw-space-3: 0.75rem;      /* 12px */
-  --raw-space-4: 1rem;         /* 16px */
-  --raw-space-5: 1.5rem;       /* 24px */
-  --raw-space-6: 2rem;         /* 32px */
-  --raw-space-8: 3rem;         /* 48px */
-  --raw-space-10: 4.5rem;      /* 72px */
+  /* 4px Base Spacing Scale */
+  --raw-space-1: 0.25rem;        /* 4px */
+  --raw-space-2: 0.5rem;         /* 8px */
+  --raw-space-3: 0.75rem;        /* 12px */
+  --raw-space-4: 1rem;           /* 16px */
+  --raw-space-45: 1.25rem;       /* 20px */
+  --raw-space-5: 1.5rem;         /* 24px */
+  --raw-space-6: 2rem;           /* 32px */
+  --raw-space-7: 2.5rem;         /* 40px */
+  --raw-space-8: 3rem;           /* 48px */
+  --raw-space-9: 4rem;           /* 64px */
+  --raw-space-10: 5rem;          /* 80px */
+  --raw-space-12: 6rem;          /* 96px */
 
   /* Radii */
+  --raw-radius-none: 0px;
+  --raw-radius-xs: 4px;
   --raw-radius-sm: 6px;
   --raw-radius-md: 12px;
-  --raw-radius-lg: 18px;
+  --raw-radius-lg: 16px;
   --raw-radius-pill: 999px;
 
   /* Raw Motion Curves (Bezier) */
@@ -71,12 +81,13 @@
   --raw-ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --raw-ease-linear: linear;
 
-  /* Raw Motion Durations (scaled by --motion-speed-scale for Debug Slow-Mo) */
+  /* Raw Motion Durations (120 / 180 / 240 / 360 / 480ms, scaled by Debug Speed) */
   --motion-speed-scale: 1;
-  --raw-duration-instant: calc(120ms * var(--motion-speed-scale));
-  --raw-duration-fast: calc(200ms * var(--motion-speed-scale));
-  --raw-duration-base: calc(340ms * var(--motion-speed-scale));
-  --raw-duration-slow: calc(560ms * var(--motion-speed-scale));
+  --raw-duration-micro: calc(120ms * var(--motion-speed-scale));
+  --raw-duration-instant: calc(180ms * var(--motion-speed-scale));
+  --raw-duration-fast: calc(240ms * var(--motion-speed-scale));
+  --raw-duration-base: calc(360ms * var(--motion-speed-scale));
+  --raw-duration-slow: calc(480ms * var(--motion-speed-scale));
 
   /* Raw Z-Index Elevation Ladder */
   --raw-z-base: 0;
@@ -110,7 +121,9 @@
   --raw-ratio-square: 1 / 1;
   --raw-ratio-mobile: 9 / 16;
 
-  /* Layout Grid Foundations */
+  /* Layout Grid Foundations (12-col desktop / 8-col tablet / 4-col mobile) */
   --raw-layout-max: 1200px;
-  --raw-layout-gutter: 24px;
+  --raw-layout-gutter: 32px;
+  --raw-layout-gutter-tablet: 24px;
+  --raw-layout-gutter-mobile: 20px;
 }

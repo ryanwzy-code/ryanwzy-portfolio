@@ -1,6 +1,6 @@
 import type { AppLang } from '../design-system/motion/MotionContext';
+import type { CollectionCategoryId } from '../data/taxonomy';
 
-export type ThinkingTab = 'essays' | 'notes' | 'logs' | 'archive';
 export type ContentStatus = 'planned' | 'draft' | 'ongoing' | 'published';
 
 export interface EssayEntry {
@@ -10,7 +10,7 @@ export interface EssayEntry {
   topic: string;
   excerpt: string;
   date: string;
-  readingTime: string;
+  readingTime?: string;
   status: ContentStatus;
   content?: string[];
 }
@@ -25,28 +25,20 @@ export interface NoteEntry {
 
 export interface LogEntry {
   id: string;
-  date: string;
+  period: string;
   project: string;
   title: string;
   summary: string;
   status: ContentStatus;
 }
 
-export type ArchiveCategoryId = 'places' | 'objects' | 'culture' | 'visuals' | 'experiences';
-
-export interface ArchiveCategory {
-  id: ArchiveCategoryId;
-  label: string;
-  description: string;
-}
-
-export interface ArchiveItem {
+export interface CollectionItem {
   id: string;
-  category: ArchiveCategoryId;
+  category: CollectionCategoryId;
   title: string;
   date: string;
   note: string;
-  tags: string[];
+  sourceUrl?: string;
   imageSrc?: string;
 }
 
@@ -54,116 +46,99 @@ export interface ThinkingData {
   eyebrow: string;
   title: string;
   lead: string;
-  tabs: Record<ThinkingTab, string>;
-  statusLabels: Record<ContentStatus, string>;
   essaysIntro: string;
   notesEmptyTitle: string;
   notesEmptyBody: string;
   logsIntro: string;
-  archiveIntro: string;
-  archiveEmptyTitle: string;
-  archiveEmptyBody: string;
+  collectionsEyebrow: string;
+  collectionsTitle: string;
+  collectionsLead: string;
+  collectionsEmptyTitle: string;
+  collectionsEmptyBody: string;
   essays: EssayEntry[];
   notes: NoteEntry[];
   logs: LogEntry[];
-  archiveCategories: ArchiveCategory[];
-  archiveItems: ArchiveItem[];
+  collections: CollectionItem[];
 }
 
 export const THINKING_BY_LANG: Record<AppLang, ThinkingData> = {
   en: {
-    eyebrow: 'Personal Archive · Writing & Ideas',
+    eyebrow: '02 / THINKING',
     title: 'Thinking',
-    lead: 'An evolving notebook on design, motion, technology, creative tools, and everyday observations. Planned topics are marked explicitly as drafts — nothing here is padded.',
-    tabs: {
-      essays: 'Essays',
-      notes: 'Notes',
-      logs: 'Logs',
-      archive: 'Archive',
-    },
-    statusLabels: {
-      planned: 'Coming Soon · Planned Topic',
-      draft: 'Draft in Progress',
-      ongoing: 'Ongoing Log',
-      published: 'Published',
-    },
+    lead: 'Essays, notes and working logs on design, technology, creativity and life.',
     essaysIntro:
-      'Long-form explorations currently in outline and drafting stages. Real published essays will replace these placeholders as they are written.',
-    notesEmptyTitle: 'Short observations — opening soon',
+      'Long-form topics currently in outline and drafting stages. Nothing is disguised as published until finished.',
+    notesEmptyTitle: 'No published notes yet',
     notesEmptyBody:
-      'A quiet stream for single thoughts on AI, software craft, design details, and quotes worth revisiting. No filler entries published yet.',
+      'Short observations on AI, software craft, interaction details, and references will appear here over time.',
     logsIntro:
-      'Working notes from ongoing builds, experiments, and workflow shifts.',
-    archiveIntro:
-      'A curated personal space for places, objects, films, books, visuals, and experiences that shape my taste — built as an editorial grid rather than a social feed.',
-    archiveEmptyTitle: 'Curation shelf ready — entries coming soon',
-    archiveEmptyBody:
-      'Select any category above. Real photographs, design objects, exhibitions, and reading notes will be added gradually over time.',
+      'Ongoing build logs tracking real software, geometry, and design-system experiments.',
+    collectionsEyebrow: 'COLLECTIONS',
+    collectionsTitle: 'Collections',
+    collectionsLead:
+      'A personal archive of places, objects, culture, visual references, and experiences worth keeping.',
+    collectionsEmptyTitle: 'Curation shelf ready — entries coming soon',
+    collectionsEmptyBody:
+      'Built as an editorial grid rather than a social feed. Genuine photographs, objects, books, and references will be curated here over time.',
     essays: [
       {
         id: 'beyond-motion-design',
         index: '01',
         title: 'Beyond Motion Design — What Happens When Designers Start Building?',
-        topic: 'The Future of Design',
+        topic: 'THE FUTURE OF DESIGN',
         excerpt:
           'How crossing from keyframes into working software changes the way a designer frames problems, constraints, and craft.',
-        date: 'Planned · 2027',
-        readingTime: 'Drafting',
+        date: '2027',
         status: 'planned',
       },
       {
         id: 'end-of-making-things',
         index: '02',
         title: 'The End of Making Things? — Creativity in the Age of AI.',
-        topic: 'AI & Society',
+        topic: 'AI & SOCIETY',
         excerpt:
           'When generation becomes cheap, where does authorship, taste, and the joy of making actually relocate?',
-        date: 'Planned · 2027',
-        readingTime: 'Drafting',
+        date: '2027',
         status: 'planned',
       },
       {
         id: 'designing-for-agents',
         index: '03',
         title: 'Designing for Agents — How AI Changes the Way We Interact With Software.',
-        topic: 'Creativity & Technology',
+        topic: 'CREATIVITY & TECH',
         excerpt:
           'Notes on moving beyond static screens toward intent, delegation, and interfaces shared between humans and agents.',
-        date: 'Planned · 2027',
-        readingTime: 'Drafting',
+        date: '2027',
         status: 'planned',
       },
       {
         id: 'what-makes-a-life-interesting',
         index: '04',
         title: 'What Makes a Life Interesting?',
-        topic: 'Life & Meaning',
+        topic: 'LIFE & MEANING',
         excerpt:
           'Curiosity, side quests, and resisting the pull of turning every interest into a metric.',
-        date: 'Planned · 2027',
-        readingTime: 'Drafting',
+        date: '2027',
         status: 'planned',
       },
       {
         id: 'personal-software-era',
         index: '05',
         title: 'The Personal Software Era.',
-        topic: 'Creativity & Technology',
+        topic: 'CREATIVITY & TECH',
         excerpt:
           'Why building tiny, hyper-specific utilities for an audience of one — like Formatto or AE scripts — is becoming a normal design habit.',
-        date: 'Planned · 2027',
-        readingTime: 'Drafting',
+        date: '2027',
         status: 'planned',
       },
       {
         id: 'living-between-cities',
         index: '06',
         title: 'Living Between Cities.',
-        topic: 'Psychology & Personal Growth',
+        topic: 'PERSONAL GROWTH',
         excerpt:
-          'Reflections on moving between Dalian, New York, and Shanghai — and how physical spaces quietly rewrite creative rhythm.',
-        date: 'Planned · 2027',
-        readingTime: 'Drafting',
+          'Reflections on studying in New York, working in Shanghai, and how physical environments quietly shape creative pace.',
+        date: '2027',
         status: 'planned',
       },
     ],
@@ -171,78 +146,55 @@ export const THINKING_BY_LANG: Record<AppLang, ThinkingData> = {
     logs: [
       {
         id: 'log-formatto',
-        date: '2026 – 2027',
+        period: '2026—NOW',
         project: 'Formatto',
-        title: 'Building a small macOS media utility',
+        title: 'Building a small native macOS media utility with AI-assisted coding',
         summary:
-          'Iterating on APNG/WebP/GIF/MP4 conversion, zoom/pan inspection, crop, and frame-by-frame review using AI-assisted Swift workflows.',
+          'Iterating on APNG / WebP / GIF / MP4 transcoding, zoom/pan viewport, visual crop, and frame-by-frame review using SwiftUI + Cursor / Codex.',
         status: 'ongoing',
       },
       {
-        id: 'log-ae-tools',
-        date: '2026',
-        project: 'AE Tools',
-        title: 'Parametric chamfer geometry across After Effects & the web',
+        id: 'log-chamferrig-web',
+        period: '2026—NOW',
+        project: 'ChamferRig',
+        title: 'Porting After Effects chamfer geometry math into CSS shape() & 9-slice SVG',
         summary:
-          'Porting the ChamferRig v1.1 vertex-rounding math from ExtendScript into a lightweight CSS shape() + 9-slice SVG system for this site.',
+          'Translating circular vertex fillets on 45° bevels from ExtendScript into zero-ResizeObserver browser tokens with live interactive controls.',
         status: 'ongoing',
       },
       {
-        id: 'log-ai-workflows',
-        date: '2026 – 2027',
-        project: 'Workflows',
-        title: 'Exploring AI-assisted design engineering',
+        id: 'log-portfolio-v02',
+        period: '2027',
+        project: 'Portfolio V02.1',
+        title: 'Unifying typography, brand identity marks, and 3 orthogonal style axes',
         summary:
-          'Testing where Cursor and coding agents accelerate prototyping, token governance, and small tool creation — and where human visual judgment remains essential.',
+          'Establishing clear separation between Theme (9 accents), Style (Editorial / Tactile / Chamfer), and Mode (Dark / Light) across every page.',
         status: 'ongoing',
       },
     ],
-    archiveCategories: [
-      { id: 'places', label: 'Places', description: 'Cities, architecture, spaces, and exhibitions.' },
-      { id: 'objects', label: 'Objects', description: 'Products, tools, hardware, and everyday design artifacts.' },
-      { id: 'culture', label: 'Culture', description: 'Films, music, books, and ideas worth returning to.' },
-      { id: 'visuals', label: 'Visuals', description: 'Photography, graphic references, and kinetic fragments.' },
-      { id: 'experiences', label: 'Experiences', description: 'Movement, travel, and moments outside the screen.' },
-    ],
-    archiveItems: [],
+    collections: [],
   },
   zh: {
-    eyebrow: '个人档案 · 写作与想法',
-    title: 'Thinking · 思考',
-    lead: '持续记录关于设计、动态、技术、自研工具与日常观察的个人笔记本。尚未成文的选题均明确标注为计划中，不伪装成已发布文章。',
-    tabs: {
-      essays: '长文 Essays',
-      notes: '随记 Notes',
-      logs: '实验日志 Logs',
-      archive: '灵感档案 Archive',
-    },
-    statusLabels: {
-      planned: '筹备中 · 待写选题',
-      draft: '草稿撰写中',
-      ongoing: '持续更新中',
-      published: '已发布',
-    },
-    essaysIntro:
-      '以下为正在构思与起草的长期选题，待真正完成后会逐步替换为完整文章。',
-    notesEmptyTitle: '短篇随记 — 即将开始记录',
-    notesEmptyBody:
-      '用于收藏关于 AI、产品细节、设计观察与值得回味的句子。目前保留空白结构，不填充虚假条目。',
-    logsIntro:
-      '记录正在进行的工具开发、创意编程实验与工作流探索进度。',
-    archiveIntro:
-      '按策展方式整理塑造个人审美的城市空间、器物、文化作品、视觉碎片与生活体验——不是社交媒体时间流，而是安静的个人收藏室。',
-    archiveEmptyTitle: '个人策展架已就绪 — 陆续收录真实收藏',
-    archiveEmptyBody:
-      '上方分类结构已建立，后续会逐步填入真实摄影、器物、展览与阅读记录，不伪造占位收藏。',
+    eyebrow: '02 / THINKING',
+    title: '思考',
+    lead: '关于设计、技术、创造力与生活的长篇写作、短篇随记与项目工作日志。',
+    essaysIntro: '以下为正在构思与撰稿中的长篇选题，完成前均明确标注为筹备中，不伪装已发布文章。',
+    notesEmptyTitle: '暂未发布随记',
+    notesEmptyBody: '关于 AI、软件体验、设计观察与值得留存的只言片语将在此持续积累。',
+    logsIntro: '记录正在进行中的独立软件、几何数学与设计系统真实实验进度。',
+    collectionsEyebrow: 'COLLECTIONS',
+    collectionsTitle: '个人收藏',
+    collectionsLead: '关于空间、器物、电影书籍、视觉参考与真实体验的个人策展档案。',
+    collectionsEmptyTitle: '收藏架已就绪 · 敬请期待',
+    collectionsEmptyBody: '采用编辑画册式网格而非社交媒体流，真实摄影、设计器物与展览笔记将逐步精选收录。',
     essays: [
       {
         id: 'beyond-motion-design',
         index: '01',
         title: 'Beyond Motion Design — 当设计师开始亲手构建软件',
         topic: '设计的未来',
-        excerpt: '从关键帧跨越到可运行的软件与原型后，设计师看待问题、约束与细节的方式会发生怎样的变化？',
-        date: '计划选题 · 2027',
-        readingTime: '筹备中',
+        excerpt: '当设计师从关键帧走向可运行软件，看待问题、约束与手艺的方式会发生什么变化？',
+        date: '2027',
         status: 'planned',
       },
       {
@@ -250,9 +202,8 @@ export const THINKING_BY_LANG: Record<AppLang, ThinkingData> = {
         index: '02',
         title: 'The End of Making Things? — AI 时代的创造力',
         topic: 'AI 与社会',
-        excerpt: '当生成变得廉价，作者性、审美判断以及「亲手做东西」的乐趣会迁移到哪里？',
-        date: '计划选题 · 2027',
-        readingTime: '筹备中',
+        excerpt: '当生成变得廉价，作者性、审美判断与亲手创造的乐趣正在迁往哪里？',
+        date: '2027',
         status: 'planned',
       },
       {
@@ -260,9 +211,8 @@ export const THINKING_BY_LANG: Record<AppLang, ThinkingData> = {
         index: '03',
         title: 'Designing for Agents — AI 如何重塑我们与软件的交互',
         topic: '创造力与技术',
-        excerpt: '从静态界面走向意图表达与任务委派：人与 Agent 共享的交互范式观察。',
-        date: '计划选题 · 2027',
-        readingTime: '筹备中',
+        excerpt: '从静态界面走向意图表达与任务委托，人与智能体共享的界面正在如何演变。',
+        date: '2027',
         status: 'planned',
       },
       {
@@ -270,29 +220,26 @@ export const THINKING_BY_LANG: Record<AppLang, ThinkingData> = {
         index: '04',
         title: 'What Makes a Life Interesting?',
         topic: '生活与意义',
-        excerpt: '关于好奇心、支线探索，以及如何避免把每一种热爱都异化成 KPI。',
-        date: '计划选题 · 2027',
-        readingTime: '筹备中',
+        excerpt: '好奇心、支线探索，以及如何抵御把所有热爱都量化成指标的惯性。',
+        date: '2027',
         status: 'planned',
       },
       {
         id: 'personal-software-era',
         index: '05',
-        title: 'The Personal Software Era · 个人软件时代',
+        title: 'The Personal Software Era — 个人软件时代',
         topic: '创造力与技术',
-        excerpt: '为什么为自己做一款极小、极精准的工具（如 Formatto 或 AE 脚本）正在成为设计师的新常态。',
-        date: '计划选题 · 2027',
-        readingTime: '筹备中',
+        excerpt: '为什么像 Formatto 或 AE 绑定脚本这样只为极小众需求打造的工具，正在成为设计师的新常态。',
+        date: '2027',
         status: 'planned',
       },
       {
         id: 'living-between-cities',
         index: '06',
-        title: 'Living Between Cities · 城市之间',
-        topic: '心理与成长',
-        excerpt: '在大连、纽约与上海之间迁徙的切身感受——物理空间如何悄然改写人的创作节奏。',
-        date: '计划选题 · 2027',
-        readingTime: '筹备中',
+        title: 'Living Between Cities — 穿行于不同城市之间',
+        topic: '心理学与成长',
+        excerpt: '在纽约求学与上海工作之间，不同城市的空间节奏如何潜移默化地影响创作。',
+        date: '2027',
         status: 'planned',
       },
     ],
@@ -300,39 +247,29 @@ export const THINKING_BY_LANG: Record<AppLang, ThinkingData> = {
     logs: [
       {
         id: 'log-formatto',
-        date: '2026 – 2027',
+        period: '2026—NOW',
         project: 'Formatto',
-        title: '打磨一款轻量 macOS 媒体工作台',
-        summary:
-          '持续迭代 APNG/WebP/GIF/MP4 格式转换、缩放平移、裁切与逐帧拉片体验，并记录借助 AI 辅助编程从设计稿走到原生软件的过程。',
+        title: '借助 AI 辅助编程构建轻量原生 macOS 媒体工具',
+        summary: '持续打磨 APNG / WebP / GIF / MP4 转换、缩放平移画布、可视化裁切与逐帧审片流程。',
         status: 'ongoing',
       },
       {
-        id: 'log-ae-tools',
-        date: '2026',
-        project: 'AE Tools',
-        title: '让 ChamferRig 参数化几何跨平台运行到 Web',
-        summary:
-          '把 After Effects 中 ChamferRig v1.1 的 8 顶点圆弧倒角算法移植到网站的 CSS shape() + 9-Slice SVG 描边系统中。',
+        id: 'log-chamferrig-web',
+        period: '2026—NOW',
+        project: 'ChamferRig',
+        title: '将 After Effects 倒角绑定几何移植到浏览器 CSS shape() 与九宫格描边',
+        summary: '把 ExtendScript 中 45° 斜切顶点的圆角数学公式无损迁移至 Web，实现零 ResizeObserver 的实时调参。',
         status: 'ongoing',
       },
       {
-        id: 'log-ai-workflows',
-        date: '2026 – 2027',
-        project: 'Workflows',
-        title: '探索 AI 辅助的设计工程工作流',
-        summary:
-          '记录 Cursor 等工具在设计系统治理、交互原型与自研小工具中的真实提效边界，以及视觉直觉不可替代的部分。',
+        id: 'log-portfolio-v02',
+        period: '2027',
+        project: 'Portfolio V02.1',
+        title: '统一字体层级、品牌图形标识与三套正交材质语言',
+        summary: '梳理 Theme（9 套配色）、Style（Editorial / Tactile / Chamfer）与 Mode（Dark / Light）的严格解耦。',
         status: 'ongoing',
       },
     ],
-    archiveCategories: [
-      { id: 'places', label: '空间 Places', description: '城市、建筑、空间与展览。' },
-      { id: 'objects', label: '器物 Objects', description: '产品、工具与日常设计物件。' },
-      { id: 'culture', label: '文化 Culture', description: '电影、音乐、书籍与值得反复阅读的观点。' },
-      { id: 'visuals', label: '视觉 Visuals', description: '摄影、平面灵感与动态视觉切片。' },
-      { id: 'experiences', label: '体验 Experiences', description: '运动、旅行与屏幕之外的真实体验。' },
-    ],
-    archiveItems: [],
+    collections: [],
   },
 };

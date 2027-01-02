@@ -1,6 +1,12 @@
-import { useState } from 'react';
-import { DesignSystemProvider, useDesignSystem } from './design-system/motion/MotionContext';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, AtSign, Check, Mail } from 'lucide-react';
+import {
+  DesignSystemProvider,
+  useDesignSystem,
+  type AppView,
+} from './design-system/motion/MotionContext';
 import { Button } from './design-system/primitives/Primitives';
+import { BrandLogo, ThemeMotif } from './design-system/identity/Identity';
 import { HomePage } from './features/HomePage';
 import { PortfolioCatalog } from './features/PortfolioCatalog';
 import { ThinkingPage } from './features/ThinkingPage';
@@ -13,12 +19,12 @@ import './App.css';
 
 const NAV_COPY = {
   en: {
-    work: 'Work',
-    thinking: 'Thinking',
-    playground: 'Playground',
-    about: 'About',
-    backToPlayground: '← Back to Playground',
-    labTag: 'Playground · Designing the System Behind the Experience',
+    work: 'WORK',
+    thinking: 'THINKING',
+    playground: 'PLAYGROUND',
+    about: 'ABOUT',
+    backToPlayground: 'Back to Playground',
+    labTag: 'PLAYGROUND · SYSTEMS · DESIGNING THE SYSTEM BEHIND THE EXPERIENCE',
     copiedWechat: 'WeChat ID copied',
   },
   zh: {
@@ -26,11 +32,39 @@ const NAV_COPY = {
     thinking: '思考',
     playground: '实验场',
     about: '关于',
-    backToPlayground: '← 返回 Playground',
-    labTag: 'Playground · Designing the System Behind the Experience',
+    backToPlayground: '返回 Playground',
+    labTag: 'PLAYGROUND · SYSTEMS · 个人设计实验室',
     copiedWechat: '已复制微信号',
   },
 } as const;
+
+const PAGE_META: Record<AppView, { title: string; description: string }> = {
+  home: {
+    title: 'Ryan Wang — Creative Technologist & Designer',
+    description:
+      'Design, motion, technology and ideas — personal digital space of Ryan Wang, Creative Technologist & Designer.',
+  },
+  work: {
+    title: 'Work — Ryan Wang',
+    description: 'Selected product experiences, motion systems, brand work, and creative technology.',
+  },
+  thinking: {
+    title: 'Thinking — Ryan Wang',
+    description: 'Essays, notes, working logs, and personal collections on design, technology, and life.',
+  },
+  playground: {
+    title: 'Playground — Ryan Wang',
+    description: 'Interactive experiments, independent creative tools, and design systems.',
+  },
+  about: {
+    title: 'About — Ryan Wang',
+    description: 'Background, career experience, capabilities, and printable bilingual resume.',
+  },
+  studio: {
+    title: 'Design System Lab — Ryan Wang',
+    description: 'Three-layer token architecture, 9 color themes, 3 material styles, and visual comparison matrix.',
+  },
+};
 
 function SocialDock({
   github,
@@ -58,11 +92,8 @@ function SocialDock({
 
   return (
     <div className="ds-social-dock" aria-label="Social links">
-      <span className="ds-social-trigger" aria-hidden="true" title="Social">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
-        </svg>
+      <span className="ds-social-trigger" aria-hidden="true" title="Contact & Social">
+        <AtSign size={15} strokeWidth={1.6} />
       </span>
 
       <div className="ds-social-icons">
@@ -75,9 +106,7 @@ function SocialDock({
             aria-label="GitHub"
             title="GitHub"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
-            </svg>
+            <BrandLogo id="github" size={16} framed={false} />
           </a>
         )}
 
@@ -90,11 +119,7 @@ function SocialDock({
             aria-label="LinkedIn"
             title="LinkedIn"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-              <rect x="2" y="9" width="4" height="12" />
-              <circle cx="4" cy="4" r="2" />
-            </svg>
+            <BrandLogo id="linkedin" size={16} framed={false} />
           </a>
         )}
 
@@ -107,11 +132,7 @@ function SocialDock({
             aria-label="Instagram"
             title="Instagram"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
+            <BrandLogo id="instagram" size={16} framed={false} />
           </a>
         )}
 
@@ -123,12 +144,11 @@ function SocialDock({
             aria-label={`WeChat: ${wechat}`}
             title={copied ? `${copiedLabel}: ${wechat}` : `WeChat: ${wechat}`}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M9.5 4C5.36 4 2 6.69 2 10c0 1.89 1.09 3.57 2.8 4.68L4 17.5l3.02-1.21c.78.2 1.61.31 2.48.31.34 0 .67-.02 1-.05" />
-              <path d="M15.5 9.5c-3.59 0-6.5 2.35-6.5 5.25S11.91 20 15.5 20c.74 0 1.45-.1 2.11-.29L20.5 21l-.74-2.34C21.14 17.72 22 16.32 22 14.75c0-2.9-2.91-5.25-6.5-5.25z" />
-              <circle cx="13.5" cy="14.2" r="0.7" fill="currentColor" stroke="none" />
-              <circle cx="17.5" cy="14.2" r="0.7" fill="currentColor" stroke="none" />
-            </svg>
+            {copied ? (
+              <Check size={14} strokeWidth={1.8} />
+            ) : (
+              <span className="ds-social-mono">WX</span>
+            )}
           </button>
         )}
 
@@ -136,88 +156,127 @@ function SocialDock({
           <a
             href={`mailto:${email}`}
             className="ds-social-icon-btn"
-            aria-label="Email"
+            aria-label={`Email: ${email}`}
             title={email}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-10 6L2 7" />
-            </svg>
+            <Mail size={15} strokeWidth={1.6} />
           </a>
         )}
       </div>
 
-      {copied && <span className="ds-social-toast">{copiedLabel}</span>}
+      {copied && (
+        <span className="ds-social-toast" role="status">
+          {copiedLabel}: {wechat}
+        </span>
+      )}
     </div>
   );
 }
 
-function PortfolioFoundation() {
-  const { view, setView, setActiveCaseId, lang } = useDesignSystem();
+function SiteFooter() {
+  const { lang, theme } = useDesignSystem();
+  const profile = getSiteProfile(lang);
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="ds-site-footer no-print">
+      <div className="ds-footer-left">
+        <span className="ds-footer-brand">
+          <ThemeMotif theme={theme} size={12} />
+          <strong>{profile.name}</strong>
+        </span>
+        <span className="ds-footer-role">{profile.role}</span>
+      </div>
+      <div className="ds-footer-right">
+        <nav className="ds-footer-links" aria-label="External links">
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a href={profile.instagram} target="_blank" rel="noreferrer">
+            Instagram
+          </a>
+        </nav>
+        <span className="ds-footer-copy ds-num">© {year}</span>
+      </div>
+    </footer>
+  );
+}
+
+function AppShell() {
+  const { view, setView, setActiveCaseId, lang, theme } = useDesignSystem();
   const profile = getSiteProfile(lang);
   const nav = NAV_COPY[lang];
 
-  const navigate = (next: 'home' | 'work' | 'thinking' | 'playground' | 'about') => {
+  useEffect(() => {
+    const meta = PAGE_META[view];
+    document.title = meta.title;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+  }, [view, lang]);
+
+  const navigate = (next: AppView) => {
     setActiveCaseId(null);
     setView(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const isPlaygroundActive = view === 'playground' || view === 'studio';
-
   return (
-    <div className={`ds-shell ${view === 'studio' ? 'ds-shell-studio' : ''}`}>
-      <header className="ds-nav no-print">
+    <div id="top" className="ds-app-shell">
+      <header className="ds-header no-print">
         <a
           href="#top"
           className="ds-brand"
+          aria-current={view === 'home' ? 'page' : undefined}
           onClick={(e) => {
             e.preventDefault();
             navigate('home');
           }}
         >
+          <ThemeMotif theme={theme} size={13} />
           <span>ryanwzy.</span>
         </a>
 
-        <nav className="ds-nav-links" aria-label="Primary navigation">
+        <nav className="ds-nav" aria-label="Primary">
           <button
             type="button"
-            className="ds-nav-item"
+            className="ds-nav-btn"
             data-active={view === 'work' || undefined}
+            aria-current={view === 'work' ? 'page' : undefined}
             onClick={() => navigate('work')}
           >
-            {view === 'work' && <span className="ds-nav-dot" aria-hidden="true" />}
-            <span>{nav.work}</span>
+            {nav.work}
           </button>
-
           <button
             type="button"
-            className="ds-nav-item"
+            className="ds-nav-btn"
             data-active={view === 'thinking' || undefined}
+            aria-current={view === 'thinking' ? 'page' : undefined}
             onClick={() => navigate('thinking')}
           >
-            {view === 'thinking' && <span className="ds-nav-dot" aria-hidden="true" />}
-            <span>{nav.thinking}</span>
+            {nav.thinking}
           </button>
-
           <button
             type="button"
-            className="ds-nav-item"
-            data-active={isPlaygroundActive || undefined}
+            className="ds-nav-btn"
+            data-active={view === 'playground' || view === 'studio' || undefined}
+            aria-current={view === 'playground' || view === 'studio' ? 'page' : undefined}
             onClick={() => navigate('playground')}
           >
-            {isPlaygroundActive && <span className="ds-nav-dot" aria-hidden="true" />}
-            <span>{nav.playground}</span>
+            {nav.playground}
           </button>
-
           <button
             type="button"
-            className="ds-nav-item"
+            className="ds-nav-btn"
             data-active={view === 'about' || undefined}
+            aria-current={view === 'about' ? 'page' : undefined}
             onClick={() => navigate('about')}
           >
-            {view === 'about' && <span className="ds-nav-dot" aria-hidden="true" />}
-            <span>{nav.about}</span>
+            {nav.about}
           </button>
 
           <span className="ds-nav-sep" aria-hidden="true" />
@@ -233,37 +292,27 @@ function PortfolioFoundation() {
         </nav>
       </header>
 
-      {view === 'studio' ? (
-        <main id="studio">
-          <div className="ds-studio-return-bar no-print">
-            <Button variant="ghost" onClick={() => navigate('playground')}>
-              {nav.backToPlayground}
-            </Button>
-            <span className="ds-muted">{nav.labTag}</span>
+      <main className="ds-main">
+        {view === 'home' && <HomePage />}
+        {view === 'work' && <PortfolioCatalog />}
+        {view === 'thinking' && <ThinkingPage />}
+        {view === 'playground' && <PlaygroundPage />}
+        {view === 'about' && <AboutPage />}
+        {view === 'studio' && (
+          <div className="ds-studio-wrapper">
+            <div className="ds-studio-return-bar no-print">
+              <Button variant="ghost" onClick={() => navigate('playground')}>
+                <ArrowLeft size={14} strokeWidth={1.6} />
+                {nav.backToPlayground}
+              </Button>
+              <span className="ds-studio-return-label">{nav.labTag}</span>
+            </div>
+            <StudioWorkbench />
           </div>
-          <StudioWorkbench />
-        </main>
-      ) : view === 'work' ? (
-        <main id="work-root">
-          <PortfolioCatalog />
-        </main>
-      ) : view === 'thinking' ? (
-        <main id="thinking">
-          <ThinkingPage />
-        </main>
-      ) : view === 'playground' ? (
-        <main id="playground">
-          <PlaygroundPage />
-        </main>
-      ) : view === 'about' ? (
-        <main id="about">
-          <AboutPage />
-        </main>
-      ) : (
-        <main id="top">
-          <HomePage />
-        </main>
-      )}
+        )}
+      </main>
+
+      {view !== 'studio' && <SiteFooter />}
 
       <AppearanceBar />
     </div>
@@ -273,7 +322,7 @@ function PortfolioFoundation() {
 export default function App() {
   return (
     <DesignSystemProvider>
-      <PortfolioFoundation />
+      <AppShell />
     </DesignSystemProvider>
   );
 }

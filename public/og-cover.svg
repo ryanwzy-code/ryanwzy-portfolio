@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0c0c0b" />
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#232320" stroke-width="1" />
+  <line x1="48" y1="128" x2="1152" y2="128" stroke="#232320" stroke-width="1" />
+  <text x="88" y="96" fill="#c8ff4d" font-family="ui-monospace, Menlo, monospace" font-size="16" letter-spacing="2">RYANWZY. · PERSONAL DIGITAL SPACE</text>
+  <text x="1112" y="96" text-anchor="end" fill="#9d9d96" font-family="ui-monospace, Menlo, monospace" font-size="16">SHANGHAI · 2027</text>
+  <text x="88" y="290" fill="#f8f8f7" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="68" font-weight="500" letter-spacing="-2">Ryan Wang</text>
+  <text x="88" y="352" fill="#c8ff4d" font-family="ui-monospace, Menlo, monospace" font-size="24">Creative Technologist &amp; Designer</text>
+  <text x="88" y="430" fill="#c9c9c3" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, sans-serif" font-size="26">Designing experiences. Exploring possibilities.</text>
+  <line x1="48" y1="510" x2="1152" y2="510" stroke="#232320" stroke-width="1" />
+  <text x="88" y="552" fill="#9d9d96" font-family="ui-monospace, Menlo, monospace" font-size="16">WORK · THINKING · PLAYGROUND · ABOUT</text>
+  <text x="1112" y="552" text-anchor="end" fill="#f8f8f7" font-family="ui-monospace, Menlo, monospace" font-size="16">ryanwzy-portfolio.vercel.app</text>
+</svg>

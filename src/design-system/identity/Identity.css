@@ -1,0 +1,104 @@
+/* ============================================================================
+ * BRAND, PROJECT, CATEGORY & THEME GRAPHIC IDENTITY
+ * Strictly consumes Layer 2/3 semantic tokens (zero raw hex / --raw-*).
+ * ============================================================================ */
+
+.ds-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  vertical-align: top;
+}
+
+.ds-brand-logo[data-size='16'] {
+  width: 20px;
+  height: 20px;
+}
+
+.ds-brand-logo[data-size='18'] {
+  width: 22px;
+  height: 22px;
+}
+
+.ds-brand-logo[data-size='20'] {
+  width: 26px;
+  height: 26px;
+}
+
+.ds-brand-logo[data-size='24'] {
+  width: 32px;
+  height: 32px;
+}
+
+.ds-brand-logo[data-size='32'] {
+  width: 40px;
+  height: 40px;
+}
+
+.ds-brand-logo.is-framed {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--badge-radius);
+  clip-path: var(--clip-badge);
+}
+
+.ds-brand-logo-mask {
+  width: 68%;
+  height: 68%;
+  display: block;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.ds-brand-logo-img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  display: block;
+  border-radius: var(--badge-radius);
+}
+
+.ds-brand-logo-text {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+
+.ds-brand-logo[data-size='32'] .ds-brand-logo-text {
+  font-size: var(--type-meta-size);
+}
+
+.ds-project-mark {
+  display: block;
+  color: var(--text-primary);
+}
+
+.ds-mark-accent {
+  color: var(--action-accent-text);
+}
+
+.ds-mark-accent-stroke {
+  stroke: var(--action-accent-text);
+}
+
+.ds-cat-symbol {
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--action-accent-text);
+}
+
+.ds-theme-motif {
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--action-accent-text);
+}

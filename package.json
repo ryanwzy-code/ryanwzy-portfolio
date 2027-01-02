@@ -17,6 +17,7 @@
     "check:all": "npm run sync:themes && npm run sync:notion && npm run scan:usage && npm run check:ds && npm run build"
   },
   "dependencies": {
+    "lucide-react": "^1.98.0",
     "motion": "^12.23.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"

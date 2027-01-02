@@ -1,650 +1,448 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUpRight, ExternalLink, LayoutGrid, List } from 'lucide-react';
 import { useDesignSystem } from '../design-system/motion/MotionContext';
 import { BEZIER_TOKENS, scaledBezier } from '../design-system/motion/tokens';
-import {
-  getCatalogItems,
-  MOTION_FILTER_TAGS,
-  type CatalogItem,
-  type MotionFilterTag,
-} from '../content/catalog';
+import { getCatalogItems } from '../content/catalog';
 import { CASE_PREVIEWS, CASE_STUDY_IDS } from '../content/cases';
 import {
-  Badge,
   Button,
   Card,
   Divider,
   SegmentedControl,
   Tag,
-  TypewriterText,
 } from '../design-system/primitives/Primitives';
-import { MediaGrid, ProjectTile, SectionHeader } from '../design-system/containers/Containers';
+import { SectionHeader } from '../design-system/containers/Containers';
+import { BrandLogo, CategorySymbol } from '../design-system/identity/Identity';
+import {
+  CANONICAL_PROJECTS,
+  formatProjectMeta,
+  STATUS_LABELS,
+  WORK_CATEGORIES,
+  WORK_CATEGORY_ORDER,
+  type WorkCategoryId,
+} from '../data/taxonomy';
 import { FireflyCaseStudy } from './FireflyCaseStudy';
 import { FormattoCaseStudy } from './FormattoCaseStudy';
 import { CaseStudyView } from './CaseStudyView';
 import './PortfolioCatalog.css';
 
 const INTERACTIVE_CASES = new Set<string>(CASE_STUDY_IDS);
-
-type WorkDirectionId = 'all' | 'product-experience' | 'motion-systems' | 'creative-tech';
-
-const PRODUCT_IDS = ['firefly', 'ant-fortune', 'pixcake', 'dora-ai'] as const;
-const MOTION_SYSTEM_IDS = ['tiktok', 'gtn9', 'masoomake', 'flipos', 'bestar', 'jollying', 'ca22'] as const;
+const FEATURED_IDS = ['firefly', 'tiktok', 'formatto'] as const;
+const INDEX_IDS = [
+  'ant-fortune',
+  'pixcake',
+  'dora-ai',
+  'gtn9',
+  'masoomake',
+  'flipos',
+  'bestar',
+  'jollying',
+  'ca22',
+  'playground-3d',
+  'repo-proposals',
+] as const;
 const AE_TOOL_IDS = ['chamferrig', 'chamfergrid', 'glassfx', 'gridwarp', 'cosmic'] as const;
-const LAB_IDS = ['playground-3d', 'repo-proposals'] as const;
 
-const WORK_UI_COPY = {
+type WorkFilterId = 'all' | WorkCategoryId;
+type IndexLayoutMode = 'rows' | 'grid';
+
+const WORK_COPY = {
   en: {
-    badge: 'Work · Professional Index',
-    heading: 'Selected & Complete Work',
-    subhead:
-      'Organized across three practices: product experience & interaction, brand motion & visual systems, and creative technology.',
-    all: 'All Directions',
-    tags: 'Filter',
-    openCase: 'Open Case',
-    github: 'GitHub',
-    docs: 'Docs',
-    directions: {
-      'product-experience': {
-        index: '01',
-        label: 'Product & Experience',
-        description:
-          'How interaction design, motion states, and 3D presentation work together inside digital products.',
-      },
-      'motion-systems': {
-        index: '02',
-        label: 'Motion & Visual Systems',
-        description:
-          'Brand launch films, kinetic identities, campaign narratives, and modular video template systems.',
-      },
-      'creative-tech': {
-        index: '03',
-        label: 'Creative Technology',
-        description:
-          'Independent software utilities, native After Effects plugins & scripts, and 3D / real-time visual R&D.',
-      },
-    },
-    fireflyLead: {
-      eyebrow: 'Flagship Product Experience · NIO',
-      role: 'Senior Motion Designer · Nov 2024 – Sep 2026',
-      points: [
-        'Multi-stage journey interactions & Lumo emotional feedback across the Firefly app',
-        'Real-time car-control loop states & tactile confirmation patterns',
-        'Blender → Unity 3D vehicle color, material & HDR visual presentation',
-      ],
-      cta: 'Explore Interactive Case →',
-    },
-    tiktokLead: {
-      eyebrow: 'Global Platform Motion System · TikTok',
-      role: 'Senior Motion Designer · Apr 2023 – Nov 2024',
-      chapters: [
-        '01 Brand & Team Reel',
-        '02 Promotion & Campaigns',
-        '03 Product Interaction',
-        '04 Templates & Trust & Safety',
-      ],
-      cta: 'Open 4-Chapter Case →',
-    },
-    formattoLead: {
-      eyebrow: 'Independent Software · macOS Native',
-      status: 'In Development · Experimental',
-      title: 'Formatto — A Small Utility for Working with Media',
-      summary:
-        'A focused macOS media conversion and inspection workspace for APNG, WebP, GIF, and MP4 — combining zoom/pan preview, crop, and frame-by-frame review, built through AI-assisted Swift workflows.',
-      cta: 'Read Product Case Study →',
-    },
-    toolsCollection: {
-      eyebrow: 'Creative Tools & Workflow Experiments',
-      summary:
-        'Not just using tools to animate, but building native C++ plugins and parametric rigging scripts that reshape my own motion workflow.',
-      openPlayground: 'Inspect Full Tool Specs in Playground →',
-    },
-    labSubhead: '3D & Creative Lab',
+    eyebrow: '01 / WORK',
+    title: 'Selected Work',
+    description: 'Product experiences, motion systems, brand storytelling, and creative technology.',
+    all: 'ALL',
+    featuredEyebrow: 'FEATURED',
+    featuredTitle: 'Flagship Projects',
+    indexEyebrow: 'PROJECT INDEX',
+    indexTitle: 'Selected & Complete Archive',
+    toolsEyebrow: 'CREATIVE TECH · TOOLS',
+    toolsTitle: 'After Effects Plugins & Parametric Scripts',
+    toolsDesc:
+      'Native C++ plugins and ExtendScript rigs built to expand motion design workflows.',
+    viewCase: 'View Case Study',
+    inspectTools: 'Inspect Specs in Playground',
+    rows: 'Rows',
+    grid: 'Grid',
   },
   zh: {
-    badge: '作品 · 专业索引',
-    heading: '全部作品与项目',
-    subhead: '按三条核心脉络组织：产品体验与交互、品牌动态与视觉系统、以及创意技术与自研工具。',
-    all: '全部方向',
-    tags: '筛选',
-    openCase: '查看案例',
-    github: 'GitHub',
-    docs: '文档',
-    directions: {
-      'product-experience': {
-        index: '01',
-        label: '产品与体验',
-        description: '展示产品体验、交互反馈、动态语言与 3D 表现如何共同构成完整的数字产品感受。',
-      },
-      'motion-systems': {
-        index: '02',
-        label: '动态与视觉系统',
-        description: '品牌发布影片、动态识别系统、全球营销宣发以及可复用的模块化视频模板。',
-      },
-      'creative-tech': {
-        index: '03',
-        label: '创意技术',
-        description: '独立桌面软件、原生 After Effects 插件脚本，以及 3D 与创意实验研究。',
-      },
-    },
-    fireflyLead: {
-      eyebrow: '代表性产品体验案例 · 蔚来 NIO',
-      role: '资深动态设计师 · 2024/11 – 2026/09',
-      points: [
-        '覆盖多阶段用户旅程的 Lumo 情感化交互与仪式感反馈',
-        '高频车控状态循环动效，帮助用户清晰理解操作与车辆状态',
-        '打通 Blender → Unity 的 3D 车型车漆、材质与 HDR 视觉表现',
-      ],
-      cta: '进入交互式案例 →',
-    },
-    tiktokLead: {
-      eyebrow: '国际化平台动态系统 · TikTok',
-      role: '高级动态设计师 · 2023/04 – 2024/11',
-      chapters: [
-        '01 品牌与团队 Reel',
-        '02 推广与活动宣发',
-        '03 产品交互演示',
-        '04 模板系统与 Trust & Safety',
-      ],
-      cta: '查看 4 章节完整案例 →',
-    },
-    formattoLead: {
-      eyebrow: '独立软件 · 原生 macOS',
-      status: '开发中 · 实验项目',
-      title: 'Formatto — 面向创作者的轻量媒体工作台',
-      summary:
-        '围绕 APNG / WebP / GIF / MP4 的轻量桌面转换与审片工具，集缩放平移预览、可视化裁切与逐帧拉片于一体，借助 AI 辅助 Swift 工作流从设计想法走向可运行软件。',
-      cta: '阅读产品案例拆解 →',
-    },
-    toolsCollection: {
-      eyebrow: 'Creative Tools & Workflow Experiments · 自研创作工具集',
-      summary: '不止使用工具创作，也通过自研原生 C++ 插件与参数化绑定脚本改变自己的动态制作流程。',
-      openPlayground: '前往 Playground 查看完整工具说明 →',
-    },
-    labSubhead: '3D 与视觉实验档案',
+    eyebrow: '01 / WORK',
+    title: '精选作品',
+    description: '产品体验、动态系统、品牌视觉叙事与创意技术实践。',
+    all: '全部',
+    featuredEyebrow: 'FEATURED',
+    featuredTitle: '重点案例',
+    indexEyebrow: 'PROJECT INDEX',
+    indexTitle: '完整项目索引',
+    toolsEyebrow: 'CREATIVE TECH · 自研工具',
+    toolsTitle: 'After Effects 原生插件与脚本',
+    toolsDesc: '为拓展日常动态设计工作流而构建的原生 C++ 插件与参数化绑定脚本。',
+    viewCase: '查看案例详情',
+    inspectTools: '在 Playground 查看详细规格',
+    rows: '列表',
+    grid: '画廊',
   },
-} as const;
-
-function ToolCompactCard({
-  item,
-  githubLabel,
-  docsLabel,
-}: {
-  item: CatalogItem;
-  githubLabel: string;
-  docsLabel: string;
-}) {
-  const preview = CASE_PREVIEWS[item.id];
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <Card
-      className="work-tool-row"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {preview && (
-        <div className="work-tool-thumb">
-          <img src={preview.poster} alt={item.title} loading="lazy" />
-        </div>
-      )}
-      <div className="work-tool-info">
-        <div className="work-tool-head">
-          <h4>{item.title}</h4>
-          <Tag tone="subtle">{item.tags[0]?.label ?? item.category}</Tag>
-        </div>
-        <p className="ds-muted work-tool-summary">
-          {hovered ? <TypewriterText text={item.summary} active={hovered} /> : item.category}
-        </p>
-      </div>
-      <div className="work-tool-links">
-        {item.docHref && (
-          <a
-            href={item.docHref}
-            target="_blank"
-            rel="noreferrer"
-            className="cat-link"
-            aria-label={`${item.title} ${docsLabel}`}
-          >
-            {docsLabel} ↗
-          </a>
-        )}
-        {item.href && (
-          <a
-            href={item.href}
-            target="_blank"
-            rel="noreferrer"
-            className="cat-link"
-            aria-label={`${item.title} ${githubLabel}`}
-          >
-            {githubLabel} ↗
-          </a>
-        )}
-      </div>
-    </Card>
-  );
-}
+};
 
 export function PortfolioCatalog() {
-  const { speed, lang, activeCaseId, setActiveCaseId, setView } = useDesignSystem();
-  const [activeDirection, setActiveDirection] = useState<WorkDirectionId>('all');
-  const [activeTag, setActiveTag] = useState<MotionFilterTag | null>(null);
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const savedScrollYRef = useRef<number | null>(null);
+  const { activeCaseId, setActiveCaseId, setView, speed, lang } = useDesignSystem();
+  const [filter, setFilter] = useState<WorkFilterId>('all');
+  const [layoutMode, setLayoutMode] = useState<IndexLayoutMode>('rows');
 
-  const ui = WORK_UI_COPY[lang];
+  const copy = WORK_COPY[lang];
   const catalogItems = getCatalogItems(lang);
-  const byId = new Map(catalogItems.map((i) => [i.id, i]));
+  const byId = new Map(catalogItems.map((item) => [item.id, item]));
 
-  const handleOpenCase = (id: string) => {
-    savedScrollYRef.current = window.scrollY;
-    setActiveCaseId(id);
-    window.requestAnimationFrame(() => {
-      sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+  const openCase = (id: string) => {
+    if (id === 'formatto' || INTERACTIVE_CASES.has(id)) {
+      setActiveCaseId(id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
-  const handleCloseCase = () => {
-    setActiveCaseId(null);
-    const targetY = savedScrollYRef.current;
-    window.setTimeout(() => {
-      if (targetY !== null) {
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
-      } else {
-        sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 60);
-  };
+  const closeCase = () => setActiveCaseId(null);
 
-  const fireflyItem = byId.get('firefly');
-  const tiktokItem = byId.get('tiktok');
-  const productPeers = PRODUCT_IDS.filter((id) => id !== 'firefly')
-    .map((id) => byId.get(id))
-    .filter((x): x is CatalogItem => Boolean(x));
+  const visibleFeatured = FEATURED_IDS.filter((id) => {
+    const meta = CANONICAL_PROJECTS[id];
+    return filter === 'all' || meta.category === filter;
+  });
 
-  const motionPeersAll = MOTION_SYSTEM_IDS.filter((id) => id !== 'tiktok')
-    .map((id) => byId.get(id))
-    .filter((x): x is CatalogItem => Boolean(x));
+  const visibleIndex = INDEX_IDS.filter((id) => {
+    const meta = CANONICAL_PROJECTS[id];
+    return filter === 'all' || meta.category === filter;
+  });
 
-  const motionPeers = activeTag
-    ? motionPeersAll.filter((i) => i.filterTags?.includes(activeTag))
-    : motionPeersAll;
-
-  const aeTools = AE_TOOL_IDS.map((id) => byId.get(id)).filter((x): x is CatalogItem => Boolean(x));
-  const labItems = LAB_IDS.map((id) => byId.get(id)).filter((x): x is CatalogItem => Boolean(x));
-
-  const showProduct = activeDirection === 'all' || activeDirection === 'product-experience';
-  const showMotion = activeDirection === 'all' || activeDirection === 'motion-systems';
-  const showTech = activeDirection === 'all' || activeDirection === 'creative-tech';
+  const showTools = filter === 'all' || filter === 'creative-tech';
 
   return (
-    <section id="work" ref={sectionRef} className="ds-section work-page">
-      <AnimatePresence mode="wait">
-        {activeCaseId === 'firefly' ? (
-          <motion.div
-            key="firefly-case-detail"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
-          >
-            <FireflyCaseStudy onClose={handleCloseCase} />
-          </motion.div>
-        ) : activeCaseId === 'formatto' ? (
-          <motion.div
-            key="formatto-case-detail"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
-          >
-            <FormattoCaseStudy onClose={handleCloseCase} />
-          </motion.div>
-        ) : activeCaseId ? (
-          <motion.div
-            key={`case-detail-${activeCaseId}`}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
-          >
-            <CaseStudyView caseId={activeCaseId} onClose={handleCloseCase} />
-          </motion.div>
-        ) : (
-          <motion.div
-            key={`work-index-${lang}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
-          >
-            <SectionHeader badge={ui.badge} title={ui.heading} description={ui.subhead} />
+    <AnimatePresence mode="wait">
+      {activeCaseId ? (
+        <motion.div
+          key={`case-${activeCaseId}`}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{
+            opacity: 1,
+            y: 0,
+            transition: scaledBezier(BEZIER_TOKENS.breath, speed),
+          }}
+          exit={{
+            opacity: 0,
+            y: -8,
+            transition: scaledBezier(BEZIER_TOKENS.exit, speed),
+          }}
+        >
+          {activeCaseId === 'firefly' ? (
+            <FireflyCaseStudy onClose={closeCase} />
+          ) : activeCaseId === 'formatto' ? (
+            <FormattoCaseStudy onClose={closeCase} />
+          ) : (
+            <CaseStudyView caseId={activeCaseId} onClose={closeCase} />
+          )}
+        </motion.div>
+      ) : (
+        <motion.div
+          key="work-index"
+          className="wk-page"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{
+            opacity: 1,
+            y: 0,
+            transition: scaledBezier(BEZIER_TOKENS.breath, speed),
+          }}
+          exit={{
+            opacity: 0,
+            y: -6,
+            transition: scaledBezier(BEZIER_TOKENS.exit, speed),
+          }}
+        >
+          <SectionHeader
+            eyebrow={copy.eyebrow}
+            symbol="work"
+            title={copy.title}
+            description={copy.description}
+            showDivider
+            showThemeMotif
+          />
 
-            <div className="cat-filter-bar">
-              <SegmentedControl
-                ariaLabel="Filter work directions"
-                value={activeDirection}
-                onChange={setActiveDirection}
-                options={[
-                  { value: 'all', label: ui.all },
-                  {
-                    value: 'product-experience',
-                    label: `01 · ${ui.directions['product-experience'].label}`,
-                  },
-                  {
-                    value: 'motion-systems',
-                    label: `02 · ${ui.directions['motion-systems'].label}`,
-                  },
-                  {
-                    value: 'creative-tech',
-                    label: `03 · ${ui.directions['creative-tech'].label}`,
-                  },
-                ]}
-              />
+          {/* Canonical 4-Category Filter Bar */}
+          <div className="wk-toolbar">
+            <SegmentedControl
+              ariaLabel="Filter work by canonical category"
+              value={filter}
+              onChange={(v) => setFilter(v)}
+              options={[
+                { value: 'all', label: copy.all },
+                ...WORK_CATEGORY_ORDER.map((catId) => ({
+                  value: catId,
+                  label: lang === 'zh' ? WORK_CATEGORIES[catId].zh : WORK_CATEGORIES[catId].en,
+                })),
+              ]}
+            />
+
+            <div className="wk-view-toggle" role="group" aria-label="Project index layout">
+              <Button
+                variant={layoutMode === 'rows' ? 'primary' : 'ghost'}
+                onClick={() => setLayoutMode('rows')}
+                aria-label={copy.rows}
+              >
+                <List size={14} strokeWidth={1.6} />
+                <span>{copy.rows}</span>
+              </Button>
+              <Button
+                variant={layoutMode === 'grid' ? 'primary' : 'ghost'}
+                onClick={() => setLayoutMode('grid')}
+                aria-label={copy.grid}
+              >
+                <LayoutGrid size={14} strokeWidth={1.6} />
+                <span>{copy.grid}</span>
+              </Button>
             </div>
+          </div>
 
-            <div className="cat-pillars-stack">
-              {/* 01 — PRODUCT & EXPERIENCE */}
-              {showProduct && (
-                <div className="cat-pillar-block">
-                  <div className="cat-pillar-head">
-                    <span className="home-eyebrow">
-                      {ui.directions['product-experience'].index} — {ui.directions['product-experience'].label}
-                    </span>
-                    <h3>{ui.directions['product-experience'].label}</h3>
-                    <p className="ds-muted">{ui.directions['product-experience'].description}</p>
-                  </div>
+          {/* TIER 1 — FEATURED FLAGSHIP PROJECTS */}
+          {visibleFeatured.length > 0 && (
+            <section className="wk-section">
+              <div className="wk-subhead">
+                <span className="wk-eyebrow">{copy.featuredEyebrow}</span>
+                <h3>{copy.featuredTitle}</h3>
+              </div>
 
-                  {/* Narrative Lead Spotlight: Firefly / NIO */}
-                  {fireflyItem && (
+              <div className="wk-featured-list">
+                {visibleFeatured.map((id) => {
+                  const meta = CANONICAL_PROJECTS[id];
+                  const poster =
+                    id === 'formatto'
+                      ? '/assets/previews/formatto.jpg'
+                      : CASE_PREVIEWS[id]?.poster ?? `/assets/previews/${id}.jpg`;
+
+                  return (
                     <Card
-                      className="work-spotlight-card"
-                      onClick={() => handleOpenCase('firefly')}
+                      key={id}
+                      className="wk-featured-card"
                       role="button"
                       tabIndex={0}
+                      onClick={() => openCase(id)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          handleOpenCase('firefly');
+                          openCase(id);
                         }
                       }}
                     >
-                      <div className="work-spotlight-media">
-                        <img
-                          src={CASE_PREVIEWS.firefly.poster}
-                          alt={fireflyItem.title}
-                          loading="lazy"
-                        />
+                      <div className="wk-featured-media">
+                        <img src={poster} alt={meta.title} loading="lazy" />
                       </div>
-                      <div className="work-spotlight-body">
-                        <div className="work-spotlight-meta">
-                          <Badge emphasis="accent">{ui.fireflyLead.eyebrow}</Badge>
-                          <span className="ds-muted ds-num">{fireflyItem.year}</span>
-                        </div>
-                        <h4>{fireflyItem.title}</h4>
-                        <p className="work-spotlight-role">{ui.fireflyLead.role}</p>
-                        <ul className="work-spotlight-list">
-                          {ui.fireflyLead.points.map((pt, idx) => (
-                            <li key={idx}>{pt}</li>
-                          ))}
-                        </ul>
-                        <span className="work-spotlight-cta">{ui.fireflyLead.cta}</span>
-                      </div>
-                    </Card>
-                  )}
 
-                  <MediaGrid columns={3}>
-                    {productPeers.map((item) => {
-                      const preview = CASE_PREVIEWS[item.id];
-                      return (
-                        <ProjectTile
-                          key={item.id}
-                          title={item.title}
-                          year={item.year}
-                          category={item.category}
-                          summary={item.summary}
-                          tags={item.tags}
-                          mediaSrc={preview?.poster}
-                          previewVideoSrc={preview?.video}
-                          actionLabel={ui.openCase}
-                          onOpen={
-                            INTERACTIVE_CASES.has(item.id)
-                              ? () => handleOpenCase(item.id)
-                              : undefined
-                          }
-                        />
-                      );
-                    })}
-                  </MediaGrid>
-                </div>
-              )}
-
-              {/* 02 — MOTION & VISUAL SYSTEMS */}
-              {showMotion && (
-                <div className="cat-pillar-block">
-                  <div className="cat-pillar-head">
-                    <span className="home-eyebrow">
-                      {ui.directions['motion-systems'].index} — {ui.directions['motion-systems'].label}
-                    </span>
-                    <h3>{ui.directions['motion-systems'].label}</h3>
-                    <p className="ds-muted">{ui.directions['motion-systems'].description}</p>
-                  </div>
-
-                  {/* Narrative Lead Spotlight: TikTok Overseas Operations (4 Chapters) */}
-                  {tiktokItem && (
-                    <Card
-                      className="work-spotlight-card"
-                      onClick={() => handleOpenCase('tiktok')}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          handleOpenCase('tiktok');
-                        }
-                      }}
-                    >
-                      <div className="work-spotlight-media">
-                        <img
-                          src={CASE_PREVIEWS.tiktok.poster}
-                          alt={tiktokItem.title}
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="work-spotlight-body">
-                        <div className="work-spotlight-meta">
-                          <Badge>{ui.tiktokLead.eyebrow}</Badge>
-                          <span className="ds-muted ds-num">{tiktokItem.year}</span>
-                        </div>
-                        <h4>{tiktokItem.title}</h4>
-                        <p className="work-spotlight-role">{ui.tiktokLead.role}</p>
-                        <div className="work-chapter-pills">
-                          {ui.tiktokLead.chapters.map((ch) => (
-                            <Tag key={ch} tone="subtle">
-                              {ch}
+                      <div className="wk-featured-body">
+                        <div className="wk-featured-top">
+                          <div className="wk-brand-pair">
+                            <BrandLogo id={meta.brandId} size={32} />
+                            <span className="wk-meta ds-num">
+                              {formatProjectMeta(meta.category, meta.year, lang)}
+                            </span>
+                          </div>
+                          {id === 'formatto' && (
+                            <Tag kind="status" status="in-progress">
+                              {lang === 'zh'
+                                ? STATUS_LABELS['in-progress'].zh
+                                : STATUS_LABELS['in-progress'].en}
                             </Tag>
-                          ))}
+                          )}
                         </div>
-                        <span className="work-spotlight-cta">{ui.tiktokLead.cta}</span>
+
+                        <h4>{meta.title}</h4>
+                        <p>{lang === 'zh' ? meta.summaryZh : meta.summaryEn}</p>
+
+                        <div className="wk-featured-foot">
+                          <div className="wk-tags-inline">
+                            <Tag kind="category">
+                              {lang === 'zh'
+                                ? WORK_CATEGORIES[meta.category].zh
+                                : WORK_CATEGORIES[meta.category].en}
+                            </Tag>
+                            {meta.secondaryRole && (
+                              <Tag kind="role">
+                                {lang === 'zh' ? meta.secondaryRole.zh : meta.secondaryRole.en}
+                              </Tag>
+                            )}
+                          </div>
+                          <span className="wk-open-link">
+                            {copy.viewCase}
+                            <ArrowUpRight size={14} strokeWidth={1.6} />
+                          </span>
+                        </div>
                       </div>
                     </Card>
-                  )}
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
-                  <div className="cat-tag-filter-bar" aria-label="Filter motion works by tag">
-                    <span className="cat-tag-label">{ui.tags}</span>
-                    <Tag active={activeTag === null} onClick={() => setActiveTag(null)}>
-                      {lang === 'zh' ? '全部' : 'All'}
-                    </Tag>
-                    {MOTION_FILTER_TAGS.map((tag) => {
-                      const count = motionPeersAll.filter((i) =>
-                        i.filterTags?.includes(tag)
-                      ).length;
-                      if (count === 0) return null;
-                      return (
-                        <Tag
-                          key={tag}
-                          active={activeTag === tag}
-                          count={count}
-                          onClick={() => setActiveTag((prev) => (prev === tag ? null : tag))}
-                        >
-                          {tag}
-                        </Tag>
-                      );
-                    })}
-                  </div>
-
-                  <MediaGrid columns={3}>
-                    {motionPeers.map((item) => {
-                      const preview = CASE_PREVIEWS[item.id];
-                      return (
-                        <ProjectTile
-                          key={item.id}
-                          title={item.title}
-                          year={item.year}
-                          category={item.category}
-                          summary={item.summary}
-                          tags={item.tags}
-                          mediaSrc={preview?.poster}
-                          previewVideoSrc={preview?.video}
-                          actionLabel={ui.openCase}
-                          onOpen={
-                            INTERACTIVE_CASES.has(item.id)
-                              ? () => handleOpenCase(item.id)
-                              : undefined
-                          }
-                        />
-                      );
-                    })}
-                  </MediaGrid>
+          {/* TIER 2 — STANDARD PROJECT INDEX (Scannable Rows or Visual Grid) */}
+          {visibleIndex.length > 0 && (
+            <>
+              {visibleFeatured.length > 0 && <Divider />}
+              <section className="wk-section">
+                <div className="wk-subhead">
+                  <span className="wk-eyebrow">{copy.indexEyebrow}</span>
+                  <h3>{copy.indexTitle}</h3>
                 </div>
-              )}
 
-              {/* 03 — CREATIVE TECHNOLOGY */}
-              {showTech && (
-                <div id="code" className="cat-pillar-block">
-                  <div className="cat-pillar-head">
-                    <span className="home-eyebrow">
-                      {ui.directions['creative-tech'].index} — {ui.directions['creative-tech'].label}
-                    </span>
-                    <h3>{ui.directions['creative-tech'].label}</h3>
-                    <p className="ds-muted">{ui.directions['creative-tech'].description}</p>
+                {layoutMode === 'rows' ? (
+                  <div className="wk-rows-list">
+                    {visibleIndex.map((id) => {
+                      const meta = CANONICAL_PROJECTS[id];
+                      const poster = CASE_PREVIEWS[id]?.poster ?? `/assets/previews/${id}.jpg`;
+
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          className="wk-project-row"
+                          onClick={() => openCase(id)}
+                        >
+                          <BrandLogo id={meta.brandId} size={20} />
+
+                          <div className="wk-row-title-col">
+                            <strong>{meta.title}</strong>
+                            <span>{lang === 'zh' ? meta.summaryZh : meta.summaryEn}</span>
+                          </div>
+
+                          <div className="wk-row-thumb" aria-hidden="true">
+                            <img src={poster} alt="" loading="lazy" />
+                          </div>
+
+                          <span className="wk-row-meta ds-num">
+                            {formatProjectMeta(meta.category, meta.year, lang)}
+                          </span>
+
+                          <ArrowUpRight size={15} strokeWidth={1.6} className="wk-row-arrow" />
+                        </button>
+                      );
+                    })}
                   </div>
+                ) : (
+                  <div className="wk-cards-grid">
+                    {visibleIndex.map((id) => {
+                      const meta = CANONICAL_PROJECTS[id];
+                      const poster = CASE_PREVIEWS[id]?.poster ?? `/assets/previews/${id}.jpg`;
 
-                  {/* Product Spotlight: Formatto */}
-                  <Card
-                    className="work-spotlight-card work-formatto-card"
-                    onClick={() => handleOpenCase('formatto')}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        handleOpenCase('formatto');
-                      }
+                      return (
+                        <Card
+                          key={id}
+                          className="wk-grid-card"
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => openCase(id)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              openCase(id);
+                            }
+                          }}
+                        >
+                          <div className="wk-grid-top">
+                            <BrandLogo id={meta.brandId} size={24} />
+                            <span className="wk-meta ds-num">
+                              {formatProjectMeta(meta.category, meta.year, lang)}
+                            </span>
+                          </div>
+
+                          <div className="wk-grid-media">
+                            <img src={poster} alt={meta.title} loading="lazy" />
+                          </div>
+
+                          <h4>{meta.title}</h4>
+                          <p>{lang === 'zh' ? meta.summaryZh : meta.summaryEn}</p>
+
+                          <div className="wk-grid-foot">
+                            <Tag kind="category">
+                              {lang === 'zh'
+                                ? WORK_CATEGORIES[meta.category].zh
+                                : WORK_CATEGORIES[meta.category].en}
+                            </Tag>
+                            <ArrowUpRight size={14} strokeWidth={1.6} className="wk-row-arrow" />
+                          </div>
+                        </Card>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            </>
+          )}
+
+          {/* TIER 3 — CREATIVE TOOLS COMPACT COLLECTION */}
+          {showTools && (
+            <>
+              <Divider />
+              <section className="wk-section">
+                <div className="wk-subhead-row">
+                  <div className="wk-subhead">
+                    <span className="wk-eyebrow">
+                      <CategorySymbol id="tools" size={13} />
+                      {copy.toolsEyebrow}
+                    </span>
+                    <h3>{copy.toolsTitle}</h3>
+                    <p className="ds-muted">{copy.toolsDesc}</p>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setView('playground');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                   >
-                    <div className="work-spotlight-media">
-                      <img
-                        src={CASE_PREVIEWS.formatto.poster}
-                        alt="Formatto macOS media utility"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="work-spotlight-body">
-                      <div className="work-spotlight-meta">
-                        <Badge emphasis="accent">{ui.formattoLead.eyebrow}</Badge>
-                        <Badge emphasis="info">{ui.formattoLead.status}</Badge>
-                      </div>
-                      <div className="work-formatto-title-row">
-                        <img
-                          src="/assets/previews/formatto-icon.png"
-                          alt=""
-                          className="work-formatto-icon"
-                        />
-                        <h4>{ui.formattoLead.title}</h4>
-                      </div>
-                      <p className="ds-muted work-formatto-copy">{ui.formattoLead.summary}</p>
-                      <div className="work-formatto-actions">
-                        <span className="work-spotlight-cta">{ui.formattoLead.cta}</span>
-                        <a
-                          href="https://github.com/ryanwzy-code/Formatto"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="cat-link"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          GitHub ↗
-                        </a>
-                      </div>
-                    </div>
-                  </Card>
-
-                  {/* Curated Collection: Creative Tools & Workflow Experiments */}
-                  <div className="work-tools-collection">
-                    <div className="work-tools-collection-head">
-                      <div>
-                        <h4>{ui.toolsCollection.eyebrow}</h4>
-                        <p className="ds-muted">{ui.toolsCollection.summary}</p>
-                      </div>
-                      <Button
-                        variant="ghost"
-                        onClick={() => {
-                          setView('playground');
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                      >
-                        {ui.toolsCollection.openPlayground}
-                      </Button>
-                    </div>
-                    <div className="work-tools-grid">
-                      {aeTools.map((tool) => (
-                        <ToolCompactCard
-                          key={tool.id}
-                          item={tool}
-                          githubLabel={ui.github}
-                          docsLabel={ui.docs}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  <Divider />
-
-                  {/* 3D & Creative Lab Archive */}
-                  <div className="cat-subgroup-block">
-                    <div className="cat-subgroup-head">
-                      <Badge>{ui.labSubhead}</Badge>
-                    </div>
-                    <MediaGrid columns={2}>
-                      {labItems.map((item) => {
-                        const preview = CASE_PREVIEWS[item.id];
-                        return (
-                          <ProjectTile
-                            key={item.id}
-                            title={item.title}
-                            year={item.year}
-                            category={item.category}
-                            summary={item.summary}
-                            tags={item.tags}
-                            mediaSrc={preview?.poster}
-                            previewVideoSrc={preview?.video}
-                            actionLabel={ui.openCase}
-                            onOpen={
-                              INTERACTIVE_CASES.has(item.id)
-                                ? () => handleOpenCase(item.id)
-                                : undefined
-                            }
-                          />
-                        );
-                      })}
-                    </MediaGrid>
-                  </div>
+                    {copy.inspectTools}
+                    <ArrowUpRight size={14} strokeWidth={1.6} />
+                  </Button>
                 </div>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+
+                <div className="wk-tools-rows">
+                  {AE_TOOL_IDS.map((id) => {
+                    const item = byId.get(id);
+                    if (!item) return null;
+                    return (
+                      <div key={id} className="wk-tool-row">
+                        <BrandLogo id={id} size={24} />
+                        <div className="wk-tool-copy">
+                          <strong>{item.title}</strong>
+                          <span>{item.summary}</span>
+                        </div>
+                        <span className="wk-meta ds-num">CREATIVE TECH · 2026</span>
+                        <div className="wk-tool-links">
+                          {item.href && (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="wk-ext-link"
+                            >
+                              GitHub <ExternalLink size={12} strokeWidth={1.6} />
+                            </a>
+                          )}
+                          {item.docHref && (
+                            <a
+                              href={item.docHref}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="wk-ext-link"
+                            >
+                              Docs <ExternalLink size={12} strokeWidth={1.6} />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            </>
+          )}
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

@@ -1,91 +1,177 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { ArrowLeft, ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { useDesignSystem } from '../design-system/motion/MotionContext';
-import { BEZIER_TOKENS, scaledBezier } from '../design-system/motion/tokens';
-import {
-  THINKING_BY_LANG,
-  type ArchiveCategoryId,
-  type ThinkingTab,
-} from '../content/thinking';
-import {
-  Badge,
-  Card,
-  Divider,
-  SegmentedControl,
-  Tag,
-} from '../design-system/primitives/Primitives';
+import { Button, Divider, SegmentedControl, Tag } from '../design-system/primitives/Primitives';
 import { SectionHeader } from '../design-system/containers/Containers';
+import { CategorySymbol } from '../design-system/identity/Identity';
+import {
+  COLLECTION_CATEGORIES,
+  COLLECTION_CATEGORY_ORDER,
+  formatLogMeta,
+  STATUS_LABELS,
+  THINKING_TYPE_ORDER,
+  THINKING_TYPES,
+  type CollectionCategoryId,
+  type ThinkingTypeId,
+} from '../data/taxonomy';
+import { THINKING_BY_LANG } from '../content/thinking';
 import './ThinkingPage.css';
 
 export function ThinkingPage() {
-  const { lang, speed } = useDesignSystem();
+  const { lang } = useDesignSystem();
   const data = THINKING_BY_LANG[lang];
-  const [tab, setTab] = useState<ThinkingTab>('essays');
-  const [archiveCategory, setArchiveCategory] = useState<'all' | ArchiveCategoryId>('all');
-  const [expandedEssayId, setExpandedEssayId] = useState<string | null>(null);
+  const [surface, setSurface] = useState<'thinking' | 'collections'>(() =>
+    typeof window !== 'undefined' &&
+    (window.location.hash === '#archive' || window.location.hash === '#collections')
+      ? 'collections'
+      : 'thinking'
+  );
+  const [tab, setTab] = useState<ThinkingTypeId>('essays');
+  const [selectedEssayId, setSelectedEssayId] = useState<string | null>(null);
+  const [collectionFilter, setCollectionFilter] = useState<CollectionCategoryId | 'all'>('all');
 
-  const visibleArchive =
-    archiveCategory === 'all'
-      ? data.archiveItems
-      : data.archiveItems.filter((item) => item.category === archiveCategory);
+  if (surface === 'collections') {
+    return (
+      <div className="th-page">
+        <div className="th-subnav-bar">
+          <Button variant="ghost" onClick={() => setSurface('thinking')}>
+            <ArrowLeft size={14} strokeWidth={1.6} />
+            {lang === 'zh' ? '返回 Thinking' : 'Back to Thinking'}
+          </Button>
+        </div>
+
+        <SectionHeader
+          eyebrow={data.collectionsEyebrow}
+          symbol="collections"
+          title={data.collectionsTitle}
+          description={data.collectionsLead}
+          showDivider
+          showThemeMotif
+        />
+
+        <div className="th-collection-filters" role="group" aria-label="Collection categories">
+          <Tag active={collectionFilter === 'all'} onClick={() => setCollectionFilter('all')}>
+            {lang === 'zh' ? '全部' : 'ALL'}
+          </Tag>
+          {COLLECTION_CATEGORY_ORDER.map((catId) => {
+            const cat = COLLECTION_CATEGORIES[catId];
+            return (
+              <Tag
+                key={catId}
+                active={collectionFilter === catId}
+                onClick={() => setCollectionFilter(catId)}
+              >
+                {lang === 'zh' ? cat.zh : cat.en}
+              </Tag>
+            );
+          })}
+        </div>
+
+        <div className="th-collection-taxonomy">
+          {COLLECTION_CATEGORY_ORDER.filter(
+            (catId) => collectionFilter === 'all' || collectionFilter === catId
+          ).map((catId) => {
+            const cat = COLLECTION_CATEGORIES[catId];
+            return (
+              <div key={catId} className="th-collection-tax-item">
+                <span className="th-collection-tax-label">{lang === 'zh' ? cat.zh : cat.en}</span>
+                <p>{lang === 'zh' ? cat.descriptionZh : cat.descriptionEn}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        <Divider />
+
+        <div className="th-empty-editorial">
+          <span className="th-empty-kicker">
+            <CategorySymbol id="collections" size={14} />
+            {lang === 'zh' ? 'COLLECTIONS · 空策展架' : 'COLLECTIONS · EMPTY SHELF'}
+          </span>
+          <h3>{data.collectionsEmptyTitle}</h3>
+          <p>{data.collectionsEmptyBody}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <motion.section
-      className="think-page"
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
-    >
-      <SectionHeader badge={data.eyebrow} title={data.title} description={data.lead} />
+    <div className="th-page">
+      <SectionHeader
+        eyebrow={data.eyebrow}
+        symbol="thinking"
+        title={data.title}
+        description={data.lead}
+        showDivider
+        showThemeMotif
+        action={
+          <Button variant="subtle" onClick={() => setSurface('collections')}>
+            <CategorySymbol id="collections" size={14} />
+            {lang === 'zh' ? 'Collections 个人收藏' : 'Collections'}
+            <ArrowUpRight size={14} strokeWidth={1.6} />
+          </Button>
+        }
+      />
 
-      <div className="think-tabs-bar">
+      <div className="th-controls-row">
         <SegmentedControl
-          ariaLabel="Thinking sections"
+          ariaLabel="Thinking content types"
           value={tab}
-          onChange={setTab}
-          options={[
-            { value: 'essays', label: data.tabs.essays },
-            { value: 'notes', label: data.tabs.notes },
-            { value: 'logs', label: data.tabs.logs },
-            { value: 'archive', label: data.tabs.archive },
-          ]}
+          onChange={(next) => {
+            setTab(next);
+            setSelectedEssayId(null);
+          }}
+          options={THINKING_TYPE_ORDER.map((id) => ({
+            value: id,
+            label: lang === 'zh' ? THINKING_TYPES[id].zh : THINKING_TYPES[id].en,
+          }))}
         />
+        <span className="th-tab-hint">
+          {lang === 'zh' ? THINKING_TYPES[tab].descriptionZh : THINKING_TYPES[tab].descriptionEn}
+        </span>
       </div>
 
+      {/* ESSAYS */}
       {tab === 'essays' && (
-        <div className="think-section">
-          <p className="ds-muted think-intro">{data.essaysIntro}</p>
-          <div className="think-essay-list">
+        <section className="th-section">
+          <p className="th-section-note">{data.essaysIntro}</p>
+          <div className="th-editorial-list">
             {data.essays.map((essay) => {
-              const isOpen = expandedEssayId === essay.id;
+              const expanded = selectedEssayId === essay.id;
               return (
-                <article key={essay.id} className="think-essay-row">
+                <article key={essay.id} className="th-editorial-item is-secondary">
                   <button
                     type="button"
-                    className="think-essay-trigger"
-                    aria-expanded={isOpen}
-                    onClick={() => setExpandedEssayId(isOpen ? null : essay.id)}
+                    className="th-editorial-row"
+                    aria-expanded={expanded}
+                    onClick={() => setSelectedEssayId(expanded ? null : essay.id)}
                   >
-                    <span className="think-essay-idx ds-num">{essay.index}</span>
-                    <span className="think-essay-content">
-                      <span className="think-essay-meta">
-                        <span>{essay.topic}</span>
-                        <span>·</span>
-                        <span className="ds-num">{essay.date}</span>
-                        <span>·</span>
-                        <span>{essay.readingTime}</span>
+                    <span className="th-row-index ds-num">{essay.index}</span>
+                    <div className="th-row-body">
+                      <span className="th-row-meta ds-num">
+                        {essay.topic} · {essay.date}
                       </span>
-                      <strong className="think-essay-title">{essay.title}</strong>
-                      <span className="ds-muted think-essay-excerpt">{essay.excerpt}</span>
-                    </span>
-                    <Badge emphasis="neutral">{data.statusLabels[essay.status]}</Badge>
+                      <h3>{essay.title}</h3>
+                      <p>{essay.excerpt}</p>
+                    </div>
+                    <div className="th-row-right">
+                      <Tag kind="status" status="planned">
+                        {lang === 'zh' ? STATUS_LABELS.planned.zh : STATUS_LABELS.planned.en}
+                      </Tag>
+                      {expanded ? (
+                        <ChevronUp size={15} strokeWidth={1.6} className="th-row-chevron" />
+                      ) : (
+                        <ChevronDown size={15} strokeWidth={1.6} className="th-row-chevron" />
+                      )}
+                    </div>
                   </button>
-                  {isOpen && (
-                    <div className="think-essay-draft-note">
-                      <p className="ds-muted">
+
+                  {expanded && (
+                    <div className="th-draft-drawer">
+                      <p>
                         {lang === 'zh'
-                          ? '该选题目前处于大纲与素材积累阶段，尚未正式成文。发布后将在此展示完整正文与延伸阅读。'
-                          : 'This essay is currently in outline and note-gathering stage. Full text and references will appear here once written.'}
+                          ? '该选题正处于大纲与素材整理阶段，完成后将作为完整文章发布于此。'
+                          : 'This essay is currently in outline and research stage. Full long-form text will be published here once finished.'}
                       </p>
                     </div>
                   )}
@@ -93,110 +179,54 @@ export function ThinkingPage() {
               );
             })}
           </div>
-        </div>
+        </section>
       )}
 
+      {/* NOTES */}
       {tab === 'notes' && (
-        <div className="think-section">
-          {data.notes.length === 0 ? (
-            <Card className="think-empty-card">
-              <Badge>{data.tabs.notes}</Badge>
-              <h3>{data.notesEmptyTitle}</h3>
-              <p className="ds-muted">{data.notesEmptyBody}</p>
-            </Card>
-          ) : (
-            <div className="think-notes-grid">
-              {data.notes.map((n) => (
-                <Card key={n.id} className="think-note-card">
-                  <div className="think-note-head">
-                    <Tag tone="subtle">{n.category}</Tag>
-                    <span className="ds-muted ds-num">{n.date}</span>
-                  </div>
-                  <p>{n.body}</p>
-                </Card>
-              ))}
-            </div>
-          )}
-        </div>
+        <section className="th-section">
+          <div className="th-empty-editorial">
+            <span className="th-empty-kicker">
+              <CategorySymbol id="notes" size={14} />
+              {lang === 'zh' ? 'NOTES · 随记' : 'NOTES'}
+            </span>
+            <h3>{data.notesEmptyTitle}</h3>
+            <p>{data.notesEmptyBody}</p>
+          </div>
+        </section>
       )}
 
+      {/* LOGS */}
       {tab === 'logs' && (
-        <div className="think-section">
-          <p className="ds-muted think-intro">{data.logsIntro}</p>
-          <div className="think-logs-list">
-            {data.logs.map((log) => (
-              <Card key={log.id} className="think-log-card">
-                <div className="think-log-head">
-                  <div className="think-log-meta">
-                    <Badge emphasis="accent">{log.project}</Badge>
-                    <span className="ds-muted ds-num">{log.date}</span>
+        <section className="th-section">
+          <p className="th-section-note">{data.logsIntro}</p>
+          <div className="th-editorial-list">
+            {data.logs.map((log, idx) => (
+              <article key={log.id} className="th-editorial-item">
+                <div className="th-editorial-row is-static">
+                  <span className="th-row-index ds-num">0{idx + 1}</span>
+                  <div className="th-row-body">
+                    <span className="th-row-meta ds-num">
+                      {formatLogMeta(
+                        log.project.toUpperCase(),
+                        lang === 'zh' ? '进行中' : 'ONGOING',
+                        log.period
+                      )}
+                    </span>
+                    <h3>{log.title}</h3>
+                    <p>{log.summary}</p>
                   </div>
-                  <Tag tone="subtle">{data.statusLabels[log.status]}</Tag>
+                  <div className="th-row-right">
+                    <Tag kind="status" status="in-progress">
+                      {lang === 'zh' ? STATUS_LABELS['in-progress'].zh : 'ONGOING'}
+                    </Tag>
+                  </div>
                 </div>
-                <h3>{log.title}</h3>
-                <p className="ds-muted">{log.summary}</p>
-              </Card>
+              </article>
             ))}
           </div>
-        </div>
+        </section>
       )}
-
-      {tab === 'archive' && (
-        <div className="think-section">
-          <p className="ds-muted think-intro">{data.archiveIntro}</p>
-
-          <div className="think-archive-filters" role="group" aria-label="Archive categories">
-            <Tag active={archiveCategory === 'all'} onClick={() => setArchiveCategory('all')}>
-              {lang === 'zh' ? '全部' : 'All'}
-            </Tag>
-            {data.archiveCategories.map((cat) => (
-              <Tag
-                key={cat.id}
-                active={archiveCategory === cat.id}
-                onClick={() => setArchiveCategory(cat.id)}
-              >
-                {cat.label}
-              </Tag>
-            ))}
-          </div>
-
-          <div className="think-archive-taxonomy">
-            {data.archiveCategories
-              .filter((c) => archiveCategory === 'all' || c.id === archiveCategory)
-              .map((cat) => (
-                <div key={cat.id} className="think-archive-cat">
-                  <strong>{cat.label}</strong>
-                  <span className="ds-muted">{cat.description}</span>
-                </div>
-              ))}
-          </div>
-
-          <Divider />
-
-          {visibleArchive.length === 0 ? (
-            <Card className="think-empty-card">
-              <Badge>{data.tabs.archive}</Badge>
-              <h3>{data.archiveEmptyTitle}</h3>
-              <p className="ds-muted">{data.archiveEmptyBody}</p>
-            </Card>
-          ) : (
-            <div className="think-archive-grid">
-              {visibleArchive.map((item) => (
-                <Card key={item.id} className="think-archive-card">
-                  {item.imageSrc && (
-                    <img src={item.imageSrc} alt={item.title} className="think-archive-img" />
-                  )}
-                  <div className="think-archive-body">
-                    <span className="ds-muted ds-num">{item.date}</span>
-                    <h3>{item.title}</h3>
-                    <p className="ds-muted">{item.note}</p>
-                  </div>
-                </Card>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-    </motion.section>
+    </div>
   );
 }

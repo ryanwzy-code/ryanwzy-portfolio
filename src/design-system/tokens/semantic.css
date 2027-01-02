@@ -393,8 +393,22 @@
  * Placed after AUTO-GENERATED THEME BLOCKS so `sync:themes` preserves it cleanly.
  * ============================================================================ */
 
-/* 1. Editorial (Default — Flat Darkroom Surface, Zero Shadows) */
+/* 1. Editorial (Default — Quiet, Typography-Driven, Flat Surfaces, Minimal Borders) */
+:root[data-style='editorial'],
+[data-mode][data-style='editorial'],
+[data-mode] [data-theme][data-style='editorial'],
 [data-style='editorial'] {
+  --card-radius: 6px;
+  --control-radius: 6px;
+  --badge-radius: 4px;
+  --tag-radius: 4px;
+  --frame-radius: 4px;
+  --nav-item-radius: 4px;
+  --input-radius: 6px;
+  --card-edge: 1px solid var(--border-subtle);
+  --card-edge-hover: 1px solid var(--border-strong);
+  --divider-style: solid;
+
   --elevation-card: none;
   --elevation-card-hover: none;
   --elevation-float: none;
@@ -411,8 +425,22 @@
   --clip-badge: none;
 }
 
-/* 2. Tactile (Layered Depth, 1px Specular Rim & Physical Hover/Press Lift) */
+/* 2. Tactile (Physical, Layered Elevation, Soft Rounded Corners, Responsive Lift/Press) */
+:root[data-style='tactile'],
+[data-mode][data-style='tactile'],
+[data-mode] [data-theme][data-style='tactile'],
 [data-style='tactile'] {
+  --card-radius: 16px;
+  --control-radius: 12px;
+  --badge-radius: 10px;
+  --tag-radius: 999px;
+  --frame-radius: 12px;
+  --nav-item-radius: 999px;
+  --input-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
+  --card-edge-hover: 1px solid var(--border-strong);
+  --divider-style: solid;
+
   --elevation-card:
     0 1px 0 inset color-mix(in srgb, var(--raw-neutral-0) 7%, transparent),
     0 10px 26px -14px rgba(0, 0, 0, 0.78);
@@ -477,12 +505,16 @@
 /* 3. Chamfer (ChamferRig 4-corner bevel + vertex-rounded arcs + 9-slice SVG stroke) */
 :root[data-style='chamfer'],
 [data-mode][data-style='chamfer'],
+[data-mode] [data-theme][data-style='chamfer'],
 [data-style='chamfer'] {
   --card-radius: 0px;
   --control-radius: 0px;
   --badge-radius: 0px;
   --frame-radius: 0px;
   --tag-radius: 0px;
+  --nav-item-radius: 0px;
+  --input-radius: 0px;
+  --divider-style: dashed;
 
   /* Rectangular box borders are hidden; 9-slice SVG border-image paints the full perimeter */
   --card-edge: 0 solid transparent;

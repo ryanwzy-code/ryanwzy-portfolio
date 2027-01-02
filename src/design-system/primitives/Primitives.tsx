@@ -76,10 +76,14 @@ export function Badge({ children, emphasis = 'neutral' }: BadgeProps) {
  * Theme brand color (--action-primary) is reserved strictly for active interactive selection.
  */
 export type TagTone = 'default' | 'subtle' | 'emphasis';
+export type TagKind = 'category' | 'role' | 'tech' | 'status';
+export type TagStatus = 'live' | 'in-progress' | 'experimental' | 'archived' | 'planned';
 
 interface TagProps {
   children: React.ReactNode;
   tone?: TagTone;
+  kind?: TagKind;
+  status?: TagStatus;
   active?: boolean;
   count?: number;
   onClick?: () => void;
@@ -89,6 +93,8 @@ interface TagProps {
 export function Tag({
   children,
   tone = 'default',
+  kind,
+  status,
   active = false,
   count,
   onClick,
@@ -105,6 +111,8 @@ export function Tag({
         onClick={onClick}
         data-slot="tag"
         data-tone={tone}
+        data-kind={kind}
+        data-status={status}
         data-active={active || undefined}
         data-interactive="true"
         className={`ds-tag ${className}`}
@@ -119,6 +127,8 @@ export function Tag({
     <span
       data-slot="tag"
       data-tone={tone}
+      data-kind={kind}
+      data-status={status}
       data-active={active || undefined}
       className={`ds-tag ${className}`}
     >
@@ -126,6 +136,14 @@ export function Tag({
       {typeof count === 'number' && <span className="ds-tag-count">{count}</span>}
     </span>
   );
+}
+
+interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  className?: string;
+}
+
+export function Input({ className = '', ...rest }: InputProps) {
+  return <input data-slot="input" className={`ds-input ${className}`} {...rest} />;
 }
 
 /* ============================================================================

@@ -38,6 +38,7 @@ import {
   ShowcaseGallery,
 } from '../design-system/containers/CaseCarriers';
 import { ComponentIndexBar } from './ComponentIndexBar';
+import { ThemeStyleMatrix } from './ThemeStyleMatrix';
 import {
   PORTFOLIO_ADRS,
   PORTFOLIO_PATTERNS,
@@ -1869,6 +1870,9 @@ export function StudioWorkbench() {
               </section>
             </>
           )}
+
+          {/* CHAPTER 06: 9 THEMES x 3 STYLES VISUAL COMPARISON MATRIX */}
+          {activeChapter === 'matrix' && <ThemeStyleMatrix />}
         </div>
       </section>
       </div>

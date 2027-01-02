@@ -12,6 +12,7 @@ import path from 'node:path';
 const TARGET_DIRS = [
   path.resolve('src/design-system/primitives'),
   path.resolve('src/design-system/containers'),
+  path.resolve('src/design-system/identity'),
   path.resolve('src/features'),
   path.resolve('src/studio'),
 ];

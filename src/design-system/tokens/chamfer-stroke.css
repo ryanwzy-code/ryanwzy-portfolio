@@ -25,7 +25,9 @@
   .studio-token-card,
   .studio-adr-card,
   .studio-pattern-card,
-  .studio-guardrail-card
+  .studio-guardrail-card,
+  .ab-current-card,
+  .th-empty-editorial
 ) {
   position: relative;
   border-color: transparent;
@@ -48,7 +50,9 @@
   .studio-token-card,
   .studio-adr-card,
   .studio-pattern-card,
-  .studio-guardrail-card
+  .studio-guardrail-card,
+  .ab-current-card,
+  .th-empty-editorial
 )::after {
   content: '';
   position: absolute;

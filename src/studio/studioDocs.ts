@@ -3,7 +3,8 @@ export type StudioDocChapter =
   | 'foundations'
   | 'themes'
   | 'components'
-  | 'patterns';
+  | 'patterns'
+  | 'matrix';
 
 export interface StudioDocNavItem {
   id: StudioDocChapter;
@@ -42,6 +43,12 @@ export const STUDIO_DOC_NAV: StudioDocNavItem[] = [
     index: '05',
     label: 'Patterns & Governance',
     summary: 'Portfolio media carriers, Notion CMS pipeline, and agent routing',
+  },
+  {
+    id: 'matrix',
+    index: '06',
+    label: 'Visual Matrix',
+    summary: '9 themes × 3 material styles × dark/light side-by-side comparison',
   },
 ];
 

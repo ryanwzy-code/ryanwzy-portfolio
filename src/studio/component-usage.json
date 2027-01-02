@@ -8,7 +8,7 @@
       "children",
       "className"
     ],
-    "totalCount": 17,
+    "totalCount": 10,
     "locations": [
       {
         "label": "Firefly Case",
@@ -29,7 +29,7 @@
       {
         "label": "HomePage.tsx",
         "file": "src/features/HomePage.tsx",
-        "line": 391,
+        "line": 326,
         "count": 2,
         "view": "portfolio",
         "caseId": null
@@ -37,7 +37,7 @@
       {
         "label": "PlaygroundPage.tsx",
         "file": "src/features/PlaygroundPage.tsx",
-        "line": 123,
+        "line": 165,
         "count": 4,
         "view": "portfolio",
         "caseId": null
@@ -45,16 +45,8 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 181,
-        "count": 4,
-        "view": "portfolio",
-        "caseId": null
-      },
-      {
-        "label": "ThinkingPage.tsx",
-        "file": "src/features/ThinkingPage.tsx",
-        "line": 102,
-        "count": 5,
+        "line": 220,
+        "count": 2,
         "view": "portfolio",
         "caseId": null
       }
@@ -71,20 +63,12 @@
       "className",
       "children"
     ],
-    "totalCount": 41,
+    "totalCount": 43,
     "locations": [
       {
         "label": "App Shell / Hero",
         "file": "src/App.tsx",
-        "line": 239,
-        "count": 1,
-        "view": "portfolio",
-        "caseId": null
-      },
-      {
-        "label": "AboutPage.tsx",
-        "file": "src/features/AboutPage.tsx",
-        "line": 127,
+        "line": 304,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -100,15 +84,15 @@
       {
         "label": "HomePage.tsx",
         "file": "src/features/HomePage.tsx",
-        "line": 209,
-        "count": 7,
+        "line": 293,
+        "count": 6,
         "view": "portfolio",
         "caseId": null
       },
       {
         "label": "PlaygroundPage.tsx",
         "file": "src/features/PlaygroundPage.tsx",
-        "line": 160,
+        "line": 200,
         "count": 4,
         "view": "portfolio",
         "caseId": null
@@ -116,8 +100,8 @@
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 589,
-        "count": 1,
+        "line": 184,
+        "count": 3,
         "view": "portfolio",
         "caseId": null
       },
@@ -127,6 +111,14 @@
         "line": 93,
         "count": 3,
         "view": "resume",
+        "caseId": null
+      },
+      {
+        "label": "ThinkingPage.tsx",
+        "file": "src/features/ThinkingPage.tsx",
+        "line": 37,
+        "count": 2,
+        "view": "portfolio",
         "caseId": null
       },
       {
@@ -140,7 +132,7 @@
       {
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
-        "line": 194,
+        "line": 226,
         "count": 5,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -156,16 +148,8 @@
       "children",
       "emphasis"
     ],
-    "totalCount": 19,
+    "totalCount": 2,
     "locations": [
-      {
-        "label": "AboutPage.tsx",
-        "file": "src/features/AboutPage.tsx",
-        "line": 58,
-        "count": 1,
-        "view": "portfolio",
-        "caseId": null
-      },
       {
         "label": "Firefly Case",
         "file": "src/features/FireflyCaseStudy.tsx",
@@ -175,42 +159,10 @@
         "caseId": "firefly"
       },
       {
-        "label": "HomePage.tsx",
-        "file": "src/features/HomePage.tsx",
-        "line": 203,
-        "count": 4,
-        "view": "portfolio",
-        "caseId": null
-      },
-      {
-        "label": "PlaygroundPage.tsx",
-        "file": "src/features/PlaygroundPage.tsx",
-        "line": 219,
-        "count": 2,
-        "view": "portfolio",
-        "caseId": null
-      },
-      {
-        "label": "Work Index",
-        "file": "src/features/PortfolioCatalog.tsx",
-        "line": 381,
-        "count": 5,
-        "view": "portfolio",
-        "caseId": null
-      },
-      {
-        "label": "ThinkingPage.tsx",
-        "file": "src/features/ThinkingPage.tsx",
-        "line": 81,
-        "count": 4,
-        "view": "portfolio",
-        "caseId": null
-      },
-      {
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
-        "line": 21,
-        "count": 2,
+        "line": 504,
+        "count": 1,
         "view": "portfolio",
         "caseId": "tiktok"
       }
@@ -224,13 +176,23 @@
     "props": [
       "children",
       "tone",
+      "kind",
+      "status",
       "active",
       "count",
       "onClick",
       "className"
     ],
-    "totalCount": 22,
+    "totalCount": 28,
     "locations": [
+      {
+        "label": "AboutPage.tsx",
+        "file": "src/features/AboutPage.tsx",
+        "line": 369,
+        "count": 3,
+        "view": "portfolio",
+        "caseId": null
+      },
       {
         "label": "FormattoCaseStudy.tsx",
         "file": "src/features/FormattoCaseStudy.tsx",
@@ -242,23 +204,23 @@
       {
         "label": "HomePage.tsx",
         "file": "src/features/HomePage.tsx",
-        "line": 365,
-        "count": 1,
+        "line": 347,
+        "count": 3,
         "view": "portfolio",
         "caseId": null
       },
       {
         "label": "PlaygroundPage.tsx",
         "file": "src/features/PlaygroundPage.tsx",
-        "line": 220,
-        "count": 4,
+        "line": 274,
+        "count": 5,
         "view": "portfolio",
         "caseId": null
       },
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 194,
+        "line": 246,
         "count": 4,
         "view": "portfolio",
         "caseId": null
@@ -266,7 +228,7 @@
       {
         "label": "ThinkingPage.tsx",
         "file": "src/features/ThinkingPage.tsx",
-        "line": 112,
+        "line": 53,
         "count": 4,
         "view": "portfolio",
         "caseId": null
@@ -282,7 +244,7 @@
       {
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
-        "line": 358,
+        "line": 390,
         "count": 2,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -295,25 +257,45 @@
     "studioSection": "studio-sec-containers",
     "sourceFile": "src/design-system/containers/Containers.tsx",
     "props": [
+      "eyebrow",
       "badge",
+      "symbol",
       "title",
       "description",
-      "action"
+      "action",
+      "showDivider",
+      "showThemeMotif"
     ],
-    "totalCount": 3,
+    "totalCount": 17,
     "locations": [
+      {
+        "label": "AboutPage.tsx",
+        "file": "src/features/AboutPage.tsx",
+        "line": 319,
+        "count": 6,
+        "view": "portfolio",
+        "caseId": null
+      },
+      {
+        "label": "HomePage.tsx",
+        "file": "src/features/HomePage.tsx",
+        "line": 310,
+        "count": 4,
+        "view": "portfolio",
+        "caseId": null
+      },
       {
         "label": "PlaygroundPage.tsx",
         "file": "src/features/PlaygroundPage.tsx",
-        "line": 112,
-        "count": 1,
+        "line": 132,
+        "count": 4,
         "view": "portfolio",
         "caseId": null
       },
       {
         "label": "Work Index",
         "file": "src/features/PortfolioCatalog.tsx",
-        "line": 321,
+        "line": 159,
         "count": 1,
         "view": "portfolio",
         "caseId": null
@@ -321,8 +303,8 @@
       {
         "label": "ThinkingPage.tsx",
         "file": "src/features/ThinkingPage.tsx",
-        "line": 39,
-        "count": 1,
+        "line": 43,
+        "count": 2,
         "view": "portfolio",
         "caseId": null
       }
@@ -365,7 +347,7 @@
       {
         "label": "Composed in Containers.tsx",
         "file": "src/design-system/containers/Containers.tsx",
-        "line": 308,
+        "line": 340,
         "count": 1,
         "view": "portfolio",
         "caseId": "tiktok"
@@ -438,17 +420,8 @@
       "external",
       "onOpen"
     ],
-    "totalCount": 3,
-    "locations": [
-      {
-        "label": "Work Index",
-        "file": "src/features/PortfolioCatalog.tsx",
-        "line": 400,
-        "count": 3,
-        "view": "portfolio",
-        "caseId": null
-      }
-    ]
+    "totalCount": 0,
+    "locations": []
   },
   {
     "name": "DeviceStage",
@@ -538,17 +511,8 @@
       "columns",
       "children"
     ],
-    "totalCount": 3,
-    "locations": [
-      {
-        "label": "Work Index",
-        "file": "src/features/PortfolioCatalog.tsx",
-        "line": 396,
-        "count": 3,
-        "view": "portfolio",
-        "caseId": null
-      }
-    ]
+    "totalCount": 0,
+    "locations": []
   },
   {
     "name": "WidgetGrid",

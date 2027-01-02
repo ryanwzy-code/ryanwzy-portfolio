@@ -1,131 +1,226 @@
-.about-page {
+/* ============================================================================
+ * ABOUT PAGE — Profile, Vertical Experience Timeline, Capabilities & CV
+ * Strictly consumes Layer 2/3 semantic tokens.
+ * ============================================================================ */
+
+.ab-page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-hero);
-  padding-top: var(--space-section);
+  gap: var(--section-gap-y);
 }
 
-.about-intro {
+.ab-profile,
+.ab-section,
+.ab-resume-band {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 01 — PROFILE */
+.ab-profile-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: var(--space-section);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: var(--space-hero);
   align-items: start;
 }
 
-.about-intro-head {
+.ab-current-card {
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
   gap: var(--space-inline);
+  padding: var(--space-card);
+  border-radius: var(--card-radius);
+  border: var(--card-edge);
+  background: var(--surface-raised);
+  box-shadow: var(--elevation-card);
+  clip-path: var(--clip-card);
 }
 
-.about-intro-head h1 {
-  margin: 0;
-  font-size: var(--type-heading-size);
-  line-height: 1.28;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+.ab-current-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.about-current-role {
-  margin: 0;
+.ab-meta-label {
   font-family: var(--font-mono);
-  font-size: var(--type-mono-size);
+  font-size: 0.6875rem;
+  letter-spacing: var(--type-meta-tracking);
+  color: var(--action-accent-text);
+}
+
+.ab-current-card strong {
+  font-size: var(--type-body-s-size);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ab-meta-sub {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta-size);
   color: var(--text-muted);
 }
 
-.about-essay {
+.ab-essay {
   display: flex;
   flex-direction: column;
   gap: var(--space-stack);
 }
 
-.about-essay p {
+.ab-essay p {
   margin: 0;
-  font-size: var(--type-body-size);
-  line-height: 1.75;
-  color: var(--text-secondary);
   max-width: var(--measure-prose);
+  font-size: var(--type-body-l-size);
+  line-height: var(--type-body-l-leading);
+  color: var(--text-secondary);
 }
 
-.about-band {
+.ab-essay p:first-child {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* 02 — VERTICAL EXPERIENCE TIMELINE */
+.ab-timeline {
   display: flex;
   flex-direction: column;
-  gap: var(--space-panel);
+  border-top: var(--stroke-hairline) var(--divider-style) var(--border-subtle);
 }
 
-.about-band h2,
-.about-resume-head h2 {
-  margin: 0;
-  font-size: var(--type-heading-size);
-  font-weight: var(--type-heading-weight);
-}
-
-.about-pillars-grid {
+.ab-exp-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-panel) var(--space-section);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-panel);
+  padding: var(--space-panel) 0;
+  border-bottom: var(--stroke-hairline) var(--divider-style) var(--border-subtle);
 }
 
-.about-pillar {
+.ab-exp-main {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-top: var(--space-stack);
-  border-top: 1px solid var(--border-subtle);
 }
 
-.about-pillar-idx {
-  font-family: var(--font-mono);
-  font-size: var(--type-mono-size);
-  color: var(--action-accent-text);
-}
-
-.about-pillar h3 {
-  margin: 0;
-  font-size: var(--type-title-size);
-  font-weight: var(--type-title-weight);
-}
-
-.about-pillar p {
-  margin: 0;
-  font-size: var(--type-caption-size);
-  line-height: 1.6;
-}
-
-.about-contact {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-inline);
-}
-
-.about-contact-row {
+.ab-exp-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-tight);
+  gap: 10px;
 }
 
-.about-contact-row a.ds-button {
-  text-decoration: none;
+.ab-exp-head h3 {
+  margin: 0;
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-leading);
+  font-weight: var(--type-h4-weight);
+  color: var(--text-primary);
 }
 
-.about-resume-section {
+.ab-exp-meta {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta-size);
+  letter-spacing: var(--type-meta-tracking);
+  color: var(--text-muted);
+}
+
+.ab-exp-main p {
+  margin: 4px 0 0;
+  max-width: var(--measure-prose);
+  font-size: var(--type-body-s-size);
+  line-height: var(--type-body-s-leading);
+  color: var(--text-secondary);
+}
+
+/* 03 — CAPABILITIES */
+.ab-cap-rows {
   display: flex;
   flex-direction: column;
-  gap: var(--space-panel);
+  border-top: var(--stroke-hairline) var(--divider-style) var(--border-subtle);
 }
 
-@media (max-width: 780px) {
-  .about-intro,
-  .about-pillars-grid {
+.ab-cap-row {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-panel);
+  padding: var(--space-stack) 0;
+  border-bottom: var(--stroke-hairline) var(--divider-style) var(--border-subtle);
+}
+
+.ab-cap-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.ab-cap-name {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta-size);
+  font-weight: 500;
+  letter-spacing: var(--type-meta-tracking);
+  color: var(--text-primary);
+}
+
+.ab-cap-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 04 — EDUCATION */
+.ab-edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.ab-edu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-inline);
+  padding-top: var(--space-stack);
+  border-top: var(--stroke-hairline) var(--divider-style) var(--border-subtle);
+}
+
+.ab-edu-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ab-edu-copy h3 {
+  margin: 0;
+  font-size: var(--type-body-size);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ab-edu-degree {
+  font-size: var(--type-body-s-size);
+  color: var(--text-secondary);
+}
+
+/* 05 — CONTACT */
+.ab-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-inline);
+}
+
+@media (max-width: 860px) {
+  .ab-profile-grid,
+  .ab-cap-row,
+  .ab-edu-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-panel);
   }
 }
 
 @media print {
-  .about-page {
-    padding-top: 0;
+  .ab-page {
     gap: 0;
   }
 }

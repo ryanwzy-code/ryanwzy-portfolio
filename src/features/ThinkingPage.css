@@ -1,211 +1,239 @@
-.think-page {
+/* ============================================================================
+ * THINKING & COLLECTIONS — Editorial Writing Index
+ * Strictly consumes Layer 2/3 semantic tokens.
+ * ============================================================================ */
+
+.th-page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-panel);
-  padding-top: var(--space-section);
+  gap: var(--space-section);
 }
 
-.think-tabs-bar {
+.th-subnav-bar {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
 }
 
-.think-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-panel);
-}
-
-.think-intro {
-  margin: 0;
-  font-size: var(--type-caption-size);
-  line-height: 1.65;
-  max-width: var(--measure-prose);
-}
-
-/* Essays */
-.think-essay-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.think-essay-row {
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.think-essay-trigger {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto;
-  align-items: start;
-  gap: var(--space-stack);
-  padding: var(--space-panel) 0;
-  background: transparent;
-  border: none;
-  text-align: left;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-
-.think-essay-trigger:hover .think-essay-title {
-  color: var(--action-accent-text);
-}
-
-.think-essay-idx {
-  font-family: var(--font-mono);
-  font-size: var(--type-mono-size);
-  color: var(--text-muted);
-  padding-top: 2px;
-}
-
-.think-essay-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  min-width: 0;
-}
-
-.think-essay-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: var(--type-mono-size);
-  color: var(--text-muted);
-}
-
-.think-essay-title {
-  font-size: var(--type-title-size);
-  font-weight: var(--type-title-weight);
-  line-height: 1.35;
-  transition: color var(--motion-hover-duration) var(--motion-tactile-curve);
-}
-
-.think-essay-excerpt {
-  font-size: var(--type-caption-size);
-  line-height: 1.6;
-  max-width: var(--measure-prose);
-}
-
-.think-essay-draft-note {
-  padding: 0 0 var(--space-stack) 52px;
-}
-
-.think-essay-draft-note p {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--type-caption-size);
-  line-height: 1.6;
-}
-
-/* Logs */
-.think-logs-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-stack);
-}
-
-.think-log-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-tight);
-  padding: var(--space-panel);
-}
-
-.think-log-head {
+.th-controls-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-tight);
-}
-
-.think-log-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-inline);
-  font-family: var(--font-mono);
-  font-size: var(--type-mono-size);
-}
-
-.think-log-card h3 {
-  margin: var(--space-2xs) 0 0;
-  font-size: var(--type-title-size);
-  font-weight: var(--type-title-weight);
-}
-
-.think-log-card p {
-  margin: 0;
-  font-size: var(--type-caption-size);
-  line-height: 1.6;
-  max-width: var(--measure-prose);
-}
-
-/* Archive */
-.think-archive-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-tight);
-}
-
-.think-archive-taxonomy {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: var(--space-stack);
 }
 
-.think-archive-cat {
+.th-tab-hint {
+  font-size: var(--type-body-s-size);
+  color: var(--text-muted);
+}
+
+.th-section {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-top: var(--space-inline);
-  border-top: 1px solid var(--border-subtle);
+  gap: var(--space-stack);
 }
 
-.think-archive-cat strong {
+.th-section-note {
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--type-mono-size);
+  font-size: var(--type-meta-size);
+  color: var(--text-muted);
 }
 
-.think-archive-cat span {
-  font-size: var(--type-caption-size);
-  line-height: 1.5;
+/* Editorial Hairline Row Index (zero bulky cards for articles) */
+.th-editorial-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--stroke-hairline) var(--divider-style) var(--border-subtle);
 }
 
-.think-empty-card {
+.th-editorial-item {
+  border-bottom: var(--stroke-hairline) var(--divider-style) var(--border-subtle);
+}
+
+.th-editorial-item.is-secondary .th-row-body h3 {
+  color: var(--text-secondary);
+}
+
+.th-editorial-item.is-secondary:hover .th-row-body h3 {
+  color: var(--text-primary);
+}
+
+.th-editorial-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-panel);
+  padding: var(--space-panel) 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.th-editorial-row.is-static {
+  cursor: default;
+}
+
+.th-row-index {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta-size);
+  color: var(--text-muted);
+  padding-top: 3px;
+}
+
+.th-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.th-row-meta {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta-size);
+  letter-spacing: var(--type-meta-tracking);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.th-row-body h3 {
+  margin: 0;
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-leading);
+  font-weight: var(--type-h4-weight);
+  color: var(--text-primary);
+  transition: color var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.th-row-body p {
+  margin: 0;
+  max-width: var(--measure-prose);
+  font-size: var(--type-body-s-size);
+  line-height: var(--type-body-s-leading);
+  color: var(--text-secondary);
+}
+
+.th-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.th-row-chevron {
+  color: var(--text-muted);
+}
+
+.th-draft-drawer {
+  margin: 0 0 var(--space-panel) 60px;
+  padding: var(--space-inline) var(--space-stack);
+  border-left: 2px solid var(--border-accent-subtle);
+  background: var(--surface-subtle);
+}
+
+.th-draft-drawer p {
+  margin: 0;
+  font-size: var(--type-body-s-size);
+  color: var(--text-secondary);
+}
+
+/* Honest Editorial Empty State */
+.th-empty-editorial {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-tight);
-  padding: var(--space-section);
+  gap: var(--space-inline);
+  padding: var(--space-hero) var(--space-section);
+  border: var(--stroke-hairline) var(--divider-style) var(--border-subtle);
+  border-radius: var(--card-radius);
+  background: var(--surface-raised);
 }
 
-.think-empty-card h3 {
-  margin: var(--space-2xs) 0 0;
-  font-size: var(--type-title-size);
-  font-weight: var(--type-title-weight);
+.th-empty-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--type-meta-size);
+  letter-spacing: var(--type-meta-tracking);
+  color: var(--text-muted);
 }
 
-.think-empty-card p {
+.th-empty-editorial h3 {
   margin: 0;
-  font-size: var(--type-caption-size);
-  line-height: 1.65;
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-leading);
+  color: var(--text-primary);
+}
+
+.th-empty-editorial p {
+  margin: 0;
   max-width: var(--measure-prose);
+  font-size: var(--type-body-s-size);
+  line-height: var(--type-body-s-leading);
+  color: var(--text-secondary);
+}
+
+/* Collections */
+.th-collection-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.th-collection-taxonomy {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-stack);
+}
+
+.th-collection-tax-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--space-inline);
+  border-top: var(--stroke-hairline) var(--divider-style) var(--border-subtle);
+}
+
+.th-collection-tax-label {
+  font-family: var(--font-mono);
+  font-size: var(--type-meta-size);
+  letter-spacing: var(--type-meta-tracking);
+  color: var(--action-accent-text);
+  font-weight: 500;
+}
+
+.th-collection-tax-item p {
+  margin: 0;
+  font-size: var(--type-body-s-size);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .th-collection-taxonomy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 720px) {
-  .think-essay-trigger {
+  .th-editorial-row {
     grid-template-columns: 28px minmax(0, 1fr);
+    gap: var(--space-inline);
   }
 
-  .think-essay-trigger .ds-badge {
+  .th-row-right {
     grid-column: 2;
     justify-self: start;
   }
 
-  .think-essay-draft-note {
-    padding-left: 44px;
+  .th-draft-drawer {
+    margin-left: 0;
+  }
+
+  .th-collection-taxonomy {
+    grid-template-columns: 1fr;
   }
 }
