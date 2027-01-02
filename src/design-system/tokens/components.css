@@ -98,11 +98,27 @@
   --widget-radius: var(--card-radius);
   --widget-row-min: 148px;
 
-  /* Layout Rhythm & Alignment Guardrails */
+  /* Layout Rhythm, Grid & Alignment Guardrails */
+  --layout-max-width: var(--raw-layout-max);
+  --layout-gutter: var(--raw-layout-gutter);
+  --measure-lead: var(--raw-measure-lead);
+  --measure-prose: var(--raw-measure-prose);
   --section-gap-y: var(--space-section);
   --shell-bottom-clearance: 96px;
   --card-meta-height: 20px;
   --card-summary-lines: 3;
+
+  /* Iconography & Media Aspect Ratio Aliases */
+  --icon-xs: var(--raw-icon-xs);
+  --icon-sm: var(--raw-icon-sm);
+  --icon-md: var(--raw-icon-md);
+  --icon-lg: var(--raw-icon-lg);
+  --stroke-hairline: var(--raw-stroke-hairline);
+  --stroke-strong: var(--raw-stroke-strong);
+  --ratio-wide: var(--raw-ratio-wide);
+  --ratio-card: var(--raw-ratio-card);
+  --ratio-square: var(--raw-ratio-square);
+  --ratio-mobile: var(--raw-ratio-mobile);
 
   /* Global Typography Variants */
   --type-display-size: clamp(1.9rem, 4vw, var(--raw-text-3xl));
@@ -174,8 +190,44 @@ kbd {
   box-shadow: var(--focus-ring);
 }
 
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+/* Tabular numerals utility for frame counters, years, durations, and live sliders */
+.ds-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact density axis (ATOM63) */
+[data-density='compact'] {
+  --card-padding: 10px;
+  --tile-body-padding: var(--space-inline);
+  --widget-padding: 16px;
+  --grid-gap: 10px;
+  --tag-padding-y: 2px;
+  --tag-padding-x: 9px;
+}
+
+@keyframes ds-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-speed-scale: 0.01;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-subtle: var(--border-strong);
+    --opacity-muted: 0.9;
   }
 }

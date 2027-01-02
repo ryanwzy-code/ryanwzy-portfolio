@@ -167,11 +167,12 @@
   border-radius: var(--pill-radius);
   background: var(--surface-raised);
   border: var(--card-edge);
+  box-shadow: var(--elevation-float);
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: var(--type-mono-size);
   white-space: nowrap;
-  z-index: 40;
+  z-index: var(--z-popover);
 }
 
 .ds-hero {
@@ -312,7 +313,7 @@
   font-weight: var(--type-title-weight);
 }
 
-/* Floating Appearance Bar + Icon Controls + Gooey Metaball Spectrum Drop-Up */
+/* Floating Appearance Bar + Icon Controls + Drop-Up Menus */
 .ds-debug-bar {
   position: fixed;
   right: var(--space-stack);
@@ -325,7 +326,8 @@
   background: var(--surface-raised);
   border: var(--card-edge);
   border-radius: var(--pill-radius);
-  z-index: 50;
+  box-shadow: var(--elevation-float);
+  z-index: var(--z-dock);
 }
 
 .ds-dock-icon-btn {
@@ -382,13 +384,28 @@
   position: absolute;
   right: -2px;
   bottom: calc(100% + 10px);
-  width: 144px;
+  width: 148px;
   padding: 6px;
   background: var(--surface-raised);
   border: var(--card-edge);
   border-radius: var(--card-radius);
+  box-shadow: var(--elevation-float);
   transform-origin: bottom right;
-  z-index: 60;
+  z-index: var(--z-menu);
+}
+
+.ds-style-row-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.ds-spectrum-row[data-active='true'] .ds-style-row-glyph {
+  color: var(--action-accent-text);
 }
 
 .ds-spectrum-rows {

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useDesignSystem } from '../design-system/motion/MotionContext';
-import { getCaseStudy } from '../content/cases';
+import { formatCredits, getCaseStudy } from '../content/cases';
 import { CaseShell, ReelStage } from '../design-system/containers/Containers';
 import { StatWidget, WidgetGrid } from '../design-system/containers/Widgets';
 import {
@@ -31,6 +31,7 @@ export function CaseStudyView({ caseId, onClose }: { caseId: string; onClose: ()
       title={data.title}
       summary={data.summary}
       badges={[data.eyebrow, data.year]}
+      logoSrc={data.logoSrc}
       onClose={onClose}
     >
       <div className="case-view-stack">
@@ -81,9 +82,22 @@ export function CaseStudyView({ caseId, onClose }: { caseId: string; onClose: ()
           />
         )}
 
-        {(data.credits || data.tools || data.externalLink) && (
+        {(data.credits?.length || data.tools || data.externalLink) && (
           <footer className="case-credits-bar">
-            <span>{[data.credits, data.tools].filter(Boolean).join(' · ')}</span>
+            <div className="case-credits-body">
+              {data.credits && data.credits.length > 0 && (
+                <ul className="case-credits-list" aria-label={lang === 'zh' ? '制作学分' : 'Credits'}>
+                  {formatCredits(data.credits, lang).map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              )}
+              {data.tools && (
+                <p className="case-credits-tools">
+                  {lang === 'zh' ? '工具' : 'Tools'} — {data.tools}
+                </p>
+              )}
+            </div>
             {data.externalLink && (
               <a
                 href={data.externalLink.href}

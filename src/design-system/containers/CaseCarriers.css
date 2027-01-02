@@ -38,6 +38,8 @@
   background: var(--surface-raised);
   border: var(--card-edge);
   border-radius: var(--card-radius);
+  box-shadow: var(--elevation-card);
+  clip-path: var(--clip-card);
 }
 
 .ds-compare-label {
@@ -119,14 +121,32 @@
   background: var(--surface-raised);
   border: var(--card-edge);
   border-radius: var(--card-radius);
+  box-shadow: var(--elevation-card);
+  clip-path: var(--clip-card);
   margin: 0;
 }
 
 .ds-gallery-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 var(--space-2xs);
+  min-width: 0;
+}
+
+.ds-gallery-caption-title {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-gallery-caption-note {
   font-family: var(--font-mono);
   font-size: var(--type-mono-size);
   color: var(--text-muted);
-  padding: 0 var(--space-2xs);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -191,7 +211,7 @@
 .ds-lightbox-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -220,6 +240,7 @@
   overflow: hidden;
   border: var(--card-edge);
   background: var(--surface-raised);
+  box-shadow: var(--elevation-modal);
 }
 
 .ds-lightbox-media {
@@ -278,6 +299,8 @@
   background: var(--surface-raised);
   border: var(--card-edge);
   border-radius: var(--card-radius);
+  box-shadow: var(--elevation-card);
+  clip-path: var(--clip-card);
 }
 
 .ds-chapter-tabs {

@@ -64,19 +64,19 @@ export const PORTFOLIO_ADRS: ArchitectureDecision[] = [
   },
   {
     id: 'ADR-002',
-    title: 'Orthogonal Mode x Theme Axes (Per-Project Reskin)',
+    title: '3 Orthogonal Axes (Mode × Theme × Material Style)',
     decision:
-      'data-mode (dark | light) and data-theme (kinetic | firefly | paper | obsidian) compose independently, including locally on <CaseShell data-theme="...">.',
-    why: 'Each motion case study can adopt its own brand palette without breaking global dark/light mode or duplicating component CSS.',
+      'data-mode (dark | light), data-theme (8 vivid chromatic themes + mono achromatic gallery), and data-style (editorial | tactile | chamfer) compose independently, including locally on <CaseShell data-theme="...">.',
+    why: 'Each motion case study and live showcase can combine luminance, brand hue, and physical material without duplicating component CSS.',
     enforcedBy: 'npm run sync:themes && npm run check:themes',
   },
   {
     id: 'ADR-003',
-    title: 'Neutral-First Hierarchy & Single Accent Highlight',
+    title: 'Vivid Highlight Fill vs. Decoupled Accent Ink + Mono Mode',
     decision:
-      '90% of UI structure uses neutral surfaces and borders; --action-primary is reserved strictly for primary CTAs, active filters, and focus rings.',
-    why: 'Motion reels and visual case studies are colorful; a restrained chrome keeps the artwork as the focal point.',
-    enforcedBy: 'npm run check:contrast (48 WCAG 2.1 AA pairs)',
+      '90% of UI structure uses neutral surfaces; --action-primary stays vivid with dark ink in both dark and light modes (no muddy light darkening or forced white text inversion), while --action-accent-text uses a separate AA-verified ink for colored text on light surfaces. Mono theme stays strictly black/white.',
+    why: 'Preserves brand energy across modes while guaranteeing readable text and crisp 1px edges on bright fills.',
+    enforcedBy: 'npm run check:contrast (144 WCAG 2.1 AA pairs)',
   },
   {
     id: 'ADR-004',
@@ -101,6 +101,14 @@ export const PORTFOLIO_ADRS: ArchitectureDecision[] = [
       'Every case cover, preview video, chapter clip, comparison pair, and gallery item is indexed in Notion and synced to src/content/notion-cms.json.',
     why: 'Non-destructive curation: reorder, hide, or add case media in Notion without touching React component code.',
     enforcedBy: 'npm run sync:notion',
+  },
+  {
+    id: 'ADR-007',
+    title: 'ChamferRig 4-Corner Vertex-Rounded Geometry & 9-Slice SVG Stroke',
+    decision:
+      'Under data-style="chamfer", roundness fillets the 8 chamfer vertices (135° junctions) with circular arcs while keeping 45° bevel segments straight; clip-path uses native CSS shape() and full-perimeter strokes use a single :root 9-slice SVG border-image.',
+    why: 'Matches ChamferRig v1.1 math with zero ResizeObserver, zero per-card SVG DOM nodes, and zero GPU filter overhead.',
+    enforcedBy: 'chamferGeometry.ts + chamfer-stroke.css',
   },
 ];
 

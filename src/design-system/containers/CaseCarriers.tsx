@@ -184,7 +184,14 @@ export function ShowcaseGallery({
                 ) : (
                   <MediaFrame aspect="4/3" alt={item.label} placeholderLabel={item.label} />
                 )}
-                {showCaptions && <figcaption className="ds-gallery-caption">{item.label}</figcaption>}
+                {showCaptions && (
+                  <figcaption className="ds-gallery-caption">
+                    <span className="ds-gallery-caption-title">{item.label}</span>
+                    {item.caption && (
+                      <span className="ds-gallery-caption-note">{item.caption}</span>
+                    )}
+                  </figcaption>
+                )}
               </motion.figure>
             );
           })}
@@ -216,7 +223,14 @@ export function ShowcaseGallery({
                   aspect={aspect}
                   placeholderLabel={item.label}
                 />
-                {showCaptions && <figcaption className="ds-gallery-caption">{item.label}</figcaption>}
+                {showCaptions && (
+                  <figcaption className="ds-gallery-caption">
+                    <span className="ds-gallery-caption-title">{item.label}</span>
+                    {item.caption && (
+                      <span className="ds-gallery-caption-note">{item.caption}</span>
+                    )}
+                  </figcaption>
+                )}
               </motion.figure>
             );
           })}

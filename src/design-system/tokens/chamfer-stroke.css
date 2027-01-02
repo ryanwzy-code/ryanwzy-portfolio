@@ -1,0 +1,160 @@
+/**
+ * ChamferRig 9-slice SVG perimeter stroke (only active under [data-style='chamfer']).
+ * - Unified across Card, Control, and Tag/Badge tiers.
+ * - Zero ResizeObserver, zero per-card SVG DOM nodes, zero filter/drop-shadow.
+ * - Corners are sliced 1:1 at exact pixel coordinates; only straight middle edges stretch.
+ * - Pure CSS `:hover` swaps `border-image-source` to the accent stroke.
+ */
+
+/* ============================================================================
+ * TIER 1: CARDS, CONTAINERS & PANELS (--clip-card + --chamfer-stroke-img)
+ * ============================================================================ */
+[data-style='chamfer'] :is(
+  .ds-card,
+  .ds-project-tile,
+  .ds-widget-shell,
+  .ds-app-tile,
+  .ds-case-shell,
+  .ds-gallery-item,
+  .ds-compare-pane,
+  .ds-chapter-reel,
+  .ds-reel-stage,
+  .ds-media-frame,
+  .cat-tag-filter-bar,
+  .studio-inspector,
+  .studio-token-card,
+  .studio-adr-card,
+  .studio-pattern-card,
+  .studio-guardrail-card
+) {
+  position: relative;
+  border-color: transparent;
+  clip-path: var(--clip-card);
+}
+
+[data-style='chamfer'] :is(
+  .ds-card,
+  .ds-project-tile,
+  .ds-widget-shell,
+  .ds-app-tile,
+  .ds-case-shell,
+  .ds-gallery-item,
+  .ds-compare-pane,
+  .ds-chapter-reel,
+  .ds-reel-stage,
+  .ds-media-frame,
+  .cat-tag-filter-bar,
+  .studio-inspector,
+  .studio-token-card,
+  .studio-adr-card,
+  .studio-pattern-card,
+  .studio-guardrail-card
+)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--chamfer-slice-px);
+  border-image-source: var(--chamfer-stroke-img);
+  border-image-slice: var(--chamfer-slice);
+  border-image-width: var(--chamfer-slice-px);
+  border-image-outset: 0;
+  border-image-repeat: stretch;
+}
+
+[data-style='chamfer'] :is(
+  .ds-card,
+  .ds-project-tile,
+  .ds-widget-shell,
+  .ds-app-tile,
+  .ds-gallery-item,
+  .ds-compare-pane,
+  .studio-token-card,
+  .studio-adr-card,
+  .studio-pattern-card
+):hover::after {
+  border-image-source: var(--chamfer-stroke-hover-img);
+}
+
+/* ============================================================================
+ * TIER 2: CONTROLS (--clip-control + --chamfer-ctrl-stroke-img)
+ * Buttons keep ::after for the Hit-Area Rule, so stroke lives on ::before.
+ * ============================================================================ */
+[data-style='chamfer'] :is(
+  .ds-button,
+  .ds-segmented-item,
+  .ds-toast
+) {
+  position: relative;
+  border-color: transparent;
+  clip-path: var(--clip-control);
+}
+
+[data-style='chamfer'] :is(
+  .ds-button,
+  .ds-segmented-item,
+  .ds-toast
+)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--chamfer-ctrl-slice-px);
+  border-image-source: var(--chamfer-ctrl-stroke-img);
+  border-image-slice: var(--chamfer-ctrl-slice);
+  border-image-width: var(--chamfer-ctrl-slice-px);
+  border-image-outset: 0;
+  border-image-repeat: stretch;
+}
+
+[data-style='chamfer'] :is(
+  .ds-button,
+  .ds-segmented-item
+):hover:not(:disabled)::before {
+  border-image-source: var(--chamfer-ctrl-stroke-hover-img);
+}
+
+[data-style='chamfer'] .ds-button[data-variant='primary']::before,
+[data-style='chamfer'] .ds-button[data-variant='ghost']::before,
+[data-style='chamfer'] .ds-segmented-item[data-active='true']::before {
+  content: none;
+}
+
+/* ============================================================================
+ * TIER 3: TAGS & BADGES (--clip-badge + --chamfer-badge-stroke-img)
+ * ============================================================================ */
+[data-style='chamfer'] :is(.ds-tag, .ds-badge) {
+  position: relative;
+  border-color: transparent;
+  clip-path: var(--clip-badge);
+}
+
+[data-style='chamfer'] :is(.ds-tag, .ds-badge)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--chamfer-badge-slice-px);
+  border-image-source: var(--chamfer-badge-stroke-img);
+  border-image-slice: var(--chamfer-badge-slice);
+  border-image-width: var(--chamfer-badge-slice-px);
+  border-image-outset: 0;
+  border-image-repeat: stretch;
+}
+
+[data-style='chamfer'] .ds-tag[data-interactive='true']:hover::after {
+  border-image-source: var(--chamfer-badge-stroke-hover-img);
+}
+
+[data-style='chamfer'] .ds-tag[data-active='true']::after {
+  content: none;
+}

@@ -1,6 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { MotionSpeed } from './tokens';
 import type { CardEdgeStyle, ThemeId, ThemeMode } from '../themes/registry';
+import { resolveThemeElements } from '../themes/registry';
+import { STYLE_IDS, type StyleId } from '../themes/styles';
+import {
+  buildChamferClipShape,
+  buildChamferStrokeDataUri,
+} from '../themes/chamferGeometry';
 
 export type AppView = 'portfolio' | 'studio' | 'resume';
 export type AppLang = 'en' | 'zh';
@@ -35,6 +41,12 @@ interface DesignSystemState {
   toggleMode: () => void;
   theme: ThemeId;
   setTheme: (t: ThemeId) => void;
+  style: StyleId;
+  setStyle: (s: StyleId) => void;
+  chamferSize: number;
+  setChamferSize: (px: number) => void;
+  chamferRoundness: number;
+  setChamferRoundness: (px: number) => void;
   speed: MotionSpeed;
   setSpeed: (s: MotionSpeed) => void;
   debug: boolean;
@@ -64,6 +76,18 @@ function getInitialView(): AppView {
 
 const DEBUG_STORAGE_KEY = 'ryanwzy-ds-debug';
 const LANG_STORAGE_KEY = 'ryanwzy-ds-lang';
+const STYLE_STORAGE_KEY = 'ryanwzy-ds-style';
+
+function getInitialStyle(): StyleId {
+  if (typeof window === 'undefined') return 'editorial';
+  try {
+    const saved = window.localStorage.getItem(STYLE_STORAGE_KEY);
+    if (saved && (STYLE_IDS as string[]).includes(saved)) return saved as StyleId;
+  } catch {
+    // ignore storage errors
+  }
+  return 'editorial';
+}
 
 function getInitialLang(): AppLang {
   if (typeof window === 'undefined') return 'en';
@@ -107,6 +131,9 @@ const DIRECT_VAR_MAP: Array<[keyof LiveTokenOverrides, string]> = [
 export function DesignSystemProvider({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<ThemeMode>('dark');
   const [theme, setTheme] = useState<ThemeId>('lime');
+  const [style, setStyle] = useState<StyleId>(getInitialStyle);
+  const [chamferSize, setChamferSize] = useState<number>(14);
+  const [chamferRoundness, setChamferRoundness] = useState<number>(6);
   const [speed, setSpeed] = useState<MotionSpeed>(1);
   const [debug, setDebug] = useState<boolean>(getInitialDebug);
   const [view, setViewState] = useState<AppView>(getInitialView);
@@ -150,6 +177,82 @@ export function DesignSystemProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-style', style);
+    try {
+      window.localStorage.setItem(STYLE_STORAGE_KEY, style);
+    } catch {
+      // ignore storage errors
+    }
+  }, [style]);
+
+  // Compute ChamferRig geometry + 9-slice SVG stroke data-URIs once on :root
+  useEffect(() => {
+    const root = document.documentElement;
+    const vars = [
+      '--clip-card',
+      '--clip-control',
+      '--clip-badge',
+      '--chamfer-stroke-img',
+      '--chamfer-stroke-hover-img',
+      '--chamfer-slice',
+      '--chamfer-slice-px',
+      '--chamfer-ctrl-stroke-img',
+      '--chamfer-ctrl-stroke-hover-img',
+      '--chamfer-ctrl-slice',
+      '--chamfer-ctrl-slice-px',
+      '--chamfer-badge-stroke-img',
+      '--chamfer-badge-stroke-hover-img',
+      '--chamfer-badge-slice',
+      '--chamfer-badge-slice-px',
+    ];
+    if (style !== 'chamfer') {
+      vars.forEach((v) => root.style.removeProperty(v));
+      return;
+    }
+
+    const resolved = resolveThemeElements(theme, mode);
+    const restCardStroke = overrides.borderSubtle ?? resolved.borderSubtle;
+    const restCtrlStroke = overrides.borderStrong ?? resolved.borderStrong;
+    // In light mode, vivid chromatic fills can be bright on white, so use accentInk for crisp 1px perimeter strokes
+    // (in dark mode and mono light mode, accentInk === accent).
+    const hoverStroke =
+      overrides.accent ?? (mode === 'light' ? resolved.accentInk : resolved.accent);
+
+    // Proportional scaling across card -> control -> badge/tag, honoring 0 cleanly
+    // and staying safely within control (~36px) & tag (~24-32px) heights at max slider values
+    const ctrlSize = Math.min(12, chamferSize * 0.35);
+    const ctrlRound = Math.min(24, chamferRoundness * 0.35);
+    const badgeSize = Math.min(7, chamferSize * 0.22);
+    const badgeRound = Math.min(14, chamferRoundness * 0.22);
+
+    const cardRest = buildChamferStrokeDataUri(chamferSize, chamferRoundness, restCardStroke, 1);
+    const cardHover = buildChamferStrokeDataUri(chamferSize, chamferRoundness, hoverStroke, 1);
+    const ctrlRest = buildChamferStrokeDataUri(ctrlSize, ctrlRound, restCtrlStroke, 1);
+    const ctrlHover = buildChamferStrokeDataUri(ctrlSize, ctrlRound, hoverStroke, 1);
+    const badgeRest = buildChamferStrokeDataUri(badgeSize, badgeRound, restCtrlStroke, 1);
+    const badgeHover = buildChamferStrokeDataUri(badgeSize, badgeRound, hoverStroke, 1);
+
+    root.style.setProperty('--clip-card', buildChamferClipShape(chamferSize, chamferRoundness));
+    root.style.setProperty('--clip-control', buildChamferClipShape(ctrlSize, ctrlRound));
+    root.style.setProperty('--clip-badge', buildChamferClipShape(badgeSize, badgeRound));
+
+    root.style.setProperty('--chamfer-stroke-img', cardRest.uri);
+    root.style.setProperty('--chamfer-stroke-hover-img', cardHover.uri);
+    root.style.setProperty('--chamfer-slice', String(cardRest.slice));
+    root.style.setProperty('--chamfer-slice-px', `${cardRest.slice}px`);
+
+    root.style.setProperty('--chamfer-ctrl-stroke-img', ctrlRest.uri);
+    root.style.setProperty('--chamfer-ctrl-stroke-hover-img', ctrlHover.uri);
+    root.style.setProperty('--chamfer-ctrl-slice', String(ctrlRest.slice));
+    root.style.setProperty('--chamfer-ctrl-slice-px', `${ctrlRest.slice}px`);
+
+    root.style.setProperty('--chamfer-badge-stroke-img', badgeRest.uri);
+    root.style.setProperty('--chamfer-badge-stroke-hover-img', badgeHover.uri);
+    root.style.setProperty('--chamfer-badge-slice', String(badgeRest.slice));
+    root.style.setProperty('--chamfer-badge-slice-px', `${badgeRest.slice}px`);
+  }, [style, theme, mode, overrides.borderSubtle, overrides.borderStrong, overrides.accent, chamferSize, chamferRoundness]);
 
   useEffect(() => {
     document.documentElement.style.setProperty('--motion-speed-scale', String(1 / speed));
@@ -283,6 +386,12 @@ export function DesignSystemProvider({ children }: { children: React.ReactNode }
         toggleMode: () => setMode((m) => (m === 'dark' ? 'light' : 'dark')),
         theme,
         setTheme,
+        style,
+        setStyle,
+        chamferSize,
+        setChamferSize,
+        chamferRoundness,
+        setChamferRoundness,
         speed,
         setSpeed,
         debug,

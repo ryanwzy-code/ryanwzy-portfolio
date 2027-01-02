@@ -7,7 +7,8 @@ export type ThemeId =
   | 'violet'
   | 'magenta'
   | 'vermilion'
-  | 'amber';
+  | 'amber'
+  | 'mono';
 export type CardEdgeStyle = 'crisp' | 'hairline' | 'accent';
 
 export interface ThemeLevers {
@@ -15,6 +16,8 @@ export interface ThemeLevers {
   accent: string;
   accentHover: string;
   accentText: string;
+  /** Readable accent ink for text/links on page/raised surfaces (decoupled from vivid highlight fill) */
+  accentInk?: string;
   surfaceTint: string;
   cardRadius: string;
   cardEdgeStyle: CardEdgeStyle;
@@ -41,6 +44,7 @@ export interface ResolvedThemeElements {
   accent: string;
   accentHover: string;
   accentText: string;
+  accentInk: string;
   surfaceTint: string;
   surfaceRaised: string;
   surfaceSubtle: string;
@@ -126,14 +130,16 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
         accent: '#c8ff4d',
         accentHover: '#d9ff80',
         accentText: '#0c0c0b',
+        accentInk: '#c8ff4d',
         surfaceTint: '#0c0c0b',
         cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#3d6b00',
-        accentHover: '#2e5200',
-        accentText: '#ffffff',
+        accent: '#c8ff4d',
+        accentHover: '#b8f235',
+        accentText: '#0c0c0b',
+        accentInk: '#3d6b00',
         surfaceTint: '#f8f8f7',
         cardRadius: '12px',
         cardEdgeStyle: 'crisp',
@@ -149,14 +155,16 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
         accent: '#34e89e',
         accentHover: '#66f0b6',
         accentText: '#0c0c0b',
+        accentInk: '#34e89e',
         surfaceTint: '#0c0c0b',
         cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#0d6e52',
-        accentHover: '#09553f',
-        accentText: '#ffffff',
+        accent: '#34e89e',
+        accentHover: '#1fd98d',
+        accentText: '#0c0c0b',
+        accentInk: '#0d6e52',
         surfaceTint: '#f8f8f7',
         cardRadius: '12px',
         cardEdgeStyle: 'crisp',
@@ -172,14 +180,16 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
         accent: '#4de8ff',
         accentHover: '#80efff',
         accentText: '#0c0c0b',
+        accentInk: '#4de8ff',
         surfaceTint: '#0c0c0b',
         cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#00687a',
-        accentHover: '#005160',
-        accentText: '#ffffff',
+        accent: '#4de8ff',
+        accentHover: '#26dcfa',
+        accentText: '#0c0c0b',
+        accentInk: '#00687a',
         surfaceTint: '#f8f8f7',
         cardRadius: '12px',
         cardEdgeStyle: 'crisp',
@@ -195,14 +205,16 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
         accent: '#7aa8ff',
         accentHover: '#9ec0ff',
         accentText: '#0c0c0b',
+        accentInk: '#7aa8ff',
         surfaceTint: '#0c0c0b',
         cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#1d4ed8',
-        accentHover: '#1e40af',
-        accentText: '#ffffff',
+        accent: '#7aa8ff',
+        accentHover: '#5e94ff',
+        accentText: '#0c0c0b',
+        accentInk: '#1d4ed8',
         surfaceTint: '#f8f8f7',
         cardRadius: '12px',
         cardEdgeStyle: 'crisp',
@@ -218,14 +230,16 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
         accent: '#b794ff',
         accentHover: '#ccb3ff',
         accentText: '#0c0c0b',
+        accentInk: '#b794ff',
         surfaceTint: '#0c0c0b',
         cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#6d28d9',
-        accentHover: '#5b21b6',
-        accentText: '#ffffff',
+        accent: '#b794ff',
+        accentHover: '#a278ff',
+        accentText: '#0c0c0b',
+        accentInk: '#6d28d9',
         surfaceTint: '#f8f8f7',
         cardRadius: '12px',
         cardEdgeStyle: 'crisp',
@@ -241,14 +255,16 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
         accent: '#ff7ad9',
         accentHover: '#ff9ee3',
         accentText: '#0c0c0b',
+        accentInk: '#ff7ad9',
         surfaceTint: '#0c0c0b',
         cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#be185d',
-        accentHover: '#9d174d',
-        accentText: '#ffffff',
+        accent: '#ff7ad9',
+        accentHover: '#ff5ccf',
+        accentText: '#0c0c0b',
+        accentInk: '#be185d',
         surfaceTint: '#f8f8f7',
         cardRadius: '12px',
         cardEdgeStyle: 'crisp',
@@ -264,14 +280,16 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
         accent: '#ff7043',
         accentHover: '#ff8f6b',
         accentText: '#0c0c0b',
+        accentInk: '#ff7043',
         surfaceTint: '#0c0c0b',
         cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#c22f0a',
-        accentHover: '#9e2508',
-        accentText: '#ffffff',
+        accent: '#ff7043',
+        accentHover: '#ff5722',
+        accentText: '#0c0c0b',
+        accentInk: '#c22f0a',
         surfaceTint: '#f8f8f7',
         cardRadius: '12px',
         cardEdgeStyle: 'crisp',
@@ -287,14 +305,41 @@ export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
         accent: '#ffc43d',
         accentHover: '#ffd36b',
         accentText: '#0c0c0b',
+        accentInk: '#ffc43d',
         surfaceTint: '#0c0c0b',
         cardRadius: '12px',
         cardEdgeStyle: 'accent',
       },
       light: {
-        accent: '#9a5800',
-        accentHover: '#7c4700',
+        accent: '#ffc43d',
+        accentHover: '#ffb619',
+        accentText: '#0c0c0b',
+        accentInk: '#9a5800',
+        surfaceTint: '#f8f8f7',
+        cardRadius: '12px',
+        cardEdgeStyle: 'crisp',
+      },
+    },
+  },
+  mono: {
+    id: 'mono',
+    name: 'Mono',
+    tagline: 'Achromatic black & white gallery · WCAG 2.1 AA verified',
+    modes: {
+      dark: {
+        accent: '#f8f8f7',
+        accentHover: '#ffffff',
+        accentText: '#0c0c0b',
+        accentInk: '#f8f8f7',
+        surfaceTint: '#0c0c0b',
+        cardRadius: '12px',
+        cardEdgeStyle: 'hairline',
+      },
+      light: {
+        accent: '#0c0c0b',
+        accentHover: '#232320',
         accentText: '#ffffff',
+        accentInk: '#0c0c0b',
         surfaceTint: '#f8f8f7',
         cardRadius: '12px',
         cardEdgeStyle: 'crisp',
@@ -312,6 +357,7 @@ export function resolveThemeElements(theme: ThemeId, mode: ThemeMode): ResolvedT
     accent: levers.accent,
     accentHover: levers.accentHover,
     accentText: levers.accentText,
+    accentInk: levers.accentInk ?? levers.accent,
     surfaceTint: levers.surfaceTint,
     surfaceRaised: levers.surfaceRaised ?? base.surfaceRaised,
     surfaceSubtle: levers.surfaceSubtle ?? base.surfaceSubtle,

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useDesignSystem } from '../motion/MotionContext';
 import type { ThemeId } from '../themes/registry';
-import { Badge, Button, Tag, type TagTone } from '../primitives/Primitives';
+import { Badge, Button, Tag, TypewriterText, type TagTone } from '../primitives/Primitives';
 import './Containers.css';
 
 /* ============================================================================
@@ -329,39 +329,49 @@ export function ProjectTile({
               />
             )}
           </div>
+          {summary && (
+            <div className="ds-tile-hud" data-visible={hovered ? 'true' : 'false'}>
+              <p className="ds-tile-hud-copy">
+                <TypewriterText text={summary} active={hovered} />
+              </p>
+            </div>
+          )}
         </div>
       )}
 
       <div className="ds-tile-body">
-        <div className="ds-project-meta">
-          <span>{category}</span>
-          <span>{year}</span>
+        <div className="ds-tile-head">
+          <h4 className="ds-project-title ds-tile-title">{title}</h4>
+          <span className="ds-tile-year-arrow">
+            <span className="ds-num">{year}</span>
+            {(interactive || href) && (
+              <span className="ds-tile-arrow" aria-hidden="true">
+                ↗
+              </span>
+            )}
+          </span>
         </div>
-        <h4 className="ds-project-title">{title}</h4>
-        <p className="ds-muted ds-tile-summary">{summary}</p>
-        <div className="ds-tile-footer">
+        <div className="ds-tile-subrow">
+          <span className="ds-tile-category">{category}</span>
           <div className="ds-tile-tags">
-            {tags.map((t) => (
+            {tags.slice(0, 3).map((t) => (
               <Tag key={t.label} tone={t.tone}>
                 {t.label}
               </Tag>
             ))}
           </div>
-          {href && (
-            <a
-              href={href}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noreferrer' : undefined}
-              className="ds-tile-link"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {actionLabel ?? 'Open'} &rarr;
-            </a>
-          )}
-          {interactive && !href && (
-            <span className="ds-tile-link">{actionLabel ?? 'Open Case'} &rarr;</span>
-          )}
         </div>
+        {href && (
+          <a
+            href={href}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noreferrer' : undefined}
+            className="ds-tile-link"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {actionLabel ?? 'Open'} &rarr;
+          </a>
+        )}
       </div>
     </article>
   );

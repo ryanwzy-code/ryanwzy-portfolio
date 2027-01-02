@@ -31,12 +31,19 @@
   background: var(--surface-raised);
   border: var(--card-edge);
   border-radius: var(--widget-radius);
+  box-shadow: var(--elevation-card);
+  clip-path: var(--clip-card);
   min-width: 0;
-  transition: border-color var(--motion-hover-duration) var(--motion-tactile-curve);
+  transition:
+    border-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    box-shadow var(--motion-hover-duration) var(--motion-tactile-curve),
+    transform var(--motion-hover-duration) var(--motion-tactile-curve);
 }
 
 .ds-widget-shell:hover {
   border: var(--card-edge-hover);
+  box-shadow: var(--elevation-card-hover);
+  transform: translateY(var(--card-hover-y));
 }
 
 .ds-widget-shell[data-surface='subtle'] {

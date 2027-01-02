@@ -89,6 +89,8 @@
   background: var(--reel-bg);
   border: var(--reel-border);
   border-radius: var(--reel-radius);
+  box-shadow: var(--elevation-card);
+  clip-path: var(--clip-card);
   overflow: hidden;
 }
 
@@ -136,14 +138,21 @@
   background: var(--tile-bg);
   border: var(--tile-border);
   border-radius: var(--tile-radius);
+  box-shadow: var(--elevation-card);
+  clip-path: var(--clip-card);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color var(--motion-hover-duration) var(--motion-tactile-curve);
+  transition:
+    border-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    box-shadow var(--motion-hover-duration) var(--motion-tactile-curve),
+    transform var(--motion-hover-duration) var(--motion-tactile-curve);
 }
 
 .ds-project-tile:hover {
   border: var(--tile-border-hover);
+  box-shadow: var(--elevation-card-hover);
+  transform: translateY(var(--card-hover-y));
 }
 
 .ds-project-tile.is-clickable {
@@ -159,19 +168,23 @@
 .ds-tile-cover-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--ratio-card);
   overflow: hidden;
   background: var(--frame-bg);
+  border: none;
   border-bottom: 1px solid var(--border-subtle);
+  box-shadow: none;
 }
 
 .ds-tile-cover-zoom {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   transform: scale(1);
   transition: transform var(--motion-enter-duration) var(--motion-enter-curve);
   will-change: transform;
+  overflow: hidden;
 }
 
 .ds-project-tile:hover .ds-tile-cover-zoom,
@@ -182,11 +195,15 @@
 .ds-tile-cover-poster,
 .ds-tile-preview-video {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  /* +1px bleed kills subpixel hairlines at clip edges / hover zoom */
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
   display: block;
   object-fit: cover;
+  border: none;
+  outline: none;
+  box-shadow: none;
 }
 
 .ds-tile-preview-video {
@@ -199,40 +216,125 @@
   opacity: 1;
 }
 
-.ds-tile-body {
-  padding: var(--tile-body-padding);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-tight);
-  flex: 1;
+/* Hover-only typewriter HUD over lower cover — zero layout shift */
+.ds-tile-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-local);
+  padding: var(--space-inline) var(--space-stack);
+  background: var(--tile-hud-bg);
+  backdrop-filter: blur(var(--backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--backdrop-blur));
+  border-top: 1px solid var(--tile-hud-border);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity var(--motion-hover-duration) var(--motion-tactile-curve),
+    transform var(--motion-exit-duration) var(--motion-enter-curve);
 }
 
-.ds-tile-summary {
+.ds-tile-hud[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ds-tile-hud-copy {
   margin: 0;
+  font-family: var(--font-mono);
   font-size: var(--type-caption-size);
-  line-height: var(--type-caption-leading);
-  flex: 1;
+  line-height: 1.5;
+  color: var(--tile-hud-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.ds-tile-footer {
+.ds-tile-body {
+  padding: var(--space-inline) var(--space-stack);
   display: flex;
   flex-direction: column;
   gap: var(--space-tight);
-  margin-top: var(--space-tight);
+}
+
+.ds-tile-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-tight);
+}
+
+.ds-tile-title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-tile-year-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  color: var(--text-muted);
+}
+
+.ds-tile-arrow {
+  display: inline-block;
+  color: var(--text-muted);
+  transition:
+    color var(--motion-hover-duration) var(--motion-tactile-curve),
+    transform var(--motion-hover-duration) var(--motion-tactile-curve);
+}
+
+.ds-project-tile:hover .ds-tile-arrow,
+.ds-project-tile[data-hovered='true'] .ds-tile-arrow {
+  color: var(--action-accent-text);
+  transform: translate(2px, -2px);
+}
+
+.ds-tile-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-tight);
+  min-height: 24px;
+}
+
+.ds-tile-category {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .ds-tile-tags {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ds-tile-tags .ds-tag {
+  padding: 1px 7px;
+  font-size: 0.68rem;
 }
 
 .ds-tile-link {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-top: var(--space-tight);
+  padding-top: var(--space-2xs);
   border-top: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: var(--type-mono-size);
@@ -283,7 +385,7 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 2;
+  z-index: var(--z-local);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -315,7 +417,7 @@
   bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 2;
+  z-index: var(--z-local);
   width: 112px;
   height: 4px;
   border-radius: var(--pill-radius);
@@ -330,6 +432,8 @@
   background: var(--case-bg);
   border: var(--case-border);
   border-radius: var(--case-radius);
+  box-shadow: var(--elevation-card);
+  clip-path: var(--clip-card);
 }
 
 .ds-case-header {
@@ -357,9 +461,10 @@
 }
 
 .ds-case-logo {
+  width: 28px;
   height: 28px;
-  width: auto;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .ds-case-header h2 {
@@ -420,13 +525,19 @@
   background: var(--surface-raised);
   border: var(--card-edge);
   border-radius: var(--card-radius);
+  box-shadow: var(--elevation-card);
+  clip-path: var(--clip-card);
   transition:
     border-color var(--motion-hover-duration) var(--motion-tactile-curve),
-    background-color var(--motion-hover-duration) var(--motion-tactile-curve);
+    background-color var(--motion-hover-duration) var(--motion-tactile-curve),
+    box-shadow var(--motion-hover-duration) var(--motion-tactile-curve),
+    transform var(--motion-hover-duration) var(--motion-tactile-curve);
 }
 
 .ds-app-tile:hover {
   border-color: var(--border-strong);
+  box-shadow: var(--elevation-card-hover);
+  transform: translateY(var(--card-hover-y));
 }
 
 .ds-app-tile[data-hovered='true'] .ds-tile-cover-zoom {

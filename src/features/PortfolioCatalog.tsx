@@ -12,7 +12,7 @@ import {
   type PillarId,
 } from '../content/catalog';
 import { CASE_PREVIEWS, CASE_STUDY_IDS } from '../content/cases';
-import { Badge, Button, Card, Tag } from '../design-system/primitives/Primitives';
+import { Badge, Button, Card, Tag, TypewriterText } from '../design-system/primitives/Primitives';
 import { AppTile, MediaGrid, ProjectTile, SectionHeader } from '../design-system/containers/Containers';
 import { FireflyCaseStudy } from './FireflyCaseStudy';
 import { CaseStudyView } from './CaseStudyView';
@@ -82,8 +82,8 @@ function CatalogCard({
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const handleEnter = () => {
-    if (!preview?.video) return;
     setHovered(true);
+    if (!preview?.video) return;
     const v = videoRef.current;
     if (v) {
       v.currentTime = 0;
@@ -92,8 +92,8 @@ function CatalogCard({
   };
 
   const handleLeave = () => {
-    if (!preview?.video) return;
     setHovered(false);
+    if (!preview?.video) return;
     const v = videoRef.current;
     if (v) {
       v.pause();
@@ -107,6 +107,8 @@ function CatalogCard({
       onClick={isInteractiveCase ? () => onOpenCase?.(item.id) : undefined}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
+      onFocus={handleEnter}
+      onBlur={handleLeave}
       role={isInteractiveCase ? 'button' : undefined}
       tabIndex={isInteractiveCase ? 0 : undefined}
       onKeyDown={
@@ -143,23 +145,19 @@ function CatalogCard({
                 />
               )}
             </div>
+            {item.summary && (
+              <div className="ds-tile-hud" data-visible={hovered ? 'true' : 'false'}>
+                <p className="ds-tile-hud-copy">
+                  <TypewriterText text={item.summary} active={hovered} />
+                </p>
+              </div>
+            )}
           </div>
         )}
-        <div className="ds-project-meta">
-          <span>{item.category}</span>
-          <span>{item.year}</span>
-        </div>
-        <h4 className="ds-project-title">{item.title}</h4>
-        <p className="ds-muted cat-summary">{item.summary}</p>
-        <div className="cat-footer">
-          <div className="cat-tags">
-            {item.tags.map((tag) => (
-              <Tag key={tag.label} tone={tag.tone}>
-                {tag.label}
-              </Tag>
-            ))}
-          </div>
-          <div className="cat-actions">
+        <div className="ds-tile-head">
+          <h4 className="ds-project-title ds-tile-title">{item.title}</h4>
+          <span className="ds-tile-year-arrow">
+            <span className="ds-num">{item.year}</span>
             {item.docHref && (
               <a
                 href={item.docHref}
@@ -171,8 +169,8 @@ function CatalogCard({
                 onClick={(e) => e.stopPropagation()}
               >
                 <svg
-                  width="16"
-                  height="16"
+                  width="14"
+                  height="14"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -197,8 +195,8 @@ function CatalogCard({
                 onClick={(e) => e.stopPropagation()}
               >
                 <svg
-                  width="16"
-                  height="16"
+                  width="14"
+                  height="14"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
@@ -208,8 +206,25 @@ function CatalogCard({
               </a>
             )}
             {isInteractiveCase && (
-              <span className="cat-link">{openCaseLabel} &rarr;</span>
+              <span className="ds-tile-arrow" aria-label={openCaseLabel}>
+                ↗
+              </span>
             )}
+          </span>
+        </div>
+        {!preview && item.summary && (
+          <p className="ds-muted cat-summary-inline">
+            {hovered ? <TypewriterText text={item.summary} active={hovered} /> : item.category}
+          </p>
+        )}
+        <div className="ds-tile-subrow">
+          <span className="ds-tile-category">{item.category}</span>
+          <div className="ds-tile-tags">
+            {item.tags.slice(0, 3).map((tag) => (
+              <Tag key={tag.label} tone={tag.tone}>
+                {tag.label}
+              </Tag>
+            ))}
           </div>
         </div>
       </div>

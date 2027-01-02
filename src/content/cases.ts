@@ -16,11 +16,13 @@ export interface NotionCmsItem {
   sectionTitleEn: string;
   sectionTitleZh: string;
   title: string;
+  titleZh?: string;
   src: string;
   type: 'video' | 'image';
   order: number;
   enabled: boolean;
   note?: string;
+  noteZh?: string;
 }
 
 export interface NotionCmsManifest {
@@ -57,6 +59,16 @@ export interface CaseComparison {
   right: CaseAsset;
 }
 
+/** Unified bilingual credit row — Role — Name [· Scope] (terminology locked EN/ZH). */
+export interface CaseCredit {
+  roleEn: string;
+  roleZh: string;
+  name: string;
+  /** Optional duty / scope clarification (required for multi-person collabs). */
+  scopeEn?: string;
+  scopeZh?: string;
+}
+
 export interface CaseStudyData {
   id: string;
   theme: ThemeId;
@@ -64,8 +76,10 @@ export interface CaseStudyData {
   title: string;
   eyebrow: string;
   summary: string;
-  credits?: string;
+  /** Structured credits; omit for solo / employment-owned work. */
+  credits?: CaseCredit[];
   tools?: string;
+  logoSrc?: string;
   externalLink?: { label: string; href: string };
   stats: Array<{ eyebrow: string; value: string; meta: string }>;
   heroReel?: { title: string; src: string; durationLabel: string };
@@ -82,7 +96,45 @@ export interface CaseStudyData {
   };
 }
 
+/** Canonical credit role labels (keep EN/ZH terminology aligned site-wide). */
+export const CREDIT_ROLES = {
+  artDirector: { roleEn: 'Art Director', roleZh: '艺术指导' },
+  design: { roleEn: 'Design', roleZh: '设计' },
+  visualDesign: { roleEn: 'Visual Design', roleZh: '视觉设计' },
+  motionDesign: { roleEn: 'Motion Design', roleZh: '动效设计' },
+  script: { roleEn: 'Script', roleZh: '脚本' },
+  scriptMotion: { roleEn: 'Script & Motion', roleZh: '脚本与动效' },
+  illustration: { roleEn: 'Illustration', roleZh: '插画' },
+  celMotion: { roleEn: 'Cel & Motion', roleZh: '逐帧与动效' },
+  creativeDirection: { roleEn: 'Creative Direction', roleZh: '创意指导' },
+  brandFilm: { roleEn: 'Brand Film', roleZh: '品牌影片' },
+  studioProduction: { roleEn: 'Studio Production', roleZh: '制片制作' },
+} as const;
+
+export function credit(
+  role: keyof typeof CREDIT_ROLES,
+  name: string,
+  scope?: { en: string; zh: string }
+): CaseCredit {
+  return {
+    ...CREDIT_ROLES[role],
+    name,
+    ...(scope ? { scopeEn: scope.en, scopeZh: scope.zh } : {}),
+  };
+}
+
+/** Template: `Role — Name` or `Role — Name · Scope` / `职责 — 姓名（分工）`. */
+export function formatCredits(credits: CaseCredit[], lang: AppLang): string[] {
+  return credits.map((c) => {
+    if (lang === 'zh') {
+      return c.scopeZh ? `${c.roleZh} — ${c.name}（${c.scopeZh}）` : `${c.roleZh} — ${c.name}`;
+    }
+    return c.scopeEn ? `${c.roleEn} — ${c.name} · ${c.scopeEn}` : `${c.roleEn} — ${c.name}`;
+  });
+}
+
 export const CASE_STUDY_IDS = [
+  'pixcake',
   'firefly',
   'tiktok',
   'ant-fortune',
@@ -136,7 +188,7 @@ function buildHeroReel(caseId: string, lang: AppLang): CaseStudyData['heroReel']
   return {
     title: zh && row.sectionTitleZh ? `${row.title.split('·')[0].trim()} · ${row.sectionTitleZh}` : row.title,
     src: row.src,
-    durationLabel: row.note || '16:9 · Motion',
+    durationLabel: (zh ? row.noteZh || row.note : row.note) || '16:9 · Motion',
   };
 }
 
@@ -241,8 +293,8 @@ function buildGallery(
     items: items.map((i) => ({
       src: i.src,
       type: i.type,
-      label: i.title,
-      caption: i.note || undefined,
+      label: zh ? i.titleZh || i.title : i.title,
+      caption: zh ? i.noteZh || i.note || undefined : i.note || undefined,
     })),
   };
 }
@@ -251,6 +303,49 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
   const zh = lang === 'zh';
 
   const map: Record<string, CaseStudyData> = {
+    pixcake: {
+      id: 'pixcake',
+      theme: 'magenta',
+      year: '2026',
+      eyebrow: zh ? '产品品牌发布片' : 'Product Rebrand Film',
+      title: zh ? '像素蛋糕品牌升级发布片' : 'PixCake Rebrand Launch',
+      summary: zh
+        ? '2026 年 8–9 月参与 AI 影像产品 PixCake（像素蛋糕）品牌升级发布片；页首为完整成片，下方按画面节奏拆分本人负责的 5 段 UI 编排与功能叙事循环镜头。完整成片与 Mint、4fold Studio 协作完成。'
+        : 'PixCake (像素蛋糕) rebrand launch film (Aug–Sep 2026). Full collaborative film at the top; below, five rhythmic looping cuts from Ryan’s UI choreography & feature-storytelling scenes. Co-created with Mint and 4fold Studio.',
+      credits: [
+        credit('motionDesign', 'Ryan', {
+          en: 'UI choreography & feature storytelling scenes',
+          zh: 'UI 编排与功能叙事分镜',
+        }),
+        credit('creativeDirection', 'Mint', {
+          en: 'Brand narrative & overall creative direction',
+          zh: '品牌叙事与整体创意指导',
+        }),
+        credit('studioProduction', '4fold Studio', {
+          en: 'Launch film production & finishing',
+          zh: '发布成片制片与完成片',
+        }),
+      ],
+      tools: 'After Effects · Illustrator',
+      logoSrc: '/assets/pixcake/brand/mark_bare.png',
+      externalLink: { label: 'pixcakeai.com', href: 'https://www.pixcakeai.com/' },
+      stats: [
+        { eyebrow: zh ? '完整成片' : 'Full Film', value: '68s', meta: '2560 × 1440 master' },
+        { eyebrow: zh ? '我的段落' : 'My Cuts', value: '5', meta: zh ? '节奏拆分循环镜头' : 'Rhythm-split loops' },
+        { eyebrow: zh ? '职责' : 'Role', value: 'Motion', meta: zh ? 'UI 编排与功能叙事' : 'UI & feature motion' },
+        { eyebrow: zh ? '合作' : 'Collab', value: '3', meta: 'Ryan · Mint · 4fold' },
+      ],
+      heroReel: buildHeroReel('pixcake', lang),
+      gallery: buildGallery('pixcake', lang, {
+        descriptionEn: 'Five rhythmic loops cut from Ryan’s authored scenes — icon system, AI color UI, portrait workspace, friendlier micro-interactions, and lightweight toolbox.',
+        descriptionZh: '从本人负责段落按画面节奏拆出的 5 段循环镜头：图标体系、AI 追色界面、人像工作区、更友好微交互、更轻巧工具箱。',
+        columns: 2,
+        aspect: '16/9',
+        layout: 'grid',
+        showCaptions: true,
+      }),
+    },
+
     tiktok: {
       id: 'tiktok',
       theme: 'cyan',
@@ -299,7 +394,16 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       summary: zh
         ? '金融理财产品新手引导流程的节奏编排与交互动效设计。'
         : 'Product onboarding choreography and core user-flow motion design for Ant Fortune.',
-      credits: 'Visual: Wangzaizai · Motion: Ryan',
+      credits: [
+        credit('visualDesign', 'Wangzaizai', {
+          en: 'Onboarding visual system',
+          zh: '新手引导视觉体系',
+        }),
+        credit('motionDesign', 'Ryan', {
+          en: 'Flow rhythm & interaction motion',
+          zh: '流程节奏与交互动效',
+        }),
+      ],
       tools: 'After Effects',
       stats: [
         { eyebrow: zh ? '类型' : 'Discipline', value: 'UI', meta: zh ? '新手引导动效' : 'Onboarding Motion' },
@@ -338,7 +442,20 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       summary: zh
         ? '在 ReflexDesign 工作室为创意版权平台 GTN9 打造的 2023 新视觉动态原理与品牌发布影片。'
         : 'Created at ReflexDesign studio to unveil GTN9’s 2023 visual identity and core motion principles.',
-      credits: 'Art Director: iso50 · Design: iso50 · Script & Motion: Ryan',
+      credits: [
+        credit('artDirector', 'iso50', {
+          en: 'Rebrand art direction',
+          zh: '品牌升级艺术指导',
+        }),
+        credit('design', 'iso50', {
+          en: 'Visual identity system',
+          zh: '视觉识别体系',
+        }),
+        credit('scriptMotion', 'Ryan', {
+          en: 'Script & motion lead',
+          zh: '脚本与动效主导',
+        }),
+      ],
       tools: 'After Effects · Cinema 4D (Octane)',
       externalLink: { label: 'ReflexDesign Case', href: 'http://reflexdesign.cn/caseDetail.php?id=62&dhs=d02&hs=true' },
       stats: [
@@ -365,7 +482,24 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       summary: zh
         ? '在 ReflexDesign 工作室为女鞋品牌 MASOOMAKE 打造的年轻化 2D 与 3D 融合品牌发布影片。'
         : 'Youthful 2D & 3D brand publishing animation created at ReflexDesign studio for MASOOMAKE.',
-      credits: 'Design: JiangJiang, Kaka · Script: Yuki · Motion: Ryan',
+      credits: [
+        credit('design', 'JiangJiang', {
+          en: 'Brand visual design',
+          zh: '品牌视觉设计',
+        }),
+        credit('design', 'Kaka', {
+          en: 'Brand visual design',
+          zh: '品牌视觉设计',
+        }),
+        credit('script', 'Yuki', {
+          en: 'Launch film script',
+          zh: '发布片脚本',
+        }),
+        credit('motionDesign', 'Ryan', {
+          en: '2D & 3D motion lead',
+          zh: '2D 与 3D 动效主导',
+        }),
+      ],
       tools: 'After Effects · Cinema 4D (Octane)',
       externalLink: { label: 'ReflexDesign', href: 'http://reflexdesign.cn' },
       stats: [
@@ -392,7 +526,32 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       summary: zh
         ? '围绕 ReflexDesign 提供的两套品牌升级方案，分别完成质感手绘 vs 极简、长版 vs 短版的双方向标志动态演绎。'
         : 'Dual-direction dynamic logo interpretations created for two rebranding proposals at ReflexDesign.',
-      credits: 'Art Director: kaka · Design: kaka, 77 · Script: Ryan, kaka · Motion: Ryan',
+      credits: [
+        credit('artDirector', 'kaka', {
+          en: 'Dual-direction rebrand direction',
+          zh: '双方向品牌升级指导',
+        }),
+        credit('design', 'kaka', {
+          en: 'Logo & identity proposals',
+          zh: '标志与识别方案',
+        }),
+        credit('design', '77', {
+          en: 'Logo & identity proposals',
+          zh: '标志与识别方案',
+        }),
+        credit('script', 'Ryan', {
+          en: 'Motion narrative for Direction A/B',
+          zh: 'A/B 方案动态叙事',
+        }),
+        credit('script', 'kaka', {
+          en: 'Motion narrative for Direction A/B',
+          zh: 'A/B 方案动态叙事',
+        }),
+        credit('motionDesign', 'Ryan', {
+          en: 'Cel & logo motion craft',
+          zh: '逐帧与标志动效制作',
+        }),
+      ],
       tools: 'After Effects · Photoshop · Illustrator',
       stats: [
         { eyebrow: zh ? '方案方向' : 'Directions', value: '2', meta: 'Direction A & B' },
@@ -412,7 +571,20 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       summary: zh
         ? '围绕标志性斜杠与“!”核心图形，在 ReflexDesign 打造的零售软件品牌动态资产体系。'
         : 'Motion identity assets built around the signature slash and exclamation mark for retail SaaS brand Flipos.',
-      credits: 'Art Director & Design: KaKa · Motion: Ryan',
+      credits: [
+        credit('artDirector', 'KaKa', {
+          en: 'Identity system direction',
+          zh: '识别体系指导',
+        }),
+        credit('design', 'KaKa', {
+          en: 'Slash & exclamation graphic system',
+          zh: '斜杠与感叹号图形体系',
+        }),
+        credit('motionDesign', 'Ryan', {
+          en: 'Brand motion assets',
+          zh: '品牌动态资产',
+        }),
+      ],
       tools: 'After Effects · Illustrator',
       externalLink: { label: 'ReflexDesign Case', href: 'http://reflexdesign.cn/caseDetail.php?id=73&classid=0&dhs=d02&hs=' },
       stats: [
@@ -434,7 +606,16 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       summary: zh
         ? '为新锐箱包品牌打造的系列产品功能特性短动效，直接应用于淘宝电商详情页与品牌视觉系统。'
         : 'Short-form product feature animations tailored for Jollying’s e-commerce pages and brand rollout.',
-      credits: 'Design: TaoGraphicDesign · Motion: Ryan',
+      credits: [
+        credit('design', 'TaoGraphicDesign', {
+          en: 'Product feature visual design',
+          zh: '产品功能视觉设计',
+        }),
+        credit('motionDesign', 'Ryan', {
+          en: 'Feature motion series for e-commerce',
+          zh: '电商详情页功能动效系列',
+        }),
+      ],
       tools: 'After Effects · Illustrator',
       stats: [
         {
@@ -465,7 +646,16 @@ export function getCaseStudy(id: string, lang: AppLang): CaseStudyData | null {
       summary: zh
         ? '为社区角色扮演游戏打造发售预告片、先导片与社媒动态视觉，结合逐帧变形与旋转循环。'
         : 'Launch trailer, teasers, and cel-animated campaign assets for community-driven RPG CA22.',
-      credits: 'Illustration: Rio Zhang · Cel & Motion: Ryan',
+      credits: [
+        credit('illustration', 'Rio Zhang', {
+          en: 'Character & key art',
+          zh: '角色与主视觉插画',
+        }),
+        credit('celMotion', 'Ryan', {
+          en: 'Trailer, teasers & loop craft',
+          zh: '预告片、先导片与循环制作',
+        }),
+      ],
       tools: 'After Effects · Photoshop',
       stats: [
         { eyebrow: zh ? '视频成片' : 'Trailers', value: '4', meta: 'Trailer & Teasers' },

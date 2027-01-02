@@ -10,6 +10,12 @@ import {
   type CardEdgeStyle,
   type ThemeId,
 } from '../design-system/themes/registry';
+import {
+  STYLE_IDS,
+  STYLE_REGISTRY,
+  Z_INDEX_LADDER,
+  type StyleId,
+} from '../design-system/themes/styles';
 import { Badge, Button, Card, Tag } from '../design-system/primitives/Primitives';
 import {
   CaseShell,
@@ -360,8 +366,21 @@ function SliderField({
 }
 
 export function StudioWorkbench() {
-  const { mode, setMode, theme, setTheme, overrides, setOverride, resetOverrides } =
-    useDesignSystem();
+  const {
+    mode,
+    setMode,
+    theme,
+    setTheme,
+    style,
+    setStyle,
+    chamferSize,
+    setChamferSize,
+    chamferRoundness,
+    setChamferRoundness,
+    overrides,
+    setOverride,
+    resetOverrides,
+  } = useDesignSystem();
 
   const [activeChapter, setActiveChapter] = useState<StudioDocChapter>('overview');
   const [showTokenLab, setShowTokenLab] = useState(true);
@@ -833,6 +852,38 @@ export function StudioWorkbench() {
                   ))}
                 </div>
                 <p className="studio-hint">{THEME_REGISTRY[theme].tagline}</p>
+                <div className="studio-theme-list">
+                  {STYLE_IDS.map((sid: StyleId) => (
+                    <Button
+                      key={sid}
+                      variant={style === sid ? 'primary' : 'subtle'}
+                      onClick={() => setStyle(sid)}
+                    >
+                      {STYLE_REGISTRY[sid].name}
+                    </Button>
+                  ))}
+                </div>
+                <p className="studio-hint">{STYLE_REGISTRY[style].tagline}</p>
+                {style === 'chamfer' && (
+                  <>
+                    <SliderField
+                      label="Chamfer"
+                      value={chamferSize}
+                      min={0}
+                      max={56}
+                      step={1}
+                      onChange={setChamferSize}
+                    />
+                    <SliderField
+                      label="Round Corners"
+                      value={chamferRoundness}
+                      min={0}
+                      max={80}
+                      step={1}
+                      onChange={setChamferRoundness}
+                    />
+                  </>
+                )}
               </section>
 
               <section className="studio-inspector-section">
@@ -1658,35 +1709,101 @@ export function StudioWorkbench() {
 
           {/* CHAPTER 03: THEMES & SURFACES */}
           {activeChapter === 'themes' && (
-            <section className="studio-panel-section">
-              <div className="studio-panel-section-head">
-                <Badge>03 · Themes &amp; Surfaces</Badge>
-                <h2>Orthogonal Mode × Theme Scoping (Per-Project Reskin)</h2>
-                <p className="ds-muted">
-                  Each case study mounts its own semantic theme locally via{' '}
-                  <code>data-theme</code> while inheriting global dark/light <code>data-mode</code>.
-                  Use the live 3-Layer Token Lab to edit and save directly to{' '}
-                  <code>themes/registry.ts</code>.
-                </p>
-              </div>
-              <div className="studio-scope-grid">
-                {THEME_IDS.map((id) => (
-                  <section key={id} data-theme={id} className="studio-scoped-tile">
-                    <Card>
-                      <div className="studio-card-stack">
-                        <Badge>{THEME_REGISTRY[id].name}</Badge>
-                        <code>{`<section data-theme="${id}">`}</code>
-                        <div className="studio-row-wrap">
-                          <Tag tone="emphasis">Emphasis</Tag>
-                          <Tag tone="subtle">Subtle</Tag>
-                        </div>
-                        <Button variant="primary">Primary</Button>
+            <>
+              <section className="studio-panel-section">
+                <div className="studio-panel-section-head">
+                  <Badge>03 · Orthogonal Material Axis</Badge>
+                  <h2>Material &amp; Elevation Styles (data-style)</h2>
+                  <p className="ds-muted">
+                    Independent from color and mode: <code>data-style</code> controls elevation
+                    shadows, specular rim highlights, hover/press physics, and chamfered corner
+                    geometry across 8 themes × 2 modes × 3 styles = 48 verified presets.
+                  </p>
+                </div>
+                <div className="studio-scope-grid">
+                  {STYLE_IDS.map((sid) => {
+                    const def = STYLE_REGISTRY[sid];
+                    return (
+                      <section key={sid} data-style={sid} className="studio-scoped-tile">
+                        <Card>
+                          <div className="studio-card-stack">
+                            <div className="studio-panel-head">
+                              <Badge emphasis={style === sid ? 'accent' : 'neutral'}>
+                                {def.name}
+                              </Badge>
+                              <code>{`data-style="${sid}"`}</code>
+                            </div>
+                            <p className="ds-muted">{def.tagline}</p>
+                            <div className="studio-row-wrap">
+                              <Tag tone="emphasis">Emphasis</Tag>
+                              <Tag tone="subtle">Subtle</Tag>
+                            </div>
+                            <div className="studio-row-wrap">
+                              <Button variant="primary" onClick={() => setStyle(sid)}>
+                                {style === sid ? 'Active' : `Apply ${def.name}`}
+                              </Button>
+                              <Button variant="subtle">Subtle</Button>
+                            </div>
+                          </div>
+                        </Card>
+                      </section>
+                    );
+                  })}
+                </div>
+              </section>
+
+              <section className="studio-panel-section">
+                <div className="studio-panel-section-head">
+                  <Badge>03 · Elevation Ladder</Badge>
+                  <h2>Semantic Z-Index Scale</h2>
+                  <p className="ds-muted">
+                    All stacking contexts consume semantic <code>--z-*</code> tokens from Layer 2 —
+                    zero arbitrary z-index numbers inside components.
+                  </p>
+                </div>
+                <div className="studio-docs-grid-2">
+                  {Z_INDEX_LADDER.map((lvl) => (
+                    <Card key={lvl.token}>
+                      <div className="studio-panel-head">
+                        <code className="ds-type-mono">{lvl.token}</code>
+                        <Badge>{lvl.value}</Badge>
                       </div>
+                      <p className="ds-muted">{lvl.role}</p>
                     </Card>
-                  </section>
-                ))}
-              </div>
-            </section>
+                  ))}
+                </div>
+              </section>
+
+              <section className="studio-panel-section">
+                <div className="studio-panel-section-head">
+                  <Badge>03 · Themes &amp; Surfaces</Badge>
+                  <h2>Orthogonal Mode × Theme Scoping (Per-Project Reskin)</h2>
+                  <p className="ds-muted">
+                    Each case study mounts its own semantic theme locally via{' '}
+                    <code>data-theme</code> while inheriting global dark/light <code>data-mode</code>
+                    . Use the live 3-Layer Token Lab to edit and save directly to{' '}
+                    <code>themes/registry.ts</code>.
+                  </p>
+                </div>
+                <div className="studio-scope-grid">
+                  {THEME_IDS.map((id) => (
+                    <section key={id} data-theme={id} className="studio-scoped-tile">
+                      <Card>
+                        <div className="studio-card-stack">
+                          <Badge>{THEME_REGISTRY[id].name}</Badge>
+                          <code>{`<section data-theme="${id}">`}</code>
+                          <div className="studio-row-wrap">
+                            <Tag tone="emphasis">Emphasis</Tag>
+                            <Tag tone="subtle">Subtle</Tag>
+                          </div>
+                          <Button variant="primary">Primary</Button>
+                        </div>
+                      </Card>
+                    </section>
+                  ))}
+                </div>
+              </section>
+            </>
           )}
 
           {/* CHAPTER 05: PATTERNS & GOVERNANCE */}

@@ -23,21 +23,50 @@
   --text-muted: var(--raw-neutral-400);
   --text-inverse: var(--raw-neutral-950);
 
-  /* Borders & Named Opacity */
+  /* Borders, Optics & Named Opacity */
   --border-subtle: var(--raw-neutral-800);
   --border-strong: var(--raw-neutral-700);
   --border-accent-subtle: color-mix(in srgb, var(--action-primary) 32%, var(--border-subtle));
-  --opacity-muted: 0.72;
+  --opacity-disabled: var(--raw-opacity-disabled);
+  --opacity-subtle: var(--raw-opacity-subtle);
+  --opacity-muted: var(--raw-opacity-muted);
+  --surface-glass: color-mix(in srgb, var(--surface-raised) 76%, transparent);
+  --surface-glass-border: color-mix(in srgb, var(--raw-neutral-0) 10%, transparent);
+  --surface-scrim: color-mix(in srgb, var(--raw-neutral-950) 72%, transparent);
+  --tile-hud-bg: color-mix(in srgb, var(--raw-neutral-950) 86%, transparent);
+  --tile-hud-text: var(--raw-neutral-50);
+  --tile-hud-border: color-mix(in srgb, var(--raw-neutral-0) 12%, transparent);
+  --tile-hud-cursor: var(--action-primary);
+  --backdrop-blur: var(--raw-blur-md);
+  --skeleton-base: var(--raw-neutral-800);
+  --skeleton-highlight: var(--raw-neutral-700);
 
   /* Default Interactive Actions (Kinetic Dark) */
   --action-primary: #c8ff4d;
   --action-primary-hover: #d9ff80;
   --action-primary-text: #0c0c0b;
+  --action-primary-border: transparent;
   --action-accent-text: #c8ff4d;
   --focus-ring-color: #c8ff4d;
+  --selection-bg: var(--action-primary);
+  --selection-text: var(--action-primary-text);
 
-  /* Validation / Danger */
+  /* Semantic Status Signals (4-tuple: success / warning / danger / info) */
+  --status-success: var(--raw-emerald-400);
+  --status-success-bg: color-mix(in srgb, var(--raw-emerald-400) 14%, transparent);
+  --status-success-border: color-mix(in srgb, var(--raw-emerald-400) 34%, var(--border-subtle));
+
+  --status-warning: var(--raw-amber-400);
+  --status-warning-bg: color-mix(in srgb, var(--raw-amber-400) 14%, transparent);
+  --status-warning-border: color-mix(in srgb, var(--raw-amber-400) 34%, var(--border-subtle));
+
   --status-danger: var(--raw-rose-400);
+  --status-danger-bg: color-mix(in srgb, var(--raw-rose-400) 14%, transparent);
+  --status-danger-border: color-mix(in srgb, var(--raw-rose-400) 34%, var(--border-subtle));
+
+  --status-info: var(--raw-sky-400);
+  --status-info-bg: color-mix(in srgb, var(--raw-sky-400) 14%, transparent);
+  --status-info-border: color-mix(in srgb, var(--raw-sky-400) 34%, var(--border-subtle));
 
   /* Print-only Semantic Tokens (Always Crisp Ink on Paper) */
   --print-bg: var(--raw-neutral-0);
@@ -46,6 +75,32 @@
   --print-ink-muted: var(--raw-neutral-600);
   --print-border: var(--raw-neutral-300);
   --print-border-subtle: var(--raw-neutral-200);
+
+  /* Semantic Z-Index Elevation Ladder */
+  --z-base: var(--raw-z-base);
+  --z-local: var(--raw-z-local);
+  --z-sticky: var(--raw-z-sticky);
+  --z-popover: var(--raw-z-popover);
+  --z-dock: var(--raw-z-dock);
+  --z-menu: var(--raw-z-menu);
+  --z-modal: var(--raw-z-modal);
+  --z-debug: var(--raw-z-debug);
+
+  /* Default Material & Elevation Semantics (Editorial Baseline) */
+  --elevation-card: none;
+  --elevation-card-hover: none;
+  --elevation-float: none;
+  --elevation-modal: none;
+  --btn-shadow: none;
+  --btn-shadow-hover: none;
+  --btn-primary-shadow: none;
+  --btn-primary-shadow-hover: none;
+  --btn-hover-y: 0px;
+  --btn-active-y: 0px;
+  --card-hover-y: 0px;
+  --clip-card: none;
+  --clip-control: none;
+  --clip-badge: none;
 }
 
 [data-mode='light'] {
@@ -65,21 +120,50 @@
   --text-muted: var(--raw-neutral-500);
   --text-inverse: var(--raw-neutral-50);
 
-  /* Borders & Named Opacity */
+  /* Borders, Optics & Named Opacity */
   --border-subtle: var(--raw-neutral-200);
   --border-strong: var(--raw-neutral-300);
-  --border-accent-subtle: color-mix(in srgb, var(--action-primary) 32%, var(--border-subtle));
-  --opacity-muted: 0.72;
+  --border-accent-subtle: color-mix(in srgb, var(--action-accent-text) 32%, var(--border-subtle));
+  --opacity-disabled: var(--raw-opacity-disabled);
+  --opacity-subtle: var(--raw-opacity-subtle);
+  --opacity-muted: var(--raw-opacity-muted);
+  --surface-glass: color-mix(in srgb, var(--surface-raised) 82%, transparent);
+  --surface-glass-border: color-mix(in srgb, var(--raw-neutral-950) 10%, transparent);
+  --surface-scrim: color-mix(in srgb, var(--raw-neutral-950) 42%, transparent);
+  --tile-hud-bg: color-mix(in srgb, var(--raw-neutral-50) 90%, transparent);
+  --tile-hud-text: var(--raw-neutral-950);
+  --tile-hud-border: color-mix(in srgb, var(--raw-neutral-950) 12%, transparent);
+  --tile-hud-cursor: var(--action-primary);
+  --backdrop-blur: var(--raw-blur-md);
+  --skeleton-base: var(--raw-neutral-100);
+  --skeleton-highlight: var(--raw-neutral-200);
 
-  /* Default Interactive Actions (Kinetic Light) */
-  --action-primary: #dc3004;
-  --action-primary-hover: #bd2600;
-  --action-primary-text: #ffffff;
-  --action-accent-text: #dc3004;
-  --focus-ring-color: #dc3004;
+  /* Default Interactive Actions (Vivid Light Highlight + Dark Ink, Crisp Hairline Edge) */
+  --action-primary: #c8ff4d;
+  --action-primary-hover: #b8f235;
+  --action-primary-text: #0c0c0b;
+  --action-primary-border: color-mix(in srgb, var(--text-primary) 18%, var(--action-primary));
+  --action-accent-text: #3d6b00;
+  --focus-ring-color: #3d6b00;
+  --selection-bg: var(--action-primary);
+  --selection-text: var(--action-primary-text);
 
-  /* Validation / Danger */
-  --status-danger: var(--raw-rose-400);
+  /* Semantic Status Signals (Light-calibrated AA ink) */
+  --status-success: var(--raw-emerald-700);
+  --status-success-bg: color-mix(in srgb, var(--raw-emerald-400) 20%, transparent);
+  --status-success-border: color-mix(in srgb, var(--raw-emerald-700) 28%, var(--border-subtle));
+
+  --status-warning: var(--raw-amber-700);
+  --status-warning-bg: color-mix(in srgb, var(--raw-amber-400) 24%, transparent);
+  --status-warning-border: color-mix(in srgb, var(--raw-amber-700) 28%, var(--border-subtle));
+
+  --status-danger: var(--raw-rose-700);
+  --status-danger-bg: color-mix(in srgb, var(--raw-rose-400) 16%, transparent);
+  --status-danger-border: color-mix(in srgb, var(--raw-rose-700) 28%, var(--border-subtle));
+
+  --status-info: var(--raw-sky-700);
+  --status-info-bg: color-mix(in srgb, var(--raw-sky-400) 20%, transparent);
+  --status-info-border: color-mix(in srgb, var(--raw-sky-700) 28%, var(--border-subtle));
 }
 
 /* ============================================================================
@@ -101,9 +185,9 @@
 [data-mode='light'][data-theme='lime'],
 [data-mode='light'] [data-theme='lime'] {
   --surface-page: #f8f8f7;
-  --action-primary: #3d6b00;
-  --action-primary-hover: #2e5200;
-  --action-primary-text: #ffffff;
+  --action-primary: #c8ff4d;
+  --action-primary-hover: #b8f235;
+  --action-primary-text: #0c0c0b;
   --action-accent-text: #3d6b00;
   --focus-ring-color: #3d6b00;
   --card-radius: 12px;
@@ -125,9 +209,9 @@
 [data-mode='light'][data-theme='emerald'],
 [data-mode='light'] [data-theme='emerald'] {
   --surface-page: #f8f8f7;
-  --action-primary: #0d6e52;
-  --action-primary-hover: #09553f;
-  --action-primary-text: #ffffff;
+  --action-primary: #34e89e;
+  --action-primary-hover: #1fd98d;
+  --action-primary-text: #0c0c0b;
   --action-accent-text: #0d6e52;
   --focus-ring-color: #0d6e52;
   --card-radius: 12px;
@@ -149,9 +233,9 @@
 [data-mode='light'][data-theme='cyan'],
 [data-mode='light'] [data-theme='cyan'] {
   --surface-page: #f8f8f7;
-  --action-primary: #00687a;
-  --action-primary-hover: #005160;
-  --action-primary-text: #ffffff;
+  --action-primary: #4de8ff;
+  --action-primary-hover: #26dcfa;
+  --action-primary-text: #0c0c0b;
   --action-accent-text: #00687a;
   --focus-ring-color: #00687a;
   --card-radius: 12px;
@@ -173,9 +257,9 @@
 [data-mode='light'][data-theme='cobalt'],
 [data-mode='light'] [data-theme='cobalt'] {
   --surface-page: #f8f8f7;
-  --action-primary: #1d4ed8;
-  --action-primary-hover: #1e40af;
-  --action-primary-text: #ffffff;
+  --action-primary: #7aa8ff;
+  --action-primary-hover: #5e94ff;
+  --action-primary-text: #0c0c0b;
   --action-accent-text: #1d4ed8;
   --focus-ring-color: #1d4ed8;
   --card-radius: 12px;
@@ -197,9 +281,9 @@
 [data-mode='light'][data-theme='violet'],
 [data-mode='light'] [data-theme='violet'] {
   --surface-page: #f8f8f7;
-  --action-primary: #6d28d9;
-  --action-primary-hover: #5b21b6;
-  --action-primary-text: #ffffff;
+  --action-primary: #b794ff;
+  --action-primary-hover: #a278ff;
+  --action-primary-text: #0c0c0b;
   --action-accent-text: #6d28d9;
   --focus-ring-color: #6d28d9;
   --card-radius: 12px;
@@ -221,9 +305,9 @@
 [data-mode='light'][data-theme='magenta'],
 [data-mode='light'] [data-theme='magenta'] {
   --surface-page: #f8f8f7;
-  --action-primary: #be185d;
-  --action-primary-hover: #9d174d;
-  --action-primary-text: #ffffff;
+  --action-primary: #ff7ad9;
+  --action-primary-hover: #ff5ccf;
+  --action-primary-text: #0c0c0b;
   --action-accent-text: #be185d;
   --focus-ring-color: #be185d;
   --card-radius: 12px;
@@ -245,9 +329,9 @@
 [data-mode='light'][data-theme='vermilion'],
 [data-mode='light'] [data-theme='vermilion'] {
   --surface-page: #f8f8f7;
-  --action-primary: #c22f0a;
-  --action-primary-hover: #9e2508;
-  --action-primary-text: #ffffff;
+  --action-primary: #ff7043;
+  --action-primary-hover: #ff5722;
+  --action-primary-text: #0c0c0b;
   --action-accent-text: #c22f0a;
   --focus-ring-color: #c22f0a;
   --card-radius: 12px;
@@ -269,12 +353,149 @@
 [data-mode='light'][data-theme='amber'],
 [data-mode='light'] [data-theme='amber'] {
   --surface-page: #f8f8f7;
-  --action-primary: #9a5800;
-  --action-primary-hover: #7c4700;
-  --action-primary-text: #ffffff;
+  --action-primary: #ffc43d;
+  --action-primary-hover: #ffb619;
+  --action-primary-text: #0c0c0b;
   --action-accent-text: #9a5800;
   --focus-ring-color: #9a5800;
   --card-radius: 12px;
   --card-edge: 1px solid var(--border-subtle);
 }
+
+/* 9. Mono */
+[data-theme='mono'] {
+  --surface-page: #0c0c0b;
+  --action-primary: #f8f8f7;
+  --action-primary-hover: #ffffff;
+  --action-primary-text: #0c0c0b;
+  --action-accent-text: #f8f8f7;
+  --focus-ring-color: #f8f8f7;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-strong);
+}
+
+[data-mode='light'][data-theme='mono'],
+[data-mode='light'] [data-theme='mono'] {
+  --surface-page: #f8f8f7;
+  --action-primary: #0c0c0b;
+  --action-primary-hover: #232320;
+  --action-primary-text: #ffffff;
+  --action-accent-text: #0c0c0b;
+  --focus-ring-color: #0c0c0b;
+  --card-radius: 12px;
+  --card-edge: 1px solid var(--border-subtle);
+}
 /* AUTO-GENERATED THEME BLOCKS:END */
+
+/* ============================================================================
+ * ORTHOGONAL MATERIAL & ELEVATION AXIS ([data-style])
+ * Combines freely with [data-mode] x [data-theme] (8 themes x 2 modes x 3 styles = 48 presets).
+ * Placed after AUTO-GENERATED THEME BLOCKS so `sync:themes` preserves it cleanly.
+ * ============================================================================ */
+
+/* 1. Editorial (Default — Flat Darkroom Surface, Zero Shadows) */
+[data-style='editorial'] {
+  --elevation-card: none;
+  --elevation-card-hover: none;
+  --elevation-float: none;
+  --elevation-modal: none;
+  --btn-shadow: none;
+  --btn-shadow-hover: none;
+  --btn-primary-shadow: none;
+  --btn-primary-shadow-hover: none;
+  --btn-hover-y: 0px;
+  --btn-active-y: 0px;
+  --card-hover-y: 0px;
+  --clip-card: none;
+  --clip-control: none;
+  --clip-badge: none;
+}
+
+/* 2. Tactile (Layered Depth, 1px Specular Rim & Physical Hover/Press Lift) */
+[data-style='tactile'] {
+  --elevation-card:
+    0 1px 0 inset color-mix(in srgb, var(--raw-neutral-0) 7%, transparent),
+    0 10px 26px -14px rgba(0, 0, 0, 0.78);
+  --elevation-card-hover:
+    0 1px 0 inset color-mix(in srgb, var(--raw-neutral-0) 12%, transparent),
+    0 18px 40px -16px rgba(0, 0, 0, 0.9);
+  --elevation-float:
+    0 1px 0 inset color-mix(in srgb, var(--raw-neutral-0) 11%, transparent),
+    0 18px 44px -12px rgba(0, 0, 0, 0.85);
+  --elevation-modal:
+    0 1px 0 inset color-mix(in srgb, var(--raw-neutral-0) 10%, transparent),
+    0 32px 84px -18px rgba(0, 0, 0, 0.94);
+  --btn-shadow:
+    0 1px 0 inset color-mix(in srgb, var(--raw-neutral-0) 9%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.38);
+  --btn-shadow-hover:
+    0 1px 0 inset color-mix(in srgb, var(--raw-neutral-0) 14%, transparent),
+    0 6px 16px -4px rgba(0, 0, 0, 0.6);
+  --btn-primary-shadow:
+    0 1px 0 inset color-mix(in srgb, var(--raw-neutral-0) 36%, transparent),
+    0 8px 20px -8px color-mix(in srgb, var(--action-primary) 58%, transparent);
+  --btn-primary-shadow-hover:
+    0 1px 0 inset color-mix(in srgb, var(--raw-neutral-0) 48%, transparent),
+    0 12px 26px -6px color-mix(in srgb, var(--action-primary) 76%, transparent);
+  --btn-hover-y: -1px;
+  --btn-active-y: 1px;
+  --card-hover-y: -2px;
+  --clip-card: none;
+  --clip-control: none;
+  --clip-badge: none;
+}
+
+[data-mode='light'][data-style='tactile'],
+[data-mode='light'] [data-style='tactile'] {
+  --elevation-card:
+    0 1px 0 inset rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(12, 12, 11, 0.05),
+    0 10px 24px -12px rgba(12, 12, 11, 0.14);
+  --elevation-card-hover:
+    0 1px 0 inset rgba(255, 255, 255, 0.96),
+    0 2px 6px rgba(12, 12, 11, 0.07),
+    0 18px 36px -14px rgba(12, 12, 11, 0.2);
+  --elevation-float:
+    0 1px 0 inset rgba(255, 255, 255, 0.96),
+    0 14px 36px -10px rgba(12, 12, 11, 0.2);
+  --elevation-modal:
+    0 28px 72px -16px rgba(12, 12, 11, 0.34);
+  --btn-shadow:
+    0 1px 0 inset rgba(255, 255, 255, 0.9),
+    0 1px 3px rgba(12, 12, 11, 0.08);
+  --btn-shadow-hover:
+    0 1px 0 inset rgba(255, 255, 255, 0.96),
+    0 6px 14px -4px rgba(12, 12, 11, 0.16);
+  --btn-primary-shadow:
+    0 1px 0 inset rgba(255, 255, 255, 0.32),
+    0 8px 18px -6px color-mix(in srgb, var(--action-primary) 42%, transparent);
+  --btn-primary-shadow-hover:
+    0 1px 0 inset rgba(255, 255, 255, 0.44),
+    0 12px 24px -6px color-mix(in srgb, var(--action-primary) 58%, transparent);
+}
+
+/* 3. Chamfer (ChamferRig 4-corner bevel + vertex-rounded arcs + 9-slice SVG stroke) */
+:root[data-style='chamfer'],
+[data-mode][data-style='chamfer'],
+[data-style='chamfer'] {
+  --card-radius: 0px;
+  --control-radius: 0px;
+  --badge-radius: 0px;
+  --frame-radius: 0px;
+  --tag-radius: 0px;
+
+  /* Rectangular box borders are hidden; 9-slice SVG border-image paints the full perimeter */
+  --card-edge: 0 solid transparent;
+  --card-edge-hover: 0 solid transparent;
+  --elevation-card: none;
+  --elevation-card-hover: none;
+  --elevation-float: 0 0 0 1px var(--border-strong);
+  --elevation-modal: 0 0 0 1px var(--border-strong);
+  --btn-shadow: none;
+  --btn-shadow-hover: none;
+  --btn-primary-shadow: none;
+  --btn-primary-shadow-hover: none;
+  --btn-hover-y: -1px;
+  --btn-active-y: 1px;
+  --card-hover-y: -1px;
+}

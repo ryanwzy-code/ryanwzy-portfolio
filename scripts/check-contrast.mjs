@@ -95,12 +95,15 @@ for (const id of themeIds) {
     const accent = getLever('accent');
     const accentHover = getLever('accentHover');
     const accentText = getLever('accentText');
+    const accentInk = getLever('accentInk') ?? accent;
     const surfaceTint = getLever('surfaceTint');
     const surfaceRaised = getLever('surfaceRaised') ?? base.surfaceRaised;
 
     const pairs = [
       ['accentText on accent', accentText, accent],
       ['accentText on accentHover', accentText, accentHover],
+      ['accentInk on surfaceTint', accentInk, surfaceTint],
+      ['accentInk on surfaceRaised', accentInk, surfaceRaised],
       ['textPrimary on surfaceTint', base.textPrimary, surfaceTint],
       ['textSecondary on surfaceTint', base.textSecondary, surfaceTint],
       ['textPrimary on surfaceRaised', base.textPrimary, surfaceRaised],

@@ -4,6 +4,16 @@
 > Allowed Code tags: AE Plugin, AE Script, macOS App, C++, JavaScript, Swift, Python
 > Tag hierarchy tones (no rainbow colors): default, subtle, emphasis
 
+## pixcake
+- pillar: motion
+- title: PixCake Rebrand Launch
+- year: 2026
+- category: Product Rebrand Film
+- tags: Product(emphasis), Branding, 2D
+- filterTags: 2D, Product, Branding
+
+PixCake rebrand launch — Motion Design (Ryan: UI choreography & feature storytelling); Creative Direction (Mint); Studio Production (4fold Studio). Full film up top, five rhythmic loops from Ryan’s scenes.
+
 ## firefly
 - pillar: motion
 - title: firefly App
@@ -199,6 +209,16 @@ Collection of motion posters, creative R&D, and unpublished brand proposals.
 <!-- lang:zh -->
 # 作品项目目录 (中文版)
 > 仅使用 Tag System 规范标签，以中性层级区分主次（不再使用多色彩标签）。
+
+## pixcake
+- pillar: motion
+- title: PixCake 品牌焕新发布片
+- year: 2026
+- category: 产品焕新发布片
+- tags: Product(emphasis), Branding, 2D
+- filterTags: 2D, Product, Branding
+
+PixCake 品牌升级发布片——动效设计（Ryan：UI 编排与功能叙事）；创意指导（Mint）；制片制作（4fold Studio）。页首完整成片，下方为本人负责段落按节奏拆分的 5 段循环镜头。
 
 ## firefly
 - pillar: motion

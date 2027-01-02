@@ -84,13 +84,14 @@
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  z-index: 40;
+  z-index: var(--z-popover);
   min-width: 264px;
   max-width: 320px;
   padding: var(--space-inline);
   background: var(--surface-raised);
   border: 1px solid var(--border-strong);
   border-radius: var(--card-radius);
+  box-shadow: var(--elevation-float);
   display: flex;
   flex-direction: column;
   gap: var(--space-tight);

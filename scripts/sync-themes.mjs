@@ -57,13 +57,14 @@ function parseLevers(block) {
 }
 
 function formatCssProps(levers) {
+  const accentInk = levers.accentInk ?? levers.accent;
   const props = [
     ['--surface-page', levers.surfaceTint],
     ['--action-primary', levers.accent],
     ['--action-primary-hover', levers.accentHover ?? levers.accent],
     ['--action-primary-text', levers.accentText],
-    ['--action-accent-text', levers.accent],
-    ['--focus-ring-color', levers.accent],
+    ['--action-accent-text', accentInk],
+    ['--focus-ring-color', accentInk],
     ['--card-radius', levers.cardRadius],
     ['--card-edge', EDGE_MAP[levers.cardEdgeStyle] ?? EDGE_MAP.crisp],
   ];

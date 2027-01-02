@@ -3,6 +3,61 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useDesignSystem } from '../design-system/motion/MotionContext';
 import { BEZIER_TOKENS, scaledBezier } from '../design-system/motion/tokens';
 import { getContrastRatio, THEME_IDS, THEME_REGISTRY } from '../design-system/themes/registry';
+import { STYLE_IDS, STYLE_REGISTRY, type StyleId } from '../design-system/themes/styles';
+
+function StyleGlyph({ id }: { id: StyleId }) {
+  if (id === 'tactile') {
+    return (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3l9 5-9 5-9-5 9-5z" />
+        <path d="M3 13l9 5 9-5" />
+        <path d="M3 17l9 5 9-5" />
+      </svg>
+    );
+  }
+  if (id === 'chamfer') {
+    return (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="8 3 16 3 21 8 21 16 16 21 8 21 3 16 3 8 8 3" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+    </svg>
+  );
+}
 
 function TranslateIcon() {
   return (
@@ -72,21 +127,27 @@ function MoonIcon() {
 }
 
 export function AppearanceBar() {
-  const { mode, toggleMode, theme, setTheme, lang, toggleLang, speed } = useDesignSystem();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement | null>(null);
+  const { mode, toggleMode, theme, setTheme, style, setStyle, lang, toggleLang, speed } =
+    useDesignSystem();
+  const [openMenu, setOpenMenu] = useState<'none' | 'style' | 'spectrum'>('none');
+  const styleMenuRef = useRef<HTMLDivElement | null>(null);
+  const spectrumMenuRef = useRef<HTMLDivElement | null>(null);
 
   const activeLevers = THEME_REGISTRY[theme].modes[mode];
+  const activeStyle = STYLE_REGISTRY[style];
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (openMenu === 'none') return;
     const onPointerDown = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setMenuOpen(false);
+      const target = e.target as Node;
+      const inStyle = styleMenuRef.current?.contains(target);
+      const inSpectrum = spectrumMenuRef.current?.contains(target);
+      if (!inStyle && !inSpectrum) {
+        setOpenMenu('none');
       }
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') setOpenMenu('none');
     };
     document.addEventListener('mousedown', onPointerDown);
     window.addEventListener('keydown', onKeyDown);
@@ -94,7 +155,7 @@ export function AppearanceBar() {
       document.removeEventListener('mousedown', onPointerDown);
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [menuOpen]);
+  }, [openMenu]);
 
   return (
     <aside className="ds-debug-bar no-print" aria-label="Appearance Switcher">
@@ -133,9 +194,76 @@ export function AppearanceBar() {
 
       <span className="ds-debug-divider" />
 
-      <div className="ds-spectrum-dropup" ref={menuRef}>
+      <div className="ds-spectrum-dropup" ref={styleMenuRef}>
         <AnimatePresence>
-          {menuOpen && (
+          {openMenu === 'style' && (
+            <motion.div
+              key="style-menu"
+              className="ds-spectrum-menu"
+              role="menu"
+              aria-label="Material style"
+              initial={{ opacity: 0, y: 8, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.95 }}
+              transition={scaledBezier(BEZIER_TOKENS.breath, speed)}
+            >
+              <div className="ds-spectrum-rows">
+                {STYLE_IDS.map((id, idx) => {
+                  const def = STYLE_REGISTRY[id];
+                  const isSelected = id === style;
+                  return (
+                    <motion.button
+                      key={id}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={isSelected}
+                      data-active={isSelected || undefined}
+                      className="ds-spectrum-row"
+                      title={lang === 'zh' ? def.taglineZh : def.tagline}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        ...scaledBezier(BEZIER_TOKENS.snappy, speed),
+                        delay: (STYLE_IDS.length - 1 - idx) * (0.018 / speed),
+                      }}
+                      onClick={() => {
+                        setStyle(id);
+                        setOpenMenu('none');
+                      }}
+                    >
+                      <span className="ds-spectrum-row-label">
+                        {lang === 'zh' ? def.labelZh : def.name}
+                      </span>
+                      <span className="ds-style-row-glyph" aria-hidden="true">
+                        <StyleGlyph id={id} />
+                      </span>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <button
+          type="button"
+          className="ds-dock-icon-btn ds-spectrum-trigger"
+          data-open={openMenu === 'style' || undefined}
+          onClick={() => setOpenMenu((m) => (m === 'style' ? 'none' : 'style'))}
+          aria-haspopup="menu"
+          aria-expanded={openMenu === 'style'}
+          aria-label={`Material style: ${activeStyle.name}`}
+          title={`Style: ${lang === 'zh' ? activeStyle.labelZh : activeStyle.name}`}
+        >
+          <StyleGlyph id={style} />
+        </button>
+      </div>
+
+      <span className="ds-debug-divider" />
+
+      <div className="ds-spectrum-dropup" ref={spectrumMenuRef}>
+        <AnimatePresence>
+          {openMenu === 'spectrum' && (
             <motion.div
               key="spectrum-menu"
               className="ds-spectrum-menu"
@@ -169,7 +297,7 @@ export function AppearanceBar() {
                       }}
                       onClick={() => {
                         setTheme(id);
-                        setMenuOpen(false);
+                        setOpenMenu('none');
                       }}
                     >
                       <span className="ds-spectrum-row-label">{def.name}</span>
@@ -190,10 +318,10 @@ export function AppearanceBar() {
         <button
           type="button"
           className="ds-dock-icon-btn ds-spectrum-trigger"
-          data-open={menuOpen || undefined}
-          onClick={() => setMenuOpen((o) => !o)}
+          data-open={openMenu === 'spectrum' || undefined}
+          onClick={() => setOpenMenu((m) => (m === 'spectrum' ? 'none' : 'spectrum'))}
           aria-haspopup="menu"
-          aria-expanded={menuOpen}
+          aria-expanded={openMenu === 'spectrum'}
           aria-label={`Accent color: ${THEME_REGISTRY[theme].name}`}
           title={`Accent: ${THEME_REGISTRY[theme].name} (${activeLevers.accent})`}
         >
