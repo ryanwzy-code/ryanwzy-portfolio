@@ -8,7 +8,7 @@ import {
   buildChamferStrokeDataUri,
 } from '../themes/chamferGeometry';
 
-export type AppView = 'portfolio' | 'studio' | 'resume';
+export type AppView = 'home' | 'work' | 'thinking' | 'playground' | 'about' | 'studio';
 export type AppLang = 'en' | 'zh';
 
 export interface LiveTokenOverrides {
@@ -55,7 +55,7 @@ interface DesignSystemState {
   setView: (v: AppView) => void;
   activeCaseId: string | null;
   setActiveCaseId: (id: string | null) => void;
-  jumpToUsage: (targetView: AppView, caseId?: string | null) => void;
+  jumpToUsage: (targetView: AppView | 'portfolio' | 'resume', caseId?: string | null) => void;
   lang: AppLang;
   setLang: (l: AppLang) => void;
   toggleLang: () => void;
@@ -68,10 +68,14 @@ const DesignSystemContext = createContext<DesignSystemState | null>(null);
 
 function getInitialView(): AppView {
   if (typeof window !== 'undefined') {
-    if (window.location.hash === '#studio') return 'studio';
-    if (window.location.hash === '#resume') return 'resume';
+    const hash = window.location.hash;
+    if (hash === '#work') return 'work';
+    if (hash === '#thinking' || hash === '#archive') return 'thinking';
+    if (hash === '#playground') return 'playground';
+    if (hash === '#studio') return 'studio';
+    if (hash === '#about' || hash === '#resume') return 'about';
   }
-  return 'portfolio';
+  return 'home';
 }
 
 const DEBUG_STORAGE_KEY = 'ryanwzy-ds-debug';
@@ -153,7 +157,15 @@ export function DesignSystemProvider({ children }: { children: React.ReactNode }
   const setView = useCallback((next: AppView) => {
     setViewState(next);
     if (typeof window !== 'undefined') {
-      const nextHash = next === 'studio' ? '#studio' : next === 'resume' ? '#resume' : '#top';
+      const hashMap: Record<AppView, string> = {
+        home: '#top',
+        work: '#work',
+        thinking: '#thinking',
+        playground: '#playground',
+        about: '#about',
+        studio: '#studio',
+      };
+      const nextHash = hashMap[next];
       if (window.location.hash !== nextHash) {
         window.history.replaceState(null, '', nextHash);
       }
@@ -162,9 +174,13 @@ export function DesignSystemProvider({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const onHashChange = () => {
-      if (window.location.hash === '#studio') setViewState('studio');
-      else if (window.location.hash === '#resume') setViewState('resume');
-      else setViewState('portfolio');
+      const hash = window.location.hash;
+      if (hash === '#work') setViewState('work');
+      else if (hash === '#thinking' || hash === '#archive') setViewState('thinking');
+      else if (hash === '#playground') setViewState('playground');
+      else if (hash === '#studio') setViewState('studio');
+      else if (hash === '#about' || hash === '#resume') setViewState('about');
+      else setViewState('home');
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -366,10 +382,14 @@ export function DesignSystemProvider({ children }: { children: React.ReactNode }
   }, []);
 
   const jumpToUsage = useCallback(
-    (targetView: AppView, caseId?: string | null) => {
-      setView(targetView);
-      if (targetView === 'portfolio') {
+    (targetView: AppView | 'portfolio' | 'resume', caseId?: string | null) => {
+      const normalized: AppView =
+        targetView === 'portfolio' ? 'work' : targetView === 'resume' ? 'about' : targetView;
+      setView(normalized);
+      if (normalized === 'work') {
         setActiveCaseId(caseId ?? null);
+      } else {
+        setActiveCaseId(null);
       }
       window.requestAnimationFrame(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });

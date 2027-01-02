@@ -36,7 +36,7 @@ function buildInitialScenes(store: FireflyStageStore): Record<string, SceneStage
 }
 
 export function FireflyCaseStudy({ onClose }: { onClose?: () => void }) {
-  const { speed } = useDesignSystem();
+  const { speed, lang } = useDesignSystem();
   const initialStore = savedStageConfig as FireflyStageStore;
 
   const [activeCategory, setActiveCategory] = useState<FireflyCategoryId>('car-control');
@@ -183,6 +183,39 @@ export function FireflyCaseStudy({ onClose }: { onClose?: () => void }) {
       badges={[`Flagship Case · ${FIREFLY_CASE_META.year}`, `${FIREFLY_SCENES.length} Motion Assets`]}
       onClose={onClose}
     >
+      <div className="firefly-narrative">
+        <div className="firefly-narrative-col">
+          <span className="firefly-narrative-label">
+            {lang === 'zh' ? '项目背景与问题' : 'Context & Problem'}
+          </span>
+          <p>
+            {lang === 'zh'
+              ? '面向蔚来全新品牌 firefly 萤火虫移动端体验，需要将购车预订、提车仪式、高频车控与蓝牙状态串联成一致、温暖且高可信度的交互反馈。'
+              : 'For NIO’s new firefly mobile experience, order milestones, delivery rituals, and daily remote car controls needed cohesive feedback that makes vehicle state immediately legible and emotionally alive.'}
+          </p>
+        </div>
+        <div className="firefly-narrative-col">
+          <span className="firefly-narrative-label">
+            {lang === 'zh' ? '我的职责' : 'My Role'}
+          </span>
+          <p>
+            {lang === 'zh'
+              ? '资深动态设计师（2024/11 – 2026/09）：主导 Lumo 情感化微交互、车控循环状态 Lottie 资产，并参与 Blender → Unity 流程下的 3D 车型车漆材质与 HDR 表现还原。'
+              : 'Senior Motion Designer (Nov 2024 – Sep 2026): led Lumo emotional interaction choreography, car-control Lottie loops, and Blender-to-Unity 3D vehicle color, material, and HDR look-development.'}
+          </p>
+        </div>
+        <div className="firefly-narrative-col">
+          <span className="firefly-narrative-label">
+            {lang === 'zh' ? '设计思考' : 'Design Thinking'}
+          </span>
+          <p>
+            {lang === 'zh'
+              ? '克制而不失性格：车控反馈优先服务状态辨识与响应速度，仪式感节点通过弹性曲线与图形节奏放大情感记忆点。'
+              : 'Motion clarifies state first: remote control loops prioritize instant confirmation and low cognitive friction, while milestone moments carry expressive Lumo timing.'}
+          </p>
+        </div>
+      </div>
+
       <div className="firefly-stage">
         {/* LEFT: Unified-Width, Per-Scene Height & Chrome DeviceStage */}
         <div className="firefly-device-col">

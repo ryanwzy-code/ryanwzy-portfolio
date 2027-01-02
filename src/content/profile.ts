@@ -5,13 +5,78 @@ export interface SiteProfile {
   name: string;
   role: string;
   location: string;
+  currentRole: string;
   email: string;
+  github: string;
   instagram: string;
   linkedin: string;
   wechat: string;
   headline: string;
   subhead: string;
+  secondary: string;
+  aboutParagraphs: string[];
 }
+
+export interface ExplorationPillar {
+  index: string;
+  title: string;
+  description: string;
+}
+
+export const EXPLORATION_PILLARS: Record<AppLang, ExplorationPillar[]> = {
+  en: [
+    {
+      index: '01',
+      title: 'Product Experience',
+      description:
+        'Shaping end-to-end digital interactions where motion clarifies state, hierarchy, and emotional feedback across apps and vehicle interfaces.',
+    },
+    {
+      index: '02',
+      title: 'Motion & Visual Systems',
+      description:
+        'Building coherent 2D/3D motion languages, launch films, and modular templates that scale across global brand and marketing touchpoints.',
+    },
+    {
+      index: '03',
+      title: 'Creative Technology',
+      description:
+        'Bridging visual craft with code — from Blender-to-Unity 3D look-dev and real-time web prototypes to parametric After Effects rigging.',
+    },
+    {
+      index: '04',
+      title: 'AI & Independent Tools',
+      description:
+        'Using AI-assisted coding workflows to turn studio friction into small, focused software utilities and native plugins.',
+    },
+  ],
+  zh: [
+    {
+      index: '01',
+      title: '产品体验与交互',
+      description:
+        '在移动应用与车端交互中，通过动效与微交互厘清状态反馈、信息层级与情感化体验。',
+    },
+    {
+      index: '02',
+      title: '动态与视觉系统',
+      description:
+        '构建兼顾审美与复用性的 2D/3D 品牌动态语言、发布短片与模块化视频模板系统。',
+    },
+    {
+      index: '03',
+      title: '创意技术',
+      description:
+        '连接视觉审美与工程实现——从 Blender 到 Unity 的 3D 表现还原，到 Web 实时交互原型与参数化 AE 脚本。',
+    },
+    {
+      index: '04',
+      title: 'AI 与独立小工具',
+      description:
+        '借助 AI 辅助编程工作流，将创作流程中的真实痛点转化为克制、顺手的桌面工具与原生插件。',
+    },
+  ],
+};
 
 function parseSingleSite(md: string): SiteProfile {
   const fields: Record<string, string> = {};
@@ -42,15 +107,19 @@ function parseSingleSite(md: string): SiteProfile {
   }
 
   return {
-    name: fields.name ?? 'Ziyuan Wang (Ryan)',
-    role: fields.role ?? 'Motion Designer & Design Engineer',
+    name: fields.name ?? 'Ryan Wang',
+    role: fields.role ?? 'Creative Technologist & Designer',
     location: fields.location ?? '',
+    currentRole: fields.currentRole ?? '',
     email: fields.email ?? '',
+    github: fields.github ?? '',
     instagram: fields.instagram ?? '',
     linkedin: fields.linkedin ?? '',
     wechat: fields.wechat ?? '',
     headline: (sections.headline ?? []).join(' '),
     subhead: (sections.subhead ?? []).join(' '),
+    secondary: (sections.secondary ?? []).join(' '),
+    aboutParagraphs: sections.about ?? [],
   };
 }
 
@@ -82,19 +151,19 @@ export const TOKEN_LAYERS = [
   {
     layer: 'Layer 1 · Raw Values',
     file: 'tokens/raw.css',
-    description: '12 curated neutral steps, kinetic lime accent scale, 4px spacing grid, raw Bezier curves.',
-    examples: ['--raw-neutral-950', '--raw-lime-400', '--raw-ease-breath'],
+    description: '12 curated neutral steps, status palette, 4px spacing grid, optics, and raw Bezier curves.',
+    examples: ['--raw-neutral-950', '--raw-emerald-400', '--raw-ease-breath'],
   },
   {
     layer: 'Layer 2 · Semantic Purpose',
     file: 'tokens/semantic.css',
-    description: 'Named strictly by job, never by number. Dark/Light & project reskins only swap this layer.',
-    examples: ['--surface-page', '--text-primary', '--action-primary'],
+    description: 'Named strictly by job, never by number. Dark/Light, 9 themes, and 3 material axes compose here.',
+    examples: ['--surface-page', '--action-primary', '--action-accent-text'],
   },
   {
     layer: 'Layer 3 · Component Shared',
     file: 'tokens/components.css',
-    description: 'Shared structural rules: One-Edge Card, 44px Hit-Area, Tag Tokens, Typography Variants, and Layout Rhythm.',
+    description: 'Shared structural rules: One-Edge Card, 44px Hit-Area, Tag & Control Tokens, Typography & Layout Rhythm.',
     examples: ['--card-edge', '--tag-bg', '--type-display-size'],
   },
 ];

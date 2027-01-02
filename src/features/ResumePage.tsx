@@ -9,7 +9,11 @@ function renderContactValue(label: string, value: string) {
   if (lower.includes('email')) {
     return <a href={`mailto:${value}`}>{value}</a>;
   }
-  if (lower.includes('website')) {
+  if (
+    lower.includes('website') ||
+    lower.includes('linkedin') ||
+    lower.includes('github')
+  ) {
     const href = value.startsWith('http') ? value : `https://${value}`;
     return (
       <a href={href} target="_blank" rel="noreferrer">

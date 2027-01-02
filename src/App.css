@@ -131,10 +131,21 @@
 
 .ds-social-dock:hover .ds-social-icons,
 .ds-social-dock:focus-within .ds-social-icons {
-  max-width: 152px;
+  max-width: 196px;
   opacity: 1;
   padding-right: 4px;
   pointer-events: auto;
+}
+
+.ds-studio-return-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-inline);
+  padding: var(--space-inline) 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
 }
 
 .ds-social-icon-btn {

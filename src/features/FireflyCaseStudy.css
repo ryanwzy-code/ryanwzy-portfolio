@@ -14,6 +14,42 @@
   margin-bottom: var(--space-section);
 }
 
+.firefly-narrative {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-panel);
+  padding: var(--space-stack) 0 var(--space-panel);
+  margin-bottom: var(--space-panel);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.firefly-narrative-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.firefly-narrative-label {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  letter-spacing: var(--type-mono-tracking);
+  color: var(--action-accent-text);
+  text-transform: uppercase;
+}
+
+.firefly-narrative-col p {
+  margin: 0;
+  font-size: var(--type-caption-size);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 760px) {
+  .firefly-narrative {
+    grid-template-columns: 1fr;
+  }
+}
+
 .firefly-header-top {
   width: 100%;
   display: flex;

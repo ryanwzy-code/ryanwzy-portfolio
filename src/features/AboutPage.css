@@ -1,0 +1,131 @@
+.about-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-hero);
+  padding-top: var(--space-section);
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-section);
+  align-items: start;
+}
+
+.about-intro-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-inline);
+}
+
+.about-intro-head h1 {
+  margin: 0;
+  font-size: var(--type-heading-size);
+  line-height: 1.28;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.about-current-role {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  color: var(--text-muted);
+}
+
+.about-essay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-stack);
+}
+
+.about-essay p {
+  margin: 0;
+  font-size: var(--type-body-size);
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: var(--measure-prose);
+}
+
+.about-band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-panel);
+}
+
+.about-band h2,
+.about-resume-head h2 {
+  margin: 0;
+  font-size: var(--type-heading-size);
+  font-weight: var(--type-heading-weight);
+}
+
+.about-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-panel) var(--space-section);
+}
+
+.about-pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--space-stack);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about-pillar-idx {
+  font-family: var(--font-mono);
+  font-size: var(--type-mono-size);
+  color: var(--action-accent-text);
+}
+
+.about-pillar h3 {
+  margin: 0;
+  font-size: var(--type-title-size);
+  font-weight: var(--type-title-weight);
+}
+
+.about-pillar p {
+  margin: 0;
+  font-size: var(--type-caption-size);
+  line-height: 1.6;
+}
+
+.about-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-inline);
+}
+
+.about-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-tight);
+}
+
+.about-contact-row a.ds-button {
+  text-decoration: none;
+}
+
+.about-resume-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-panel);
+}
+
+@media (max-width: 780px) {
+  .about-intro,
+  .about-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .about-page {
+    padding-top: 0;
+    gap: 0;
+  }
+}
